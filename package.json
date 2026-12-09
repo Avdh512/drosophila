@@ -1,0 +1,11 @@
+{
+  "name": "flycademy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Six cartoon flies learn to walk at a spider. Tiny neural nets, evolution strategies, Three.js, no backend.",
+  "scripts": {
+    "start": "python -m http.server 4173",
+    "bench": "node tools/bench.mjs"
+  }
+}
