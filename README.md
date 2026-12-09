@@ -13,11 +13,10 @@ Each folder is a self-contained project root — start at `fly-lab/index.html` o
 
 ## History
 
-Both projects were merged in with `git subtree`, so every commit from the original repositories is still present and reachable here:
+Both projects were merged in with `git subtree`, so every commit from the original repositories is still present and reachable here. Each import commit sits directly on top of that project's own timeline:
 
 ```bash
-git log --oneline -- fly-lab/
-git log --oneline -- fruit-fly-torture/
+git log --oneline --graph
 ```
 
 | Original repository | Merged into |
