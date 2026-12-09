@@ -1,119 +1,204 @@
-# Flycademy 🪰
+<div align="center">
 
-Two cartoon flies on a dark little campus, learning — by trial and error, right now, in the tab —
-to run down a spider that turns and flees.
+<h1>🪰 Flycademy</h1>
 
-Each fly runs a different reinforcement-learning algorithm on the same body and the same 56-neuron brain. First to three catches wins the match. Click a fly (or its card) for its world: first-person eye view, reward curve, live spikes.
+<p><em>Four flies. Four reinforcement-learning algorithms. One spider that runs.</em><br>
+Four big trays, a vision-only retina, and a real MaleCNS connectome underneath.<br>
+First to three catches takes the match. <strong>Forever.</strong></p>
 
-Everything runs in the browser. No server, no Python, no GPU, no build step.
+<a href="https://flycademy.surge.sh">
+  <img src="https://img.shields.io/badge/%E2%96%B6%20WATCH%20LIVE-Surge-79e0c0?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Live">
+</a>
+<a href="https://avdh512.github.io/flycademy/">
+  <img src="https://img.shields.io/badge/MIRROR-GitHub%20Pages-e0705a?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Mirror">
+</a>
+<a href="https://github.com/Avdh512/fruit-fly-torture">
+  <img src="https://img.shields.io/badge/THE%20CAGE-Fruit%20Fly%20Torture-d9bd7f?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Umbrella repo">
+</a>
+
+<br>
+
+<img src="https://readme-typing-svg.demolab.com?font=Bricolage+Grotesque&weight=600&size=19&pause=1100&color=E0705A&center=true&vCenter=true&width=620&lines=vision-only+retina+%C2%B7+no+distance%2C+no+cheating;720+real+neurons+%C2%B7+19%2C512+real+synapses;ES+vs+REINFORCE+vs+CEM+vs+ARS;the+spider+runs%2C+and+it+can+escape" alt="typing animation">
+
+<br>
+
+<img src="assets/hero.jpg" width="760" alt="Four flies racing on four trays">
+
+<br><br>
+
+<a href="https://flycademy.surge.sh"><b>Live</b></a> &nbsp;·&nbsp;
+<a href="https://avdh512.github.io/flycademy/"><b>Mirror</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/Avdh512/flycademy"><b>Source</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/Avdh512/fruit-fly-torture"><b>Cage</b></a>
+
+<br><br>
+
+![License](https://img.shields.io/badge/license-MIT-2ea44f?style=for-the-badge)
+![Backend](https://img.shields.io/badge/backend-none-brightgreen?style=for-the-badge)
+![Build](https://img.shields.io/badge/build-step%20free-ffb627?style=for-the-badge)
+![Neurons](https://img.shields.io/badge/MaleCNS-720%20real%20neurons-6f9fe0?style=for-the-badge)
+![Algorithms](https://img.shields.io/badge/RL-4%20algorithms-e0705a?style=for-the-badge)
+![Stars](https://img.shields.io/github/stars/Avdh512/flycademy?style=for-the-badge&color=e0705a)
+
+</div>
 
 ---
 
-## The race
+<div align="center">
 
-- Each fly has its own 56-neuron spiking brain and its own 236-number readout.
-- **Four years**: Freshman → Sophomore → Junior → Senior. The spider gets faster and hugs the rim
-  harder each year.
-- **The race**: first to **three catches** takes the match. The spider flees from the nearest fly, and if it is cornered for long enough it bolts for the rim and **escapes** � escapes are counted.
-- A winner card drops over the tray, the Roll of Honour records it, and ten seconds later a new match starts on the same tray.\r\n- When a fly catches the spider, it eats it. Then a new one drops in.
+> **"A fly is a machine for turning sugar into more flies."**
+> — every fly, probably
 
-## What you are watching
-
-**The body.** A six-legged walker with anchored feet. Each stance foot is a spring the body is
-pulled toward, so the gait is real mechanics, not a canned animation. Stride, frequency, splay and
-per-leg phase are the controls.
-
-**The brain.** 56 leaky integrate-and-fire neurons in three layers — 8 sensory, 32 local
-interneurons, 8 descending — wired sparse and recurrent in the style of the *Drosophila*
-connectome: Dale's law, local + long-range edges, tonic drive, one-step synaptic delay. The wiring
-is fixed. What learns is a 236-number readout (14 inputs → 10 motor outputs, plus a 6-value gait
-pattern).
-
-**The loop.** Every generation: 12 mutated readouts walk four different starts, get a reward for
-closing the gap and catching the spider, and the best direction is kept. This is evolution
-strategies, a black-box reinforcement-learning method — the same try → check → adjust loop, with no
-gradients and no dataset.
+</div>
 
 ---
 
-## What this is *not*
+## 🪰 What you are watching
 
-The real thing is the point of the projects this borrows from: the **MaleCNS** connectome —
-166,700 neurons, 25.6 million synapses — and the **FlyWire** reconstruction of the female brain,
-running as spiking models on CPU or in WebGPU. This is not that.
+Four cartoon flies on four big trays in a little room. Each one has the same body, the same
+spiking brain, and a different way of learning. They can only see through a **16-cell retina** —
+no target bearing, no distance, no cheating. The spider flees the nearest fly and, when cornered,
+bolts for the rim and **escapes**. First to three catches wins; then a new match starts on its own.
 
-This is a **56-neuron, connectome-shaped** circuit: real LIF dynamics, real spiking, real recurrent
-wiring, but small, synthetic, and selected to be legible in a browser. It is not a simulation of a
-fly's nervous system, it makes no claim about insect experience, and the "learning" is a small
-readout being fitted by search — not a biological plasticity rule.
+Click any tray and you get that fly's world: its live **first-person eye cameras**, reward curve,
+real neuron map, exam countdown, escapes and score.
 
-If that is what you came for:
+## ✨ Features
+
+- 🪰 **Four characters** — classic orange, sunglasses + pencil, cap + hoodie, green + headphones
+- 👁️ **Vision-only policy** — 16 ommatidia/rays; a ray fires only if it hits the spider
+- 🧠 **A real connectome** — a 720-neuron, 19,512-synapse subgraph of MaleCNS v1.0 (real T4/T5/L visual cells, real descending neurons, real signs)
+- 🏁 **Four RL algorithms** on the identical readout — Evolution Strategies, REINFORCE, Cross-Entropy, Augmented Random Search
+- 🕷️ **A spider with agency** — flees, panics, escapes the tray; escapes are counted
+- 📷 **Stereo eye cameras** — left/right insets per tray, aimed at the target
+- 🖥️ **Four close-up trays** — separate viewports, room shell, 70%-height theatre fullscreen, wheel/+− zoom
+- 🏆 **Live 1st–4th** — on every tray, every card, and a standings bar
+- 💾 **Best-only saves** — a brain is written to localStorage only when its score improves; scores persist separately
+- ♾️ **Forever** — matches restart themselves; training never stops
+- 🪶 **Zero dependencies** — no backend, no build step, no framework
+
+## 🎮 Controls
+
+| Input | Action |
+|:---:|---|
+| **Click a tray** | open that fly's world |
+| **Scroll** / **− +** | zoom the four trays |
+| **⛶** / <kbd>F</kbd> | theatre fullscreen (70% of the page) |
+| <kbd>Esc</kbd> | leave fullscreen / close the sheet |
+| **Pause** | freeze training, keep rendering |
+| **2×** | training speed: 1× → 2× → 4× → max |
+
+## 🧠 The four learners
+
+| Fly | Algorithm | What it does |
+|:---|:---|:---|
+| **Ada** | Evolution Strategies | antithetic pairs, normalised advantages |
+| **Rex** | REINFORCE | score-function policy gradient + running baseline |
+| **Nova** | Cross-Entropy Method | keep the best 4 of 20, refit a diagonal Gaussian |
+| **Ash** | Augmented Random Search | sample directions, step along the top 3 by return gap |
+
+Same body, same brain, same 266-number readout. Only the search differs — that is the experiment.
+The readout starts with an innate tripod gait and an optomotor reflex; RL refines it from there.
+
+## 🚀 Quick start
+
+```bash
+git clone https://github.com/Avdh512/flycademy.git
+cd flycademy
+python -m http.server 4173        # open http://localhost:4173
+```
+
+`?fresh=1` starts a clean school. No `npm install`, no bundler, no backend.
+`vendor/` holds three.js r180 and the fonts (Bricolage Grotesque, DM Sans, DM Mono — OFL).
+
+## 🧪 Headless training
+
+```bash
+node tools/bench.mjs 0 120 es     # year 0, 120 generations, Evolution Strategies
+node tools/bench.mjs 3 160 pg     # senior spider, REINFORCE
+node tools/bench.mjs 0 120 cem    # Cross-Entropy
+node tools/bench.mjs 0 120 ars    # Augmented Random Search
+```
+
+Prints reward, catch rate, exam passes and throughput. About **70–150k sim steps/s** with the
+real 720-neuron circuit.
+
+## ⚙️ Under the hood
+
+```
+retina (16 rays) ──► 16 real sensory cells ──► 720-neuron MaleCNS subgraph ──► 8 descending pools
+        ▲                                              │
+        │                                              ▼
+        └──────── spider flees / escapes ◄──── 266-number readout ──► 6 legs
+```
+
+- **Body** — six legs on anchored feet; stance feet are springs, so the gait is mechanics
+- **Retina** — 16 rays across the visual field; only ray hits light sensory cells
+- **Connectome** — MaleCNS v1.0 subgraph: 720 neurons, 19,512 synapses, real cell types and signs, fixed weights
+- **Learning** — only the readout; four black-box RL algorithms run in a worker
+- **Rendering** — four cameras, four viewports, one renderer; instanced primitives, zero per-frame allocation in the sim
+- **Saving** — best genome only, when it improves; scores always
+
+## 📊 The real data
+
+The brain graph is extracted from the **MaleCNS v1.0** release and shipped as a 124 KB compressed
+subgraph. Real neurons, real synapses, real neurotransmitter signs.
+
+> **Scope, honestly:** this is a **720-neuron subgraph**, not the full 166,700-neuron / 25.6M-synapse
+> connectome. The full graph cannot be the live in-browser trainer — its weights are fixed, the data
+> is tens of MB, and one generation would need billions of neuron updates. A subgraph + a trained
+> readout is the architecture the reference projects use.
+
+If you want the full thing:
 
 - [MaleCNS connectome](https://male-cns.janelia.org/) — CC BY 4.0
-- [dotFly](https://github.com/kkokosa/dotFly) — whole connectome in C#, real time on a laptop
-- [fly-api](https://github.com/dtch1997/fly-api) — train the connectome in a body
+- [dotFly](https://github.com/kkokosa/dotFly) — whole connectome in C#, real time
+- [fly-api](https://github.com/dtch1997/fly-api) — brain-in-the-loop
 - [Fruit-Fly / FlyBrain Lab](https://github.com/tiredbooy/Fruit-Fly) — Three.js / WebGPU observatory
-- [Xenova's browser simulation](https://huggingface.co/spaces/Xenova/fruit-fly-simulation)
+
+## 📁 Layout
+
+```
+flycademy/
+├── index.html
+├── styles.css
+├── src/
+│   ├── connectome.js     720 real neurons + 19,512 real synapses (base64)
+│   ├── brain.js          LIF + real wiring + trained readout
+│   ├── walker.js         6 legs, anchored feet, retina
+│   ├── trainer.js        reward, exams, ES / PG / CEM / ARS
+│   ├── worker.js         always-on training loop
+│   ├── scene.js          four trays, room, stereo eye cameras
+│   ├── ui.js             cards, sheets, brain map, standings
+│   └── app.js            match logic, save-best, render loop
+└── tools/bench.mjs       headless trainer
+```
+
+## 🙏 Credits
+
+<div align="center">
+
+**Connectome data** — FlyEM / HHMI Janelia, University of Cambridge, MRC LMB, Google Research (CC BY 4.0)
+<br><sub>extracted from the MaleCNS v1.0 release used by the open fly-brain demos</sub>
+
+<br><br>
+
+<a href="https://openCode.ai"><img src="https://img.shields.io/badge/Built_with-OpenCode-111111?style=for-the-badge&logo=terminal&logoColor=white" alt="OpenCode"></a>
+<a href="https://deepseek.com"><img src="https://img.shields.io/badge/Model-DeepSeek_V4.1_Flash_1017_(high)-4D6BFE?style=for-the-badge&logo=openai&logoColor=white" alt="DeepSeek V4.1 Flash 1017"></a>
+
+<br><br>
+
+**Type** — Bricolage Grotesque · **UI** — DM Sans / DM Mono · **3D** — three.js · **License** — [MIT](LICENSE)
+<br><sub>the flies are fictional; the spider had it coming</sub>
+
+</div>
 
 ---
 
-## Run it
+<div align="center">
 
-Any static server. ES modules will not load from `file://`.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:E0705A,100:79E0C0&height=90&section=footer" width="100%" alt="footer">
 
-```bash
-python -m http.server 4173      # then open http://localhost:4173
-# or
-npx serve .
-```
+<sub>⭐ If the little flies made you feel something, star the repo.</sub>
 
-`vendor/` holds three.js r180 (MIT) and the fonts (Bricolage Grotesque, DM Sans, DM Mono — all OFL).
-
-`?fresh=1` starts a clean school.
-
-## Test the learner without a browser
-
-```bash
-node tools/bench.mjs 0 140      # year 0, 140 generations
-node tools/bench.mjs 3 200      # the senior spider
-```
-
-It prints reward, catch rate and exam passes per generation, plus throughput. On a laptop this runs
-at roughly **0.5–0.8 million simulation steps per second**; the browser worker is capped lower by
-default so the page stays smooth.
-
-## Files
-
-```
-index.html            shell
-styles.css            the whole look: dark botanical, cream type, thin rules
-src/walker.js         anchored-gait body + the fleeing spider
-src/brain.js          56-neuron LIF circuit + learned readout (fixed wiring)
-src/trainer.js        reward, rollouts, held-out exam, evolution strategies
-src/worker.js         the always-on training loop and match logic
-src/scene.js          Three.js campus, flies, spiders, camera, click picking
-src/ui.js             strips, cards, sparklines, sheets, brain panel, toasts
-src/app.js            fixed-step simulation, rendering, worker wiring, save/resume
-tools/bench.mjs       headless trainer / benchmark
-```
-
-## Controls
-
-- Click a fly or a card to open its world; `Esc`, the scrim, or **back to both** to leave.
-- Drag to orbit, scroll to zoom inside the stage.
-- Speed cycles **1× / 2× / 4× / max**. Pause freezes training, not rendering.
-- Progress (both brains, match results) is saved to `localStorage`.
-
-## Deploy
-
-Static files, so anywhere:
-
-```bash
-npx surge . flycademy.surge.sh
-# GitHub Pages: push, then Settings → Pages → deploy from main / root
-```
-
-## Licence
-
-MIT for the code. three.js is MIT, the fonts are OFL. The flies are fictional; the spider had it
-coming.
+</div>
