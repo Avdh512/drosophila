@@ -241,7 +241,7 @@
       <div class="mark">✳</div>
       <div>
         <div class="brand">Fly Academy</div>
-        <div class="sub">Linear → systems → quadratics</div>
+        <div class="sub">Linear → systems → quadratics → calculus</div>
       </div>
     </div>
 
@@ -251,6 +251,7 @@
       <div class="pill" data-l="2"><span class="pd"></span>III · Quadratics</div>
       <div class="pill" data-l="3"><span class="pd"></span>IV · Derivatives</div>
       <div class="pill" data-l="4"><span class="pd"></span>V · Integrals</div>
+      <div class="pill" data-l="5"><span class="pd"></span>VI · Partial</div>
     </div>
 
     <div class="now">
@@ -276,6 +277,7 @@
     <div class="work">
       <div class="label">Memory</div>
       <ul id="memory"></ul>
+      <div id="record" class="muted" style="font-size:10px;margin-top:6px"></div>
     </div>
 
     <div class="work">
@@ -388,7 +390,9 @@ const LEVELS = [
   { key: 'deriv', name: 'Derivatives', short: 'IV · Derivatives',
     rule: 'd/dx ( a·xⁿ ) = n·a·xⁿ⁻¹' },
   { key: 'integ', name: 'Integrals', short: 'V · Integrals',
-    rule: '∫ a·xⁿ dx = a/(n+1) · xⁿ⁺¹' }
+    rule: '∫ a·xⁿ dx = a/(n+1) · xⁿ⁺¹' },
+  { key: 'partial', name: 'Partial derivatives', short: 'VI · Partial',
+    rule: '∂/∂x (a·x² + b·y²) = 2a  ·  ∂/∂y = 2b' }
 ];
 
 function levelR() {
@@ -483,6 +487,16 @@ function makeQuestion() {
     };
   }
 
+  if (kind === 'partial') {
+    const a = rnd(-4, 4), b = rnd(-4, 4);
+    return {
+      kind, a, b, R, s1: 12, s2: 12,
+      x: [a / 5, b / 5], t: [(2 * a) / 12, (2 * b) / 12],
+      r1: 2 * a, r2: 2 * b,
+      text: `f = ${a.toFixed(1)}x² ${signStr(b)} ${Math.abs(b).toFixed(1)}y²  at (1,1)`
+    };
+  }
+
   const b = rnd(-R, R);
   let cHi = Math.min(R * 1.1, (b * b) / 4 - 0.3);
   const cLo = -R * 1.1;
@@ -503,6 +517,7 @@ function fmtAns(q, v0, v1) {
   if (q.kind === 'linear') return 'x = ' + fmt(v0);
   if (q.kind === 'system') return 'x = ' + fmt(v0) + ',  y = ' + fmt(v1);
   if (q.kind === 'deriv' || q.kind === 'integ') return fmt(v0) + 'x^' + Math.round(v1);
+  if (q.kind === 'partial') return '∂x ' + fmt(v0) + ' ,  ∂y ' + fmt(v1);
   return fmt(v0) + ' , ' + fmt(v1);
 }
 
@@ -594,6 +609,7 @@ function promote() {
   if (!S.memory.includes(L.key)) {
     S.memory.push(L.key);
     logEvent(`learned: ${L.name}`, "ok");
+    saveRecord();
     if (S.memory.length >= LEVELS.length && !S.learned) {
       S.learned = true;
       const st = $('askState'); if (st) st.textContent = '· ready';
@@ -649,7 +665,9 @@ const CAPS = {
   deriv: ['bring the power down. drop it by one.', 'slope of a curve. at every point.',
           'the exponent is doing all the work.', 'differentiate. do not be dramatic.'],
   integ: ['the reverse of the thing i just learned.', 'add one to the power. divide. done.',
-          'area under a curve. no, really.', 'plus a constant. they never mention the constant.']
+          'area under a curve. no, really.', 'plus a constant. they never mention the constant.'],
+  partial: ['two variables. one at a time.', 'hold y still. breathe. differentiate x.',
+            'a gradient is just two answers wearing a coat.', 'partial. not half-hearted.']
 };
 
 function maybeCaption(now) {
@@ -669,6 +687,26 @@ function logEvent(text, kind = '') {
 }
 function renderLog() {
   $('logList').innerHTML = S.log.map(e => `<li class="${e.kind}">${e.text}</li>`).join('');
+}
+
+const REC_KEY = 'flylab.record.v1';
+let RECORD = { best: 0, passed: 0, learned: 0, semester: 1, updated: 0 };
+try { Object.assign(RECORD, JSON.parse(localStorage.getItem(REC_KEY) || '{}')); } catch (e) {}
+
+function saveRecord() {
+  RECORD.best = Math.max(RECORD.best, bestReward);
+  RECORD.passed = Math.max(RECORD.passed, S.passed);
+  RECORD.learned = Math.max(RECORD.learned, S.memory.length);
+  RECORD.semester = Math.max(RECORD.semester, S.semester);
+  RECORD.updated = Date.now();
+  try { localStorage.setItem(REC_KEY, JSON.stringify(RECORD)); } catch (e) {}
+  renderRecord();
+}
+
+function renderRecord() {
+  const el = $('record');
+  if (!el) return;
+  el.textContent = 'record · best ' + RECORD.best.toFixed(2) + ' · ' + RECORD.passed + ' passed · ' + Math.min(RECORD.learned, LEVELS.length) + '/' + LEVELS.length + ' learned';
 }
 
 let hudLast = 0;
@@ -729,6 +767,12 @@ function workSteps(q) {
     s.push(`exponent = ${q.n} + 1 = <em>${q.r2}</em>`);
     return s;
   }
+  if (q.kind === 'partial') {
+    s.push('hold the other variable still, then differentiate');
+    s.push(`∂f/∂x = 2a·x = 2(${q.a.toFixed(1)})x → at x=1: <em>${fmt(q.r1)}</em>`);
+    s.push(`∂f/∂y = 2b·y = 2(${q.b.toFixed(1)})y → at y=1: <em>${fmt(q.r2)}</em>`);
+    return s;
+  }
   const disc = q.b * q.b - 4 * q.c;
   s.push(`Δ = b² − 4c = ${(q.b * q.b).toFixed(2)} − ${(4 * q.c).toFixed(2)} = <em>${disc.toFixed(2)}</em>`);
   if (disc < 0) { s.push('Δ < 0 → no real roots'); return s; }
@@ -756,8 +800,10 @@ function renderAsk() {
     el.innerHTML = '<span class="eqx">x² +</span><input id="f1" type="number" step="0.5" value="5" /><span class="eqx">x +</span><input id="f2" type="number" step="0.5" value="6" />' + btn;
   } else if (k === 'deriv') {
     el.innerHTML = '<span class="eqx">d/dx</span><input id="f1" type="number" step="1" value="3" /><span class="eqx">x^</span><input id="f2" type="number" step="1" value="2" />' + btn;
-  } else {
+  } else if (k === 'integ') {
     el.innerHTML = '<span class="eqx">∫</span><input id="f1" type="number" step="1" value="3" /><span class="eqx">x^</span><input id="f2" type="number" step="1" value="2" /><span class="eqx">dx</span>' + btn;
+  } else {
+    el.innerHTML = '<span class="eqx">f =</span><input id="f1" type="number" step="0.5" value="2" /><span class="eqx">x² +</span><input id="f2" type="number" step="0.5" value="1" /><span class="eqx">y²</span>' + btn;
   }
   $('askBtn').addEventListener('click', askQuestion);
 }
@@ -798,6 +844,7 @@ function renderHUD(force = false) {
 
   renderAsk();
   renderMemory();
+  renderRecord();
 }
 
 /* ------------------------------------------------------------------ */
@@ -1127,7 +1174,7 @@ function drawPaper() {
 
   /* ---------- plot ---------- */
   const px0 = 400, px1 = 966, py0 = 104, py1 = 596;
-  const calculus = q.kind === 'deriv' || q.kind === 'integ';
+  const calculus = q.kind === 'deriv' || q.kind === 'integ' || q.kind === 'partial';
   const R = calculus ? 2 : (q.R || levelR());
   const xlo = calculus ? -2.2 : -R - 1;
   const xhi = calculus ? 2.2 : R + 1;
@@ -1136,12 +1183,14 @@ function drawPaper() {
     if (q.kind === 'linear') return q.a * x + q.b;
     if (q.kind === 'system') return q.s - x;
     if (q.kind === 'quad') return x * x + q.b * x + q.c;
+    if (q.kind === 'partial') return q.a * 2 * x;
     return q.a * Math.pow(x, q.n);
   };
   const f2 = x => {
     if (q.kind === 'system') return x - q.d;
     if (q.kind === 'deriv') return q.n * q.a * Math.pow(x, q.n - 1);
     if (q.kind === 'integ') return q.a / (q.n + 1) * Math.pow(x, q.n + 1);
+    if (q.kind === 'partial') return q.b * 2 * x;
     return null;
   };
 
@@ -1215,7 +1264,7 @@ function drawPaper() {
   } else {
     c.fillStyle = 'rgba(60,52,38,.55)';
     c.font = '600 14px "Quicksand",sans-serif';
-    c.fillText(q.kind === 'deriv' ? 'f(x) and f′(x)' : 'f(x) and ∫f', px0 + 14, py0 + 24);
+    c.fillText(q.kind === 'deriv' ? 'f(x) and f′(x)' : (q.kind === 'integ' ? 'f(x) and ∫f' : '∂f/∂x and ∂f/∂y'), px0 + 14, py0 + 24);
   }
 
   paperTex.needsUpdate = true;
@@ -1253,7 +1302,8 @@ function drawBoard() {
     system: 'add and subtract to cancel one unknown.',
     quad: 'the discriminant decides how many roots.',
     deriv: 'the power comes down, the power drops by one.',
-    integ: 'the power goes up, divide by the new power.'
+    integ: 'the power goes up, divide by the new power.',
+    partial: 'two variables. hold one still, differentiate the other.'
   };
   c.fillText(subs[L.key], 60, 244);
 
@@ -1682,6 +1732,9 @@ function askQuestion() {
     const coef = n * f1, exp = n - 1;
     q = { kind: 'deriv', a: f1, n, R, s1: 16, s2: 4, x: [f1 / 4, n / 4], t: [coef / 16, exp / 4], r1: coef, r2: exp,
           text: 'd/dx ( ' + f1.toFixed(1) + 'x^' + n + ' )' };
+  } else if (k === 'partial') {
+    q = { kind: 'partial', a: f1, b: f2, R, s1: 12, s2: 12, x: [f1 / 5, f2 / 5], t: [(2 * f1) / 12, (2 * f2) / 12], r1: 2 * f1, r2: 2 * f2,
+          text: 'f = ' + f1.toFixed(1) + 'x² ' + signStr(f2) + ' ' + Math.abs(f2).toFixed(1) + 'y²  at (1,1)' };
   } else {
     const n = Math.max(1, Math.round(f2));
     const coef = f1 / (n + 1), exp = n + 1;
@@ -1706,6 +1759,9 @@ function askQuestion() {
 /*  boot                                                               */
 /* ------------------------------------------------------------------ */
 decodeBrain();
+renderRecord();
+window.addEventListener('beforeunload', saveRecord);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveRecord(); });
 renderHubs();
 window.__dbg = {
   jump(level) {
