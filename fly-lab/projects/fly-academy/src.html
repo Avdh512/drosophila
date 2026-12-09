@@ -145,7 +145,7 @@
   .btn:disabled{opacity:.38;cursor:not-allowed}
 
   .work{border:1px solid var(--line);border-radius:18px;padding:10px 13px;background:rgba(20,28,23,.35)}
-  #memory{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:168px;overflow:auto}
+  #memory{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:112px;overflow:auto}
   #memory li{display:flex;flex-direction:column;gap:2px;opacity:.42;transition:.3s}
   #memory li.on{opacity:1}
   #memory b{font-family:var(--display);font-size:10.5px;letter-spacing:.08em;color:var(--cream-2);text-transform:uppercase}
@@ -278,15 +278,16 @@
     </div>
 
     <div class="work">
+      <div class="label">Generations per topic</div>
+      <canvas id="genChart" width="720" height="360" style="display:block;width:100%;height:132px;margin-top:6px"></canvas>
+    </div>
+    <div class="work">
       <div class="label">Memory</div>
       <ul id="memory"></ul>
       <div id="record" class="muted" style="font-size:10px;margin-top:6px"></div>
     </div>
 
-    <div class="work">
-      <div class="label">Generations per topic</div>
-      <canvas id="genChart" width="720" height="360" style="display:block;width:100%;height:150px;margin-top:6px"></canvas>
-    </div>
+
 
     <div class="work" id="bookCard">
       <div class="label">Book <span id="bookMeta" class="muted">NCERT Ch 4</span></div>
@@ -618,14 +619,15 @@ function evaluate() {
 }
 
 const BOOK = [
-  { a: 2, b: -7, c: 3, ref: 'Ex 4.3 Q1(i)' },
-  { a: 2, b: 1, c: -4, ref: 'Ex 4.3 Q1(ii)' },
-  { a: 1, b: -3, c: 2, ref: 'Ex 4.3 Q3(ii)' },
-  { a: 1, b: -3, c: -1, ref: 'Ex 4.3 Q3(i)' },
   { a: 1, b: -3, c: -10, ref: 'Ex 4.2 Q1(i)' },
   { a: 2, b: 1, c: -6, ref: 'Ex 4.2 Q1(ii)' },
   { a: 16, b: -8, c: 1, ref: 'Ex 4.2 Q1(iv)' },
-  { a: 100, b: -20, c: 1, ref: 'Ex 4.2 Q1(v)' }
+  { a: 100, b: -20, c: 1, ref: 'Ex 4.2 Q1(v)' },
+  { a: 2, b: -7, c: 3, ref: 'Ex 4.3 Q1(i)' },
+  { a: 2, b: 1, c: -4, ref: 'Ex 4.3 Q1(ii)' },
+  { a: 1, b: -3, c: -1, ref: 'Ex 4.3 Q3(i)' },
+  { a: 1, b: -3, c: 2, ref: 'Ex 4.3 Q3(ii)' },
+  { a: 2, b: -6, c: 3, ref: 'Ex 4.4 Q1(iii)' }
 ];
 
 S.book = { open: false, i: 0, tries: 0, marks: [] };
