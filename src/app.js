@@ -76,7 +76,11 @@ for (const f of flies) {
     head.prepend(b);
   }
 }
-ui.setTop(1, 0);
+if (saved) {
+  matchNo = saved.matchNo || 1;
+  for (let i = 0; i < flies.length; i++) flies[i].wins = (saved.wins && saved.wins[i]) || 0;
+}
+ui.setTop(matchNo, 0);
 world.setCampus();
 resetAll();
 world.createEyeView(document.getElementById('eye'));
@@ -214,6 +218,8 @@ function endMatch(w) {
   ui.showWinner(w.name, matchNo, w.points, second, w.color, escapes);
   ui.toast(`<b>${esc(w.name)}</b> takes match ${matchNo} · ${score}`);
 
+  saveBest(true);
+
   let n = 10;
   ui.setCountdown(n);
   if (countdown) clearInterval(countdown);
@@ -238,6 +244,7 @@ function newMatch() {
   ui.hideWinner();
   resetAll();
   ui.setTop(matchNo, 0);
+  saveBest(true);
 }
 
 // ------------------------------------------------------------------- loop ---
@@ -452,8 +459,9 @@ ro.observe(stageWrap);
 
 // ------------------------------------------------------------------ save ----
 // only ever write a fly's brain when its best score has improved
-function saveBest() {
-  let improved = false;
+function saveBest(force = false) {
+  // best brains only when they improve; scores when forced (match ends, unload)
+  let improved = !!force;
   for (let i = 0; i < flies.length; i++) {
     if (flies[i].bestScore > lastSavedBest[i] + 1e-6) improved = true;
   }
@@ -465,6 +473,10 @@ function saveBest() {
         v: 4,
         at: Date.now(),
         board,
+        matchNo,
+        wins: flies.map((f) => f.wins),
+        points: flies.map((f) => f.points),
+        escapes: flies.map((f) => f.escapes),
         flies: flies.map((f) => ({
           name: f.name,
           level: f.level,
@@ -498,7 +510,7 @@ function loadSave() {
 }
 
 setInterval(saveBest, 4000);
-window.addEventListener('pagehide', saveBest);
+window.addEventListener('pagehide', () => saveBest(true));
 
 requestAnimationFrame(frame);
 

@@ -1662,3 +1662,15 @@ body.fs-lock::before {
 }
 
 body.fs-lock::before { display: none; }
+
+/* eye insets: higher, stereo pair */
+.povFrame { top: 8px; right: 8px; width: 34%; }
+.povFrame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: rgba(234, 226, 204, 0.22);
+}

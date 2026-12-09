@@ -362,8 +362,9 @@ export class World {
     });
     const eyeMat = new THREE.MeshStandardMaterial({
       color: style === 1 ? 0xa31414 : 0xc0151d,
-      roughness: 0.26,
+      roughness: 0.3,
       metalness: 0.12,
+      flatShading: true,
     });
     const dark = new THREE.MeshStandardMaterial({ color: 0x241812, roughness: 0.85 });
     const black = new THREE.MeshStandardMaterial({ color: 0x16181c, roughness: 0.5 });
@@ -404,7 +405,7 @@ export class World {
 
     for (const s of [-1, 1]) {
       const eye = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), eyeMat);
-      eye.scale.set(0.055, 0.063, 0.055);
+      eye.scale.set(0.06, 0.069, 0.06);
       eye.position.set(s * 0.05, 0.193, 0.184);
       g.add(eye);
       const shine = new THREE.Mesh(
@@ -764,17 +765,27 @@ export class World {
         const fy = h - (row * hh + 40) - fh;
         const pfx = Math.sin(wk.psi);
         const pfz = Math.cos(wk.psi);
+        const rx = Math.cos(wk.psi);
+        const rz = -Math.sin(wk.psi);
         const ey = FLOOR + 0.5;
+        const fw2 = fw / 2;
         this.eyeCam.layers.set(0);
         this.eyeCam.layers.enable(k + 1);
-        this.eyeCam.aspect = fw / fh;
+        this.eyeCam.aspect = fw2 / fh;
         this.eyeCam.updateProjectionMatrix();
-        this.eyeCam.position.set(a.x + wk.x + pfx * 0.6, ey, a.z + wk.z + pfz * 0.6);
-        this.eyeCam.lookAt(a.x + wk.prey.x, FLOOR + 0.18, a.z + wk.prey.z);
-        r.setViewport(fx, fy, fw, fh);
-        r.setScissor(fx, fy, fw, fh);
-        r.clearDepth();
-        r.render(this.scene, this.eyeCam);
+        for (let e = 0; e < 2; e++) {
+          const off = e === 0 ? -0.075 : 0.075;
+          this.eyeCam.position.set(
+            a.x + wk.x + pfx * 0.55 + rx * off,
+            ey,
+            a.z + wk.z + pfz * 0.55 + rz * off,
+          );
+          this.eyeCam.lookAt(a.x + wk.prey.x, FLOOR + 0.18, a.z + wk.prey.z);
+          r.setViewport(fx + e * fw2, fy, fw2, fh);
+          r.setScissor(fx + e * fw2, fy, fw2, fh);
+          r.clearDepth();
+          r.render(this.scene, this.eyeCam);
+        }
       }
     }
     r.setScissorTest(false);
