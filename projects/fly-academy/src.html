@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Fly Academy — quadratic roots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#26302a;
+    --bg-deep:#1b241f;
+    --cream:#efe6cf;
+    --cream-2:#d8cfb8;
+    --dim:#9dab98;
+    --line:rgba(239,230,207,.16);
+    --line-2:rgba(239,230,207,.30);
+    --blue:#6b91cf;
+    --coral:#d0694f;
+    --sage:#a3b48c;
+    --display:"Quicksand",system-ui,sans-serif;
+    --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg-deep);color:var(--cream);overflow:hidden;
+    font-family:var(--body);-webkit-font-smoothing:antialiased;
+  }
+  #app{
+    display:grid;grid-template-columns:minmax(0,1fr) 404px;
+    height:100vh;height:100dvh;overflow:hidden;
+  }
+
+  #scene-wrap{position:relative;min-width:0;overflow:hidden;background:#1b241f;height:100%}
+  #gl{position:absolute;top:0;left:0;width:100%;height:100%;display:block;outline:none}
+  .vignette{
+    position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 52%, rgba(0,0,0,0) 38%, rgba(12,18,14,.42) 78%, rgba(10,14,11,.72) 100%);
+  }
+
+  .topbar{
+    position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;
+    pointer-events:none;z-index:3;gap:12px;
+  }
+  .tag{
+    display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:600;
+    font-size:10.5px;letter-spacing:.06em;color:var(--cream);
+    background:rgba(20,28,23,.55);border:1px solid var(--line);border-radius:999px;
+    padding:8px 15px;backdrop-filter:blur(8px);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px rgba(107,145,207,.8)}
+
+  .subs{
+    position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
+    width:min(78%,760px);text-align:center;pointer-events:none;z-index:3;
+  }
+  .subs span{
+    display:inline-block;padding:11px 24px;
+    background:rgba(20,28,23,.62);border:1px solid var(--line);border-radius:999px;
+    backdrop-filter:blur(10px);
+    font-family:var(--display);font-weight:600;font-size:16px;line-height:1.4;color:var(--cream);
+    text-shadow:0 1px 14px rgba(0,0,0,.6);
+  }
+  .hint3d{
+    position:absolute;right:22px;bottom:20px;font-size:9px;letter-spacing:.16em;
+    text-transform:uppercase;color:rgba(239,230,207,.34);pointer-events:none;
+  }
+
+  #loader{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:20px;background:var(--bg-deep);z-index:5;transition:opacity .7s;
+  }
+  #loader.hidden{opacity:0;pointer-events:none}
+  #loader p{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+  .spinner{
+    width:30px;height:30px;border-radius:50%;
+    border:1px solid rgba(239,230,207,.16);border-top-color:var(--blue);
+    animation:spin 1.1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  #hud > *{flex-shrink:0}
+  #hud{
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E"),
+      radial-gradient(120% 40% at 100% 0%, rgba(107,145,207,.10), transparent 60%),
+      radial-gradient(90% 40% at 0% 100%, rgba(208,105,79,.07), transparent 60%),
+      #222c26;
+    border-left:1px solid var(--line);
+    padding:18px 16px 12px;overflow-y:auto;overflow-x:hidden;
+    display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;
+  }
+
+  .brand-row{display:flex;align-items:center;gap:12px}
+  .mark{
+    width:34px;height:34px;border-radius:50%;flex-shrink:0;
+    border:1px solid var(--line-2);display:grid;place-items:center;
+    font-size:14px;color:var(--blue);
+  }
+  .brand{font-family:var(--display);font-size:22px;font-weight:700;line-height:1.05;letter-spacing:.01em}
+  .sub{font-size:11px;color:var(--dim);margin-top:3px}
+
+  .nav{display:flex;flex-wrap:wrap;gap:7px}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    font-family:var(--display);font-weight:600;font-size:11.5px;color:var(--dim);
+    background:rgba(20,28,23,.35);transition:.25s;cursor:default;white-space:nowrap;
+  }
+  .pill .pd{width:6px;height:6px;border-radius:50%;background:rgba(239,230,207,.28);transition:.25s}
+  .pill.on{color:var(--cream);border-color:rgba(107,145,207,.55);background:rgba(107,145,207,.14)}
+  .pill.on .pd{background:var(--blue);box-shadow:0 0 8px rgba(107,145,207,.9)}
+  .pill.done{color:var(--cream-2)}
+  .pill.done .pd{background:var(--sage)}
+
+  .now{
+    border:1px solid var(--line);border-radius:18px;padding:13px 15px 12px;
+    background:linear-gradient(180deg,rgba(38,48,42,.85),rgba(30,38,33,.85));
+  }
+  .label{font-family:var(--display);font-weight:600;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+  .now-eq{
+    font-family:var(--display);font-weight:600;font-size:27px;line-height:1.15;color:var(--cream);
+    letter-spacing:.005em;
+  }
+  .now-sub{
+    margin-top:12px;display:flex;justify-content:space-between;gap:10px;
+    font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.5;
+  }
+  .now-sub b{font-weight:600;color:var(--cream-2)}
+
+  .ask{border:1px solid var(--line);border-radius:18px;padding:10px 13px;background:rgba(20,28,23,.35)}
+  .ask .label{margin-bottom:9px}
+  .ask .label span{color:var(--dim);text-transform:none;letter-spacing:0;font-weight:400}
+  .ask-row{display:flex;align-items:center;gap:7px}
+  .eqx{font-family:var(--mono);font-size:13px;color:var(--cream-2)}
+  .ask-row input{
+    width:56px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;
+    color:var(--cream);font-family:var(--mono);font-size:13px;padding:7px 8px;outline:none;
+  }
+  .ask-row input:focus{border-color:rgba(107,145,207,.6)}
+  .btn.tiny{flex:0 0 auto;padding:8px 14px;font-size:11px;margin-left:auto}
+  .btn:disabled{opacity:.38;cursor:not-allowed}
+
+  .work{border:1px solid var(--line);border-radius:18px;padding:10px 13px;background:rgba(20,28,23,.35)}
+  #memory{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  #memory li{display:flex;flex-direction:column;gap:2px;opacity:.42;transition:.3s}
+  #memory li.on{opacity:1}
+  #memory b{font-family:var(--display);font-size:10.5px;letter-spacing:.08em;color:var(--cream-2);text-transform:uppercase}
+  #memory span{font-family:var(--mono);font-size:11px;color:var(--dim)}
+  #memory li.on span{color:#a9c0e6}
+  .now-rule{font-family:var(--mono);font-size:11.5px;color:#9fc0f0;margin-top:8px}
+
+  #brain{display:block;width:100%;height:86px;margin-top:6px;border-radius:10px;background:rgba(0,0,0,.22)}
+  .muted{color:var(--dim);text-transform:none;letter-spacing:0;font-weight:400}
+
+  .work ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:92px;overflow:hidden}
+  .work li{
+    font-family:var(--mono);font-size:11px;color:var(--cream-2);line-height:1.55;
+    padding-left:14px;position:relative;opacity:0;transform:translateY(3px);
+    animation:stepIn .35s forwards;
+  }
+  .work li:before{content:"›";position:absolute;left:0;color:var(--blue)}
+  .work li b{font-weight:600;color:#f0e7d2}
+  .work li em{font-style:normal;color:#9fc0f0}
+  @keyframes stepIn{to{opacity:1;transform:none}}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:rgba(20,28,23,.35);
+  }
+  .stat{padding:9px 10px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat label{display:block;font-size:9.5px;color:var(--dim);margin-bottom:6px;font-family:var(--display);font-weight:600;letter-spacing:.04em}
+  .stat b{font-family:var(--mono);font-size:15.5px;font-weight:600;color:var(--cream)}
+  .stat b small{font-size:9px;color:var(--dim);margin-left:1px}
+
+  .chart{border:1px solid var(--line);border-radius:18px;padding:11px 13px 9px;background:rgba(20,28,23,.35)}
+  .chart .cap{display:flex;justify-content:space-between;font-family:var(--display);font-weight:600;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  #spark{display:block;width:100%;height:56px}
+
+  .log{border:1px solid var(--line);border-radius:18px;padding:11px 13px;min-height:96px;overflow:hidden;flex-shrink:0;background:rgba(20,28,23,.35)}
+  .log ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;max-height:58px;overflow:hidden}
+  .log li{font-size:11px;color:var(--dim);padding-left:14px;position:relative;line-height:1.45}
+  .log li:before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:rgba(239,230,207,.25)}
+  .log li.ok{color:#b6c9a2}.log li.ok:before{background:var(--sage)}
+  .log li.bad{color:#dc9a86}.log li.bad:before{background:var(--coral)}
+  .log li.hi{color:#a9c0e6}.log li.hi:before{background:var(--blue)}
+
+  .speed{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:600;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  input[type=range]{flex:1;accent-color:var(--blue);height:2px}
+
+  .ctrl{display:flex;gap:8px}
+  .btn{
+    flex:1;cursor:pointer;border-radius:999px;padding:12px 10px;
+    font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.03em;
+    border:1px solid var(--line-2);background:transparent;color:var(--cream);
+    transition:.2s;
+  }
+  .btn:hover{background:rgba(239,230,207,.08);border-color:var(--cream-2)}
+  .btn.primary{background:var(--cream);color:#22302a;border-color:var(--cream)}
+  .btn.primary:hover{background:#fff8e6}
+
+  .fine{font-size:9.5px;color:rgba(239,230,207,.34);line-height:1.7;margin:auto 0 0;text-align:center}
+
+  @media (max-width:1120px){
+    #app{grid-template-columns:minmax(0,1fr) 350px}
+    #hud{padding:18px 15px 12px;gap:12px}
+    .now-eq{font-size:23px}
+    .stat{padding:10px 8px}
+    .stat b{font-size:13.5px}
+  }
+  @media (max-width:720px){
+    #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+    #scene-wrap{height:auto}
+    #hud{border-left:0;border-top:1px solid var(--line);max-height:56vh}
+    .subs{bottom:14px;width:90%}
+    .subs span{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="scene-wrap">
+    <canvas id="gl"></canvas>
+    <div class="vignette"></div>
+    <div class="topbar">
+      <div class="tag"><span class="dot"></span> Live · Specimen 01</div>
+      <div class="tag"><span id="tagLevel">Level I · Linear</span> · Session <span id="session">1</span></div>
+    </div>
+    <div class="subs"><span id="caption">seated, pencilled, and not yet told the answer.</span></div>
+    <div class="hint3d">drag to orbit · scroll to zoom</div>
+    <div id="loader"><div class="spinner"></div><p>loading the fly</p></div>
+  </main>
+
+  <aside id="hud">
+    <div class="brand-row">
+      <div class="mark">✳</div>
+      <div>
+        <div class="brand">Fly Academy</div>
+        <div class="sub">Linear → systems → quadratics</div>
+      </div>
+    </div>
+
+    <div class="nav" id="pills">
+      <div class="pill on" data-l="0"><span class="pd"></span>I · Linear</div>
+      <div class="pill" data-l="1"><span class="pd"></span>II · Systems</div>
+      <div class="pill" data-l="2"><span class="pd"></span>III · Quadratics</div>
+    </div>
+
+    <div class="now">
+      <div class="label">On her desk</div>
+      <div class="now-eq" id="eq">x + 3.0 = 0</div>
+      <div class="now-rule" id="rule">a·x + b = 0 → x = −b / a</div>
+      <div class="now-sub">
+        <span>answer <b id="truth">x = −3.00</b></span>
+        <span id="fit">err 0.000</span>
+      </div>
+    </div>
+
+    <div class="ask" id="askBox">
+      <div class="label">Ask her one <span id="askState">· still learning</span></div>
+      <div class="ask-row" id="askFields">
+        <span class="eqx">x +</span>
+        <input id="f1" type="number" step="0.5" value="3" />
+        <span class="eqx">= 0</span>
+        <button class="btn tiny" id="askBtn" disabled>Solve</button>
+      </div>
+    </div>
+
+    <div class="work">
+      <div class="label">Memory</div>
+      <ul id="memory"></ul>
+    </div>
+
+    <div class="work">
+      <div class="label">Brain <span id="brainMeta" class="muted">—</span></div>
+      <canvas id="brain" width="720" height="240"></canvas>
+    </div>
+
+    <div class="work">
+      <div class="label">Her working</div>
+      <ol id="workSteps"></ol>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><label>Generation</label><b id="iter">0</b></div>
+      <div class="stat"><label>Solved</label><b id="acc">0<small>%</small></b></div>
+      <div class="stat"><label>Error</label><b id="rmse">—</b></div>
+      <div class="stat"><label>Levels</label><b id="solved">0</b></div>
+    </div>
+
+    
+
+    <div class="log">
+      <div class="label" style="margin-bottom:8px">Notebook</div>
+      <ul id="logList"></ul>
+    </div>
+
+    <div class="speed">
+      <span>Speed</span>
+      <input id="speed" type="range" min="1" max="8" value="3" />
+      <span id="speedVal" style="width:24px;text-align:right">3×</span>
+    </div>
+
+    <div class="ctrl">
+      <button class="btn primary" id="pause">Pause</button>
+      <button class="btn" id="newEq">New question</button>
+    </div>
+
+    <p class="fine">Fly mesh: Katsamenis et al. 2025 · CC BY 4.0<br>Rendered live with three.js</p>
+  </aside>
+</div>
+
+<script src="brain-data.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ------------------------------------------------------------------ */
+/*  helpers                                                           */
+/* ------------------------------------------------------------------ */
+const rnd = (a, b) => a + Math.random() * (b - a);
+function randn() {
+  let u = 0, v = 0;
+  while (u === 0) u = Math.random();
+  while (v === 0) v = Math.random();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmt = (n, d = 2) => (Math.abs(n) < 5e-3 && d <= 2 ? 0 : n).toFixed(d);
+const $ = id => document.getElementById(id);
+const signStr = v => (v < 0 ? '−' : '+');
+
+/* ------------------------------------------------------------------ */
+/*  state                                                              */
+/* ------------------------------------------------------------------ */
+const S = {
+  level: 0,
+  memory: [],
+  stage: 0,
+  running: true,
+  speed: 3,
+  iter: 0,
+  session: 1,
+  semester: 1,
+  passed: 0,
+  streak: 0,
+  hist: [],
+  log: [],
+  gradTimer: 0,
+  panic: 0,
+  caption: 'seated, pencilled, and not yet told the answer.',
+  captionUntil: 0,
+  started: performance.now(),
+  cur: null,
+  hold: false,
+  learned: false,
+  acc: 0,
+  loss: 0,
+  testLoss: 0
+};
+
+const LEVELS = [
+  { key: 'linear', name: 'Linear equations', short: 'I · Linear',
+    rule: 'a·x + b = 0   →   x = −b / a' },
+  { key: 'system', name: '2×2 systems', short: 'II · Systems',
+    rule: 'x + y = s ,  x − y = d   →   x = (s+d)/2', },
+  { key: 'quad', name: 'Quadratics', short: 'III · Quadratics',
+    rule: 'x² + bx + c = 0   →   x = (−b ± √Δ) / 2' }
+];
+
+function levelR() {
+  return 4 + S.level * 2 + (S.semester - 1) * 4;
+}
+
+/* ------------------------------------------------------------------ */
+/*  the policy: a small net searched by trial and error                */
+/* ------------------------------------------------------------------ */
+const NH = 10;
+const NP = NH * 2 + NH + 2 * NH + 2;
+
+function unpack(p) {
+  let i = 0;
+  const W1 = [], b1 = [], W2 = [], b2 = [];
+  for (let j = 0; j < NH; j++) W1.push([p[i++], p[i++]]);
+  for (let j = 0; j < NH; j++) b1.push(p[i++]);
+  for (let k = 0; k < 2; k++) { const row = []; for (let j = 0; j < NH; j++) row.push(p[i++]); W2.push(row); }
+  for (let k = 0; k < 2; k++) b2.push(p[i++]);
+  return { W1, b1, W2, b2 };
+}
+
+function forwardNet(n, x) {
+  const out = [n.b2[0], n.b2[1]];
+  for (let j = 0; j < NH; j++) {
+    const h = Math.tanh(n.b1[j] + n.W1[j][0] * x[0] + n.W1[j][1] * x[1]);
+    out[0] += n.W2[0][j] * h;
+    out[1] += n.W2[1][j] * h;
+  }
+  return out;
+}
+
+let mu = new Float32Array(NP).map(() => randn() * 0.32);
+let sig = new Float32Array(NP).fill(0.38);
+let bestReward = 0;
+let gen = 0;
+let testSet = [];
+
+function resetPolicy() {
+  mu = new Float32Array(NP).map(() => randn() * 0.32);
+  sig = new Float32Array(NP).fill(0.38);
+  bestReward = 0;
+  gen = 0;
+  S.iter = 0;
+  S.hist = [];
+}
+
+/* ------------------------------------------------------------------ */
+/*  questions                                                          */
+/* ------------------------------------------------------------------ */
+function makeQuestion() {
+  const R = levelR();
+  const kind = LEVELS[S.level].key;
+
+  if (kind === 'linear') {
+    const a = 1;
+    const b = rnd(-R, R);
+    const r = -b / a;
+    return {
+      kind, a, b, R,
+      x: [b / R, a], t: [r / R, r / R],
+      r1: r, r2: r,
+      text: `${a.toFixed(1)}x ${signStr(b)} ${Math.abs(b).toFixed(1)} = 0`,
+      roots: `x = ${fmt(r)}`
+    };
+  }
+
+  if (kind === 'system') {
+    const s = rnd(-R, R), d = rnd(-R, R);
+    const x = (s + d) / 2, y = (s - d) / 2;
+    return {
+      kind, s, d, R,
+      x: [s / R, d / R], t: [x / R, y / R],
+      r1: x, r2: y,
+      text: `x + y = ${s.toFixed(1)} ,  x − y = ${d.toFixed(1)}`,
+      roots: `x = ${fmt(x)} ,  y = ${fmt(y)}`
+    };
+  }
+
+  const b = rnd(-R, R);
+  let cHi = Math.min(R * 1.1, (b * b) / 4 - 0.3);
+  const cLo = -R * 1.1;
+  if (!(cHi > cLo)) cHi = cLo + 0.2;
+  const c = rnd(cLo, cHi);
+  const disc = b * b - 4 * c;
+  const r1 = (-b + Math.sqrt(disc)) / 2;
+  const r2 = (-b - Math.sqrt(disc)) / 2;
+  return {
+    kind: 'quad', b, c, R,
+    x: [b / R, c / R], t: [r1 / R, r2 / R],
+    r1, r2,
+    text: `x² ${signStr(b)} ${Math.abs(b).toFixed(1)}x ${signStr(c)} ${Math.abs(c).toFixed(1)} = 0`,
+    roots: `${fmt(r1)} , ${fmt(r2)}`
+  };
+}
+
+function newTestSet() { testSet = Array.from({ length: 40 }, makeQuestion); }
+
+function predictWith(p, q) {
+  const y = forwardNet(unpack(p), q.x);
+  const R = q.R || levelR();
+  return [y[0] * R, y[1] * R];
+}
+function predict(q) { return predictWith(mu, q); }
+function relErr(p, q) {
+  const y = forwardNet(unpack(p), q.x);
+  const e0 = Math.max(Math.abs(y[0] - q.t[0]), Math.abs(y[1] - q.t[1]));
+  const e1 = Math.max(Math.abs(y[0] - q.t[1]), Math.abs(y[1] - q.t[0]));
+  return Math.min(e0, e1);
+}
+
+function rewardOf(p, set) {
+  let t = 0;
+  for (const s of set) t += Math.exp(-3 * relErr(p, s));
+  return t / set.length;
+}
+
+function evaluate() {
+  let ok = 0, sum = 0;
+  for (const q of testSet) {
+    const e = relErr(mu, q);
+    sum += e;
+    if (e < 0.11) ok++;
+  }
+  S.acc = ok / testSet.length;
+  S.testLoss = sum / testSet.length;
+  S.loss = S.testLoss;
+}
+
+const POP = 36, ELITE = 9, BATCH = 10;
+
+function generation() {
+  const set = Array.from({ length: BATCH }, makeQuestion);
+  const cands = [];
+  for (let q = 0; q < POP; q++) {
+    const p = new Float32Array(NP);
+    for (let i = 0; i < NP; i++) p[i] = mu[i] + sig[i] * randn();
+    cands.push({ p, r: rewardOf(p, set) });
+  }
+  cands.sort((a, b) => b.r - a.r);
+  const elite = cands.slice(0, ELITE);
+
+  for (let i = 0; i < NP; i++) {
+    let m = 0;
+    for (const e of elite) m += e.p[i];
+    m /= ELITE;
+    let v = 0;
+    for (const e of elite) v += (e.p[i] - m) * (e.p[i] - m);
+    mu[i] += 0.7 * (m - mu[i]);
+    sig[i] = Math.max(0.03, Math.sqrt(v / ELITE));
+  }
+
+  gen++;
+  S.iter = gen;
+  bestReward = Math.max(bestReward, cands[0].r);
+  S.hist.push(bestReward);
+  if (S.hist.length > 200) S.hist.shift();
+
+  const pick = set[(Math.random() * set.length) | 0];
+  const pr = predict(pick);
+  pick.pred = pr;
+  pick.err = Math.max(Math.abs(pr[0] - pick.r1), Math.abs(pr[1] - pick.r2));
+  pick.ok = pick.err < 0.45;
+  if (!S.hold) S.cur = pick;
+
+  if (pick.ok) S.streak++;
+  else { if (S.streak > 8) logEvent("missed one after " + S.streak + " clean. that stung.", "bad"); S.streak = 0; S.panic = 0.8; }
+
+  if (gen % 5 === 0) evaluate();
+  if (gen % 9 === 0) logEvent(`trial ${gen}: ${fmt(pr[0])}, ${fmt(pr[1])} → reward ${cands[0].r.toFixed(2)}`, cands[0].r > 0.6 ? "ok" : "");
+
+  if ((bestReward > 0.8 && gen > 110) || (S.acc > 0.82 && gen > 180)) promote();
+}
+
+function promote() {
+  S.gradTimer = 2.4;
+  S.passed++;
+  spawnConfetti();
+
+  const L = LEVELS[S.level];
+  if (!S.memory.includes(L.key)) {
+    S.memory.push(L.key);
+    logEvent(`learned: ${L.name}`, "ok");
+    if (S.memory.length >= LEVELS.length && !S.learned) {
+      S.learned = true;
+      const st = $('askState'); if (st) st.textContent = '· ready';
+      logEvent("LEARNED · ask her anything", "ok");
+      S.caption = "she knows all three. ask her one.";
+      S.captionUntil = Infinity;
+    }
+    renderMemory();
+  }
+
+  if (S.level < LEVELS.length - 1) {
+    S.level++;
+    S.caption = `${L.name} — passed. next: ${LEVELS[S.level].name.toLowerCase()}.`;
+    logEvent(`level up → ${LEVELS[S.level].name}`, "hi");
+  } else {
+    S.semester++;
+    S.caption = "all three. she is insufferable about it.";
+    logEvent(`semester ${S.semester}: harder numbers`, "hi");
+  }
+  S.captionUntil = Infinity;
+  renderHUD(true);
+}
+
+function afterPromote() {
+  resetPolicy();
+  newTestSet();
+  S.streak = 0;
+  S.hold = false;
+  drawBoard();
+  drawPaper();
+  renderHUD(true);
+}
+
+function renderMemory() {
+  const el = $('memory');
+  if (!el) return;
+  el.innerHTML = LEVELS.map(l => {
+    const on = S.memory.includes(l.key);
+    return `<li class="${on ? 'on' : ''}"><b>${l.short}</b><span>${on ? l.rule : '— not yet —'}</span></li>`;
+  }).join('');
+}
+
+/* ------------------------------------------------------------------ */
+/*  captions + log                                                     */
+/* ------------------------------------------------------------------ */
+const CAPS = {
+  linear: ['one unknown. one line. one crossing point.', 'a x plus b. that is the whole crime.',
+           'divide both sides. do not overthink it.', 'the answer is where the line hits zero.'],
+  system: ['two lines. one meeting point.', 'add them. subtract them. something cancels.',
+           'x and y are in this together.', 'two equations, two suspects.'],
+  quad: ['two roots, or none, or the same one twice.', 'the discriminant decides before i do.',
+         'parabola. it always comes back down.', 'b squared minus four a c. again.']
+};
+
+function maybeCaption(now) {
+  if (now < S.captionUntil) return;
+  if (S.gradTimer > 0) return;
+  if (S.panic > 0) { S.caption = 'no. that is not it.'; S.captionUntil = now + 2200; return; }
+  if (bestReward > 0.7) { S.caption = 'getting warm. do not stop.'; S.captionUntil = now + 2800; return; }
+  const pool = CAPS[LEVELS[S.level].key] || CAPS.quad;
+  S.caption = pool[(Math.random() * pool.length) | 0];
+  S.captionUntil = now + rnd(3000, 4600);
+}
+
+function logEvent(text, kind = '') {
+  S.log.unshift({ text, kind });
+  if (S.log.length > 7) S.log.pop();
+  renderLog();
+}
+function renderLog() {
+  $('logList').innerHTML = S.log.map(e => `<li class="${e.kind}">${e.text}</li>`).join('');
+}
+
+let hudLast = 0;
+
+let workKey = '';
+let workQ = null;
+let workShown = 0;
+let workAt = 0;
+
+function setWork(q, force) {
+  if (!q) return;
+  const key = q.text;
+  if (key === workKey && !force) return;
+  const done = workQ && workShown >= workSteps(workQ).length;
+  if (!force && workQ && !done && performance.now() - workAt < 5200) return;
+  workKey = key;
+  workQ = q;
+  workShown = 1;
+  workAt = performance.now();
+  paintWork();
+}
+
+function paintWork() {
+  const el = $('workSteps');
+  if (!el || !workQ) return;
+  const steps = workSteps(workQ);
+  el.innerHTML = steps.slice(0, workShown).map(t => '<li>' + t + '</li>').join('');
+}
+const quadStr = (b, c) => `x² ${signStr(b)} ${Math.abs(b).toFixed(1)}x ${signStr(c)} ${Math.abs(c).toFixed(1)} = 0`;
+
+function workSteps(q) {
+  if (!q) return [];
+  const s = [];
+  if (q.kind === 'linear') {
+    s.push('a·x + b = 0  →  x = −b / a');
+    s.push(`x = −(${q.b.toFixed(2)}) / ${q.a.toFixed(2)} = <em>${fmt(q.r1)}</em>`);
+    s.push(`check: ${q.a.toFixed(1)} × ${fmt(q.r1)} + ${q.b.toFixed(1)} = 0`);
+    return s;
+  }
+  if (q.kind === 'system') {
+    s.push(`x + y = ${q.s.toFixed(2)}`);
+    s.push(`x − y = ${q.d.toFixed(2)}`);
+    s.push(`add: 2x = ${(q.s + q.d).toFixed(2)}  →  x = <em>${fmt(q.r1)}</em>`);
+    s.push(`subtract: 2y = ${(q.s - q.d).toFixed(2)}  →  y = <em>${fmt(q.r2)}</em>`);
+    s.push(`check: ${fmt(q.r1)} + ${fmt(q.r2)} = ${(q.r1 + q.r2).toFixed(2)}`);
+    return s;
+  }
+  const disc = q.b * q.b - 4 * q.c;
+  s.push(`Δ = b² − 4c = ${(q.b * q.b).toFixed(2)} − ${(4 * q.c).toFixed(2)} = <em>${disc.toFixed(2)}</em>`);
+  if (disc < 0) { s.push('Δ < 0 → no real roots'); return s; }
+  const rt = Math.sqrt(disc);
+  s.push(`√Δ = <em>${rt.toFixed(2)}</em>`);
+  s.push(`x₁ = (−b + √Δ)/2 = <em>${fmt(q.r1)}</em>`);
+  s.push(`x₂ = (−b − √Δ)/2 = <em>${fmt(q.r2)}</em>`);
+  return s;
+}
+
+let askLevel = -1;
+function renderAsk() {
+  if (askLevel === S.level) return;
+  askLevel = S.level;
+  const el = $('askFields');
+  if (!el) return;
+  const k = LEVELS[S.level].key;
+  if (k === 'linear') {
+    el.innerHTML = '<span class="eqx">x +</span><input id="f1" type="number" step="0.5" value="3" /><span class="eqx">= 0</span>' +
+      '<button class="btn tiny" id="askBtn"' + (S.learned ? '' : ' disabled') + '>Solve</button>';
+  } else if (k === 'system') {
+    el.innerHTML = '<span class="eqx">s</span><input id="f1" type="number" step="0.5" value="6" />' +
+      '<span class="eqx">d</span><input id="f2" type="number" step="0.5" value="2" />' +
+      '<button class="btn tiny" id="askBtn"' + (S.learned ? '' : ' disabled') + '>Solve</button>';
+  } else {
+    el.innerHTML = '<span class="eqx">x² +</span><input id="f1" type="number" step="0.5" value="5" />' +
+      '<span class="eqx">x +</span><input id="f2" type="number" step="0.5" value="6" />' +
+      '<button class="btn tiny" id="askBtn"' + (S.learned ? '' : ' disabled') + '>Solve</button>';
+  }
+  $('askBtn').addEventListener('click', askQuestion);
+}
+
+function renderHUD(force = false) {
+  const now = performance.now();
+  if (!force && now - hudLast < 110) return;
+  hudLast = now;
+
+  const q = S.cur;
+  if (q) {
+    $('eq').textContent = q.text;
+    $('truth').textContent = q.roots;
+    $('fit').textContent = 'err ' + (q.err == null ? '—' : q.err.toFixed(3));
+    setWork(q);
+  }
+  $('rule').textContent = LEVELS[S.level].rule;
+
+  $('iter').textContent = S.iter.toLocaleString('en-US');
+  $('acc').innerHTML = Math.round(S.acc * 100) + '<small>%</small>';
+  $('rmse').textContent = S.testLoss ? Math.sqrt(S.testLoss).toFixed(2) : '—';
+  $('solved').textContent = S.memory.length;
+  $('session').textContent = S.session;
+  const tl = $('tagLevel');
+  if (tl) tl.textContent = 'Level ' + LEVELS[S.level].short.replace(' · ', ' · ');
+
+  document.querySelectorAll('.pill').forEach(p => {
+    const i = +p.dataset.l;
+    p.classList.toggle('on', i === S.level);
+    p.classList.toggle('done', i < S.level);
+  });
+
+  const secs = Math.floor((now - S.started) / 1000);
+  const clk = $('clock');
+  if (clk) clk.textContent = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');
+
+  if ($('caption').textContent !== S.caption) $('caption').textContent = S.caption;
+
+  renderAsk();
+  renderMemory();
+}
+
+/* ------------------------------------------------------------------ */
+/*  the real connectome                                                    */
+/* ------------------------------------------------------------------ */
+let brainPts = null;
+let brainCtx = null;
+let brainAt = 0;
+const BRAIN_COLORS = ['#6b91cf','#8fb0e8','#a3b48c','#d0694f','#c8a24a','#7f9bd6','#9ec9a0','#c98d7f'];
+
+function decodeBrain() {
+  const B = window.FLY_BRAIN;
+  if (!B || !B.points) return;
+  const bin = atob(B.points);
+  const n = Math.floor(bin.length / 7);
+  const pts = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) pts[i] = bin.charCodeAt(i);
+  brainPts = { buf: pts, n };
+  const meta = $('brainMeta');
+  if (meta) meta.textContent = B.stats.validBodies.toLocaleString('en-US') + ' neurons · 25.57M synapses';
+}
+
+function drawBrain(now) {
+  const cv = $('brain');
+  if (!cv || !brainPts) return;
+  if (!brainCtx) brainCtx = cv.getContext('2d');
+  if (now - brainAt < 180) return;
+  brainAt = now;
+
+  const w = cv.width, hh = cv.height;
+  const c = brainCtx;
+  c.clearRect(0, 0, w, hh);
+  const { buf, n } = brainPts;
+
+  const B = window.FLY_BRAIN.stats.bounds;
+  const rx = B.max[0] - B.min[0];
+  const rz = B.max[2] - B.min[2];
+  const span = Math.max(rx, rz);
+  const sx = (rx / span) * (w * 0.86);
+  const sz = (rz / span) * (hh * 0.86);
+  const ox = w / 2 - sx / 2;
+  const oz = hh / 2 - sz / 2;
+
+  for (let i = 0; i < n; i++) {
+    const o = i * 7;
+    const cls = buf[o];
+    const x = (buf[o + 1] << 8 | buf[o + 2]) / 65535;
+    const z = (buf[o + 5] << 8 | buf[o + 6]) / 65535;
+    c.fillStyle = BRAIN_COLORS[cls % BRAIN_COLORS.length];
+    c.globalAlpha = 0.28 + 0.3 * ((i % 11) / 11);
+    c.fillRect(ox + x * sx, oz + z * sz, 1.5, 1.5);
+  }
+  c.globalAlpha = 1;
+
+  const t = now / 1000;
+  for (let k = 0; k < 7; k++) {
+    const i = ((k * 7337) + Math.floor(t * 9)) % n;
+    const o = i * 7;
+    const x = (buf[o + 1] << 8 | buf[o + 2]) / 65535;
+    const z = (buf[o + 5] << 8 | buf[o + 6]) / 65535;
+    c.beginPath();
+    c.arc(ox + x * sx, oz + z * sz, 2.4, 0, Math.PI * 2);
+    c.fillStyle = 'rgba(239,230,207,.9)';
+    c.fill();
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  three.js scene                                                     */
+/* ------------------------------------------------------------------ */
+const wrapEl = $('scene-wrap');
+const canvasEl = $('gl');
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  $('loader').innerHTML = '<p>WebGL is not available</p>';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.14;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b241f);
+scene.fog = new THREE.FogExp2(0x1b241f, 0.0048);
+
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 800);
+const controls = new OrbitControls(camera, canvasEl);
+controls.target.set(0, 5.4, 2.6);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.enablePan = false;
+controls.minDistance = 18;
+controls.maxDistance = 90;
+controls.minPolarAngle = 0.5;
+controls.maxPolarAngle = 1.45;
+controls.autoRotate = false;
+
+function std(color, rough = 0.7, metal = 0.05) {
+  return new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+}
+
+scene.add(new THREE.HemisphereLight(0xa8c0d8, 0x2a2f1e, 0.95));
+const amb = new THREE.DirectionalLight(0xdbe4cf, 0.55);
+amb.position.set(-18, 26, 22);
+scene.add(amb);
+
+const key = new THREE.SpotLight(0xffe9c6, 780, 0, 0.85, 0.8, 2);
+key.position.set(14, 26, 10);
+key.target.position.set(0, 0, 6);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.bias = -0.0012;
+key.shadow.camera.near = 4;
+key.shadow.camera.far = 70;
+scene.add(key, key.target);
+
+const rim = new THREE.PointLight(0x6b91cf, 95, 0, 2);
+rim.position.set(-22, 12, -10);
+scene.add(rim);
+
+const fill = new THREE.PointLight(0xd0694f, 55, 0, 2);
+fill.position.set(24, 8, 20);
+scene.add(fill);
+
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(220, 130), std(0x20291f, 1, 0));
+wall.position.set(0, 32, -48);
+wall.receiveShadow = true;
+scene.add(wall);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), std(0x151b16, 1, 0));
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -20;
+scene.add(floor);
+
+const deskMat = std(0x352a1c, 0.52, 0.12);
+const desk = new THREE.Mesh(new THREE.BoxGeometry(112, 4, 76), deskMat);
+desk.position.set(0, -2, 2);
+desk.castShadow = true; desk.receiveShadow = true;
+scene.add(desk);
+
+/* ---------- props ---------- */
+function tube(a, b, r, mat) {
+  const dir = new THREE.Vector3().subVectors(b, a);
+  const len = dir.length();
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 10), mat);
+  mesh.position.copy(a).add(b).multiplyScalar(0.5);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+  mesh.castShadow = true;
+  return mesh;
+}
+
+const brass = std(0x7a5a22, 0.32, 0.85);
+const base = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.5, 0.9, 28), brass);
+base.position.set(24, 0.45, -18);
+scene.add(base);
+scene.add(tube(new THREE.Vector3(24, 0.8, -18), new THREE.Vector3(24, 14, -18), 0.4, brass));
+scene.add(tube(new THREE.Vector3(24, 14, -18), new THREE.Vector3(17.5, 15.5, -8), 0.4, brass));
+
+const shade = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 4.2, 4.6, 30, 1, true), std(0x14100a, 0.4, 0.6));
+shade.position.set(17.5, 15.2, -8);
+shade.rotation.z = 0.12;
+shade.material.side = THREE.DoubleSide;
+scene.add(shade);
+
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(1.15, 20, 16), new THREE.MeshBasicMaterial({ color: 0xffe2b0 }));
+bulb.position.set(17.5, 13.4, -8);
+scene.add(bulb);
+
+const bulbLight = new THREE.PointLight(0xffe0b4, 300, 0, 2);
+bulbLight.position.set(17.5, 12.6, -8);
+scene.add(bulbLight);
+
+const bookCols = [0x25323c, 0x4a2b22, 0x2c3a28];
+for (let i = 0; i < 3; i++) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(10 - i * 0.8, 2, 7.5), std(bookCols[i], 0.8, 0.06));
+  b.position.set(-23 + i * 0.7, 1 + i * 2, -8 + i * 0.5);
+  b.rotation.y = -0.18 + i * 0.06;
+  b.castShadow = true; b.receiveShadow = true;
+  scene.add(b);
+}
+
+const mug = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.7, 4, 26), std(0x120f0b, 0.35, 0.4));
+mug.position.set(22, 2, -13);
+mug.castShadow = true;
+scene.add(mug);
+const handle = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.32, 10, 20), std(0x120f0b, 0.35, 0.4));
+handle.position.set(22, 2.3, -11.6);
+handle.rotation.y = Math.PI / 2;
+scene.add(handle);
+
+const paperBallMat = std(0xd8cdb2, 0.95, 0.0);
+for (const [bx, by, bz, br] of [[-4.6, 0.55, 13.6, 0.55], [-3.3, 0.45, 14.4, 0.45], [-6.0, 0.5, 14.2, 0.5]]) {
+  const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(br, 1), paperBallMat);
+  ball.position.set(bx, by, bz);
+  ball.rotation.set(rnd(0, 3), rnd(0, 3), rnd(0, 3));
+  ball.castShadow = true; ball.receiveShadow = true;
+  scene.add(ball);
+}
+
+const eraser = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.7, 1.1), std(0x8f3f34, 0.8, 0.03));
+eraser.position.set(1.8, 0.35, 8.8);
+eraser.rotation.y = 0.5;
+eraser.castShadow = true;
+scene.add(eraser);
+
+/* ---------- sheet ---------- */
+const PAPER_W = 1024, PAPER_H = 680;
+const paperCanvas = document.createElement('canvas');
+paperCanvas.width = PAPER_W; paperCanvas.height = PAPER_H;
+const pctx = paperCanvas.getContext('2d');
+const paperTex = new THREE.CanvasTexture(paperCanvas);
+paperTex.colorSpace = THREE.SRGBColorSpace;
+paperTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+const paperMat = new THREE.MeshStandardMaterial({
+  map: paperTex, roughness: 0.94, metalness: 0.0,
+  emissive: 0xffffff, emissiveMap: paperTex, emissiveIntensity: 0.13
+});
+const paper = new THREE.Mesh(new THREE.PlaneGeometry(20.5, 13.6), paperMat);
+paper.rotation.x = -Math.PI / 2;
+const paperGroup = new THREE.Group();
+paperGroup.position.set(3.5, 0.09, 0.5);
+paperGroup.rotation.y = -0.07;
+paperGroup.add(paper);
+paper.receiveShadow = true;
+scene.add(paperGroup);
+
+/* ---------- board ---------- */
+const BOARD_W = 1024, BOARD_H = 512;
+const boardCanvas = document.createElement('canvas');
+boardCanvas.width = BOARD_W; boardCanvas.height = BOARD_H;
+const bctx = boardCanvas.getContext('2d');
+const boardTex = new THREE.CanvasTexture(boardCanvas);
+boardTex.colorSpace = THREE.SRGBColorSpace;
+
+const board = new THREE.Mesh(
+  new THREE.PlaneGeometry(30, 14),
+  new THREE.MeshStandardMaterial({
+    map: boardTex, roughness: 0.95, metalness: 0,
+    emissive: 0xffffff, emissiveMap: boardTex, emissiveIntensity: 0.26
+  })
+);
+board.position.set(-1, 7.6, -22);
+scene.add(board);
+
+const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(33, 17, 1), std(0x1a1208, 0.7, 0.25));
+boardFrame.position.set(-1, 7.6, -22.9);
+scene.add(boardFrame);
+
+/* ------------------------------------------------------------------ */
+/*  paper texture: the parabola + the roots                            */
+/* ------------------------------------------------------------------ */
+function drawPaper() {
+  const c = pctx, W = PAPER_W, H = PAPER_H;
+  c.clearRect(0, 0, W, H);
+
+  c.fillStyle = '#f3ead6'; c.fillRect(0, 0, W, H);
+  const g = c.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, 'rgba(255,255,255,.55)');
+  g.addColorStop(0.65, 'rgba(255,250,235,0)');
+  g.addColorStop(1, 'rgba(200,178,138,.32)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 600; i++) {
+    c.fillStyle = 'rgba(120,100,70,' + (Math.random() * 0.045) + ')';
+    c.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+  }
+
+  const L = LEVELS[S.level];
+  c.textAlign = 'left';
+  c.fillStyle = 'rgba(60,52,38,.55)';
+  c.font = '600 18px "Quicksand",sans-serif';
+  c.fillText('SHEET ' + String(S.session).padStart(2, '0') + ' · ' + L.name.toUpperCase() + ' · SEM ' + S.semester, 64, 56);
+  c.strokeStyle = 'rgba(120,100,70,.25)'; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(64, 70); c.lineTo(W - 64, 70); c.stroke();
+
+  const q = S.cur || makeQuestion();
+  const pred = q.pred || [q.r1, q.r2];
+
+  c.fillStyle = 'rgba(120,100,70,.85)';
+  c.font = '600 15px "Quicksand",sans-serif';
+  c.fillText('THE QUESTION', 64, 122);
+
+  c.fillStyle = '#241d14';
+  c.font = q.kind === 'quad' ? '600 26px "JetBrains Mono",monospace' : '600 24px "JetBrains Mono",monospace';
+  const words = q.text.split(' ,  ');
+  c.fillText(words[0], 64, 158);
+  if (words[1]) c.fillText(words[1], 64, 190);
+
+  let y = 236;
+  c.fillStyle = 'rgba(120,100,70,.85)';
+  c.font = '600 15px "Quicksand",sans-serif';
+  c.fillText(q.kind === 'linear' ? 'HER ROOT' : 'HER ANSWER', 64, y);
+  c.fillStyle = '#b4651e';
+  c.font = '600 27px "JetBrains Mono",monospace';
+  c.fillText(fmt(pred[0]) + (q.kind === 'linear' ? '' : '   ' + fmt(pred[1])), 64, y + 34);
+
+  y += 74;
+  c.fillStyle = 'rgba(120,100,70,.85)';
+  c.font = '600 15px "Quicksand",sans-serif';
+  c.fillText('TRUE', 64, y);
+  c.fillStyle = '#2c4a6b';
+  c.font = '600 27px "JetBrains Mono",monospace';
+  c.fillText(fmt(q.r1) + (q.kind === 'linear' ? '' : '   ' + fmt(q.r2)), 64, y + 34);
+
+  c.fillStyle = q.ok ? 'rgba(60,110,80,.9)' : 'rgba(160,70,50,.9)';
+  c.font = '700 20px "Quicksand",sans-serif';
+  c.fillText(q.ok ? '✓  correct' : '✗  wrong', 64, y + 78);
+
+  c.fillStyle = 'rgba(60,52,38,.65)';
+  c.font = '600 14px "JetBrains Mono",monospace';
+  c.fillText('err ' + (q.err == null ? '—' : q.err.toFixed(3)), 64, y + 112);
+  c.fillText('gen ' + S.iter + '   reward ' + bestReward.toFixed(2), 64, y + 136);
+
+  /* ---------- plot ---------- */
+  const px0 = 400, px1 = 966, py0 = 104, py1 = 596;
+  const R = q.R || levelR();
+  const xlo = -R - 1, xhi = R + 1;
+
+  let ys = [];
+  const samples = 60;
+  for (let i = 0; i <= samples; i++) {
+    const x = xlo + (i / samples) * (xhi - xlo);
+    if (q.kind === 'linear') ys.push(q.a * x + q.b);
+    else if (q.kind === 'system') { ys.push(q.s - x); ys.push(x - q.d); }
+    else ys.push(x * x + q.b * x + q.c);
+  }
+  let ymin = Math.min(0, ...ys), ymax = Math.max(0, ...ys);
+  const pad = (ymax - ymin) * 0.12 + 0.8;
+  ymin -= pad; ymax += pad;
+
+  const X = x => px0 + ((x - xlo) / (xhi - xlo)) * (px1 - px0);
+  const Y = v => py1 - ((v - ymin) / (ymax - ymin)) * (py1 - py0);
+
+  c.fillStyle = 'rgba(255,255,255,.42)';
+  c.fillRect(px0, py0, px1 - px0, py1 - py0);
+  c.strokeStyle = 'rgba(120,100,70,.12)'; c.lineWidth = 1;
+  for (let i = 0; i <= 8; i++) {
+    const gx = px0 + (i / 8) * (px1 - px0);
+    c.beginPath(); c.moveTo(gx, py0); c.lineTo(gx, py1); c.stroke();
+    const gy = py0 + (i / 8) * (py1 - py0);
+    c.beginPath(); c.moveTo(px0, gy); c.lineTo(px1, gy); c.stroke();
+  }
+
+  c.strokeStyle = 'rgba(70,58,42,.55)'; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(px0, Y(0)); c.lineTo(px1, Y(0)); c.stroke();
+  c.beginPath(); c.moveTo(X(0), py0); c.lineTo(X(0), py1); c.stroke();
+
+  c.strokeStyle = '#2c4a6b'; c.lineWidth = 4; c.lineJoin = 'round';
+  c.beginPath();
+  for (let i = 0; i <= 120; i++) {
+    const x = xlo + (i / 120) * (xhi - xlo);
+    let v;
+    if (q.kind === 'linear') v = q.a * x + q.b;
+    else if (q.kind === 'system') v = q.s - x;
+    else v = x * x + q.b * x + q.c;
+    i ? c.lineTo(X(x), Y(v)) : c.moveTo(X(x), Y(v));
+  }
+  c.stroke();
+
+  if (q.kind === 'system') {
+    c.strokeStyle = '#6b91cf';
+    c.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const x = xlo + (i / 120) * (xhi - xlo);
+      const v = x - q.d;
+      i ? c.lineTo(X(x), Y(v)) : c.moveTo(X(x), Y(v));
+    }
+    c.stroke();
+  }
+
+  // true answers
+  if (q.kind === 'system') {
+    c.fillStyle = '#f3ead6'; c.strokeStyle = '#2c4a6b'; c.lineWidth = 3;
+    c.beginPath(); c.arc(X(q.r1), Y(q.r2), 8, 0, Math.PI * 2); c.fill(); c.stroke();
+  } else if (q.kind === 'linear') {
+    c.fillStyle = '#f3ead6'; c.strokeStyle = '#2c4a6b'; c.lineWidth = 3;
+    c.beginPath(); c.arc(X(q.r1), Y(0), 8, 0, Math.PI * 2); c.fill(); c.stroke();
+  } else {
+    for (const r of [q.r1, q.r2]) {
+      c.fillStyle = '#f3ead6'; c.strokeStyle = '#2c4a6b'; c.lineWidth = 3;
+      c.beginPath(); c.arc(X(r), Y(0), 8, 0, Math.PI * 2); c.fill(); c.stroke();
+    }
+  }
+
+  // her guesses
+  c.strokeStyle = 'rgba(176,100,34,.9)'; c.lineWidth = 3;
+  const mark = (gx, gy) => {
+    c.beginPath();
+    c.moveTo(gx - 7, gy - 7); c.lineTo(gx + 7, gy + 7);
+    c.moveTo(gx + 7, gy - 7); c.lineTo(gx - 7, gy + 7);
+    c.stroke();
+  };
+  if (q.kind === 'system') mark(X(pred[0]), Y(pred[1]));
+  else if (q.kind === 'linear') mark(X(pred[0]), Y(0));
+  else { mark(X(pred[0]), Y(0)); mark(X(pred[1]), Y(0)); }
+
+  paperTex.needsUpdate = true;
+}
+
+function drawBoard() {
+  const c = bctx, W = BOARD_W, H = BOARD_H;
+  c.fillStyle = '#1e2a23'; c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 40; i++) {
+    const r = 80 + Math.random() * 220;
+    const g = c.createRadialGradient(Math.random() * W, Math.random() * H, 0, 0, 0, r);
+    g.addColorStop(0, 'rgba(200,170,110,' + (Math.random() * 0.02) + ')');
+    g.addColorStop(1, 'rgba(200,170,110,0)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+  }
+
+  const L = LEVELS[S.level];
+  c.textAlign = 'left';
+  c.fillStyle = 'rgba(163,180,140,.95)';
+  c.font = '600 20px "Quicksand",sans-serif';
+  c.fillText('TODAY', 60, 70);
+
+  c.fillStyle = 'rgba(239,230,207,.97)';
+  c.font = '600 46px "Quicksand",sans-serif';
+  c.fillText(L.name.toLowerCase(), 60, 124);
+
+  c.fillStyle = 'rgba(107,145,207,.95)';
+  c.font = '500 38px "JetBrains Mono",monospace';
+  c.fillText(L.rule.replace(/   →   /, ' → '), 60, 200);
+
+  c.fillStyle = 'rgba(239,230,207,.45)';
+  c.font = '400 20px "Nunito Sans",sans-serif';
+  const subs = {
+    linear: 'one unknown. isolate it.',
+    system: 'add and subtract to cancel one unknown.',
+    quad: 'the discriminant decides how many roots.'
+  };
+  c.fillText(subs[L.key], 60, 244);
+
+  LEVELS.forEach((lv, i) => {
+    c.fillStyle = i === S.level ? 'rgba(239,230,207,.95)' : (i < S.level ? 'rgba(163,180,140,.6)' : 'rgba(239,230,207,.22)');
+    c.font = '600 19px "Quicksand",sans-serif';
+    c.fillText(lv.short, 60 + i * 300, 330);
+  });
+
+  c.strokeStyle = 'rgba(239,230,207,.12)'; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(60, 360); c.lineTo(W - 60, 360); c.stroke();
+  c.strokeStyle = 'rgba(107,145,207,.9)'; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(60, 360); c.lineTo(60 + (W - 120) * clamp(bestReward, 0, 1), 360); c.stroke();
+
+  c.fillStyle = 'rgba(239,230,207,.5)';
+  c.font = '500 20px "JetBrains Mono",monospace';
+  c.fillText('reward ' + bestReward.toFixed(2) + '   gen ' + gen + '   semester ' + S.semester, 60, 410);
+
+  boardTex.needsUpdate = true;
+}
+
+/* ------------------------------------------------------------------ */
+/*  the student: 3D fly                                                */
+/* ------------------------------------------------------------------ */
+const FLY_B64 = "__FLY_B64__";
+
+let flyPivot = null, flyBaseY = 0, flyBaseX = 0, flyBaseZ = 9.5;
+
+function b64ToBuffer(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
+
+function buildChair(x, z) {
+  const g = new THREE.Group();
+  const wood = std(0x5c4128, 0.58, 0.05);
+  const seatY = 3.0;
+
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(9.5, 0.9, 8), wood);
+  seat.position.set(0, seatY, 0);
+  seat.castShadow = true; seat.receiveShadow = true;
+  g.add(seat);
+
+  const back = new THREE.Mesh(new THREE.BoxGeometry(9.5, 6.4, 0.8), wood);
+  back.position.set(0, seatY + 3.6, -4.1);
+  back.rotation.x = -0.12;
+  back.castShadow = true;
+  g.add(back);
+
+  for (const sy of [2.2, 4.4]) {
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.7, 0.5), std(0x6b4c30, 0.58, 0.05));
+    slat.position.set(0, seatY + sy, -3.75);
+    g.add(slat);
+  }
+
+  for (const [lx, lz] of [[-4.1, -3.2], [4.1, -3.2], [-4.1, 3.2], [4.1, 3.2]]) {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.34, seatY, 10), wood);
+    leg.position.set(lx, seatY / 2, lz);
+    leg.castShadow = true;
+    g.add(leg);
+  }
+
+  g.position.set(x, 0, z);
+  g.rotation.y = Math.PI / 2;
+  scene.add(g);
+  return g;
+}
+
+function buildPencilProp(from, to) {
+  const g = new THREE.Group();
+  const dir = new THREE.Vector3().subVectors(to, from);
+  const len = dir.length();
+  const unit = dir.clone().normalize();
+
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, len, 10), std(0xc8952f, 0.55, 0.15));
+  body.position.copy(from).add(to).multiplyScalar(0.5);
+  body.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), unit);
+  body.castShadow = true;
+  g.add(body);
+
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.8, 10), std(0x2a2016, 0.75, 0.05));
+  tip.position.copy(to);
+  tip.quaternion.copy(body.quaternion);
+  tip.rotateX(Math.PI);
+  g.add(tip);
+
+  const ferrule = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.55, 10), std(0xb9b3a2, 0.35, 0.7));
+  ferrule.position.copy(from).addScaledVector(unit, 0.3);
+  ferrule.quaternion.copy(body.quaternion);
+  g.add(ferrule);
+
+  scene.add(g);
+  return g;
+}
+
+new GLTFLoader().parse(b64ToBuffer(FLY_B64), '', (gltf) => {
+  const root = gltf.scene;
+
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const isWing = /wing/i.test(o.name);
+    o.castShadow = !isWing;
+    o.receiveShadow = true;
+    const m = o.material.clone();
+    if (isWing) {
+      m.transparent = true;
+      m.opacity = 0.18;
+      m.depthWrite = false;
+      m.side = THREE.DoubleSide;
+      m.color.set(0xd8c9a8);
+      m.roughness = 0.12;
+      m.metalness = 0.35;
+      m.emissive = new THREE.Color(0x3a2e18);
+      m.emissiveIntensity = 0.7;
+    } else {
+      m.color.set(0xc07f42);
+      m.roughness = 0.42;
+      m.metalness = 0.14;
+      m.emissive = new THREE.Color(0x2a1608);
+      m.emissiveIntensity = 1;
+    }
+    o.material = m;
+  });
+
+  flyPivot = new THREE.Group();
+  flyPivot.add(root);
+  flyPivot.position.set(-11.5, 0, flyBaseZ);
+  flyPivot.rotation.y = -0.2;
+  flyPivot.scale.setScalar(1);
+  scene.add(flyPivot);
+  flyPivot.updateMatrixWorld(true);
+
+  const rawBox = new THREE.Box3().setFromObject(flyPivot);
+  const rawSize = rawBox.getSize(new THREE.Vector3());
+  const k = 10.5 / Math.max(rawSize.x, rawSize.z, 0.0001);
+  flyPivot.scale.setScalar(k);
+  flyPivot.updateMatrixWorld(true);
+
+  const bb = new THREE.Box3().setFromObject(flyPivot);
+  flyPivot.position.y += 3.45 - bb.min.y;
+  flyBaseY = flyPivot.position.y;
+  flyBaseX = flyPivot.position.x;
+
+  buildChair(-11.0, flyBaseZ - 0.6);
+
+  const wb = new THREE.Box3().setFromObject(flyPivot);
+  const wc = wb.getCenter(new THREE.Vector3());
+  const ry = flyPivot.rotation.y;
+  const headDir = new THREE.Vector3(Math.cos(ry), 0, -Math.sin(ry));
+  const head = wc.clone().addScaledVector(headDir, 3.0);
+  head.y = wc.y + 0.55;
+
+  const eyeMat = new THREE.MeshStandardMaterial({
+    color: 0xa81f1a, roughness: 0.18, metalness: 0.1,
+    emissive: new THREE.Color(0x3a0705), emissiveIntensity: 1
+  });
+  for (const side of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.62, 26, 20), eyeMat);
+    eye.position.set(head.x + 0.34, head.y + 0.06, head.z + side * 0.66);
+    eye.scale.set(1.05, 1.15, 0.95);
+    eye.castShadow = true;
+    scene.add(eye);
+  }
+
+  buildPencilProp(
+    new THREE.Vector3(flyBaseX + 5.0, flyBaseY + 2.9, flyBaseZ + 0.4),
+    new THREE.Vector3(-3.6, 0.45, 5.2)
+  );
+
+  $('loader').classList.add('hidden');
+}, (err) => {
+  console.error(err);
+  $('loader').innerHTML = '<p>could not load the model</p>';
+});
+
+/* ------------------------------------------------------------------ */
+/*  dust + confetti                                                    */
+/* ------------------------------------------------------------------ */
+const dustGeo = new THREE.BufferGeometry();
+const dustN = 380;
+const dustPos = new Float32Array(dustN * 3);
+for (let i = 0; i < dustN; i++) {
+  dustPos[i * 3] = rnd(-55, 55);
+  dustPos[i * 3 + 1] = rnd(0, 45);
+  dustPos[i * 3 + 2] = rnd(-45, 25);
+}
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+  color: 0xffd7a0, size: 0.2, transparent: true, opacity: 0.42,
+  depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+}));
+scene.add(dust);
+
+const CONF_N = 260;
+const confGeo = new THREE.BufferGeometry();
+const confPos = new Float32Array(CONF_N * 3).fill(-999);
+const confCol = new Float32Array(CONF_N * 3);
+const confVel = new Float32Array(CONF_N * 3);
+const confLife = new Float32Array(CONF_N);
+confGeo.setAttribute('position', new THREE.BufferAttribute(confPos, 3));
+confGeo.setAttribute('color', new THREE.BufferAttribute(confCol, 3));
+const confetti = new THREE.Points(confGeo, new THREE.PointsMaterial({
+  size: 0.5, vertexColors: true, transparent: true, opacity: 0.95,
+  depthWrite: false, blending: THREE.AdditiveBlending
+}));
+scene.add(confetti);
+
+const CONF_COLORS = [[0.78, 0.63, 0.29], [0.93, 0.82, 0.56], [1, 0.85, 0.5], [0.85, 0.78, 0.6]];
+
+function spawnConfetti() {
+  if (!flyPivot) return;
+  const ox = flyBaseX, oy = flyBaseY + 6, oz = flyBaseZ;
+  for (let i = 0; i < CONF_N; i++) {
+    confPos[i * 3] = ox + rnd(-2, 2);
+    confPos[i * 3 + 1] = oy;
+    confPos[i * 3 + 2] = oz + rnd(-2, 2);
+    confVel[i * 3] = rnd(-9, 9);
+    confVel[i * 3 + 1] = rnd(8, 20);
+    confVel[i * 3 + 2] = rnd(-9, 9);
+    confLife[i] = rnd(1.2, 2.4);
+    const c = CONF_COLORS[(Math.random() * CONF_COLORS.length) | 0];
+    confCol[i * 3] = c[0]; confCol[i * 3 + 1] = c[1]; confCol[i * 3 + 2] = c[2];
+  }
+  confGeo.attributes.color.needsUpdate = true;
+  confGeo.attributes.position.needsUpdate = true;
+}
+
+function updateConfetti(dt) {
+  let dirty = false;
+  for (let i = 0; i < CONF_N; i++) {
+    if (confLife[i] <= 0) continue;
+    confLife[i] -= dt;
+    confVel[i * 3 + 1] -= 16 * dt;
+    confPos[i * 3] += confVel[i * 3] * dt;
+    confPos[i * 3 + 1] += confVel[i * 3 + 1] * dt;
+    confPos[i * 3 + 2] += confVel[i * 3 + 2] * dt;
+    if (confLife[i] <= 0) confPos[i * 3 + 1] = -999;
+    dirty = true;
+  }
+  if (dirty) confGeo.attributes.position.needsUpdate = true;
+}
+
+/* ------------------------------------------------------------------ */
+/*  resize / camera                                                    */
+/* ------------------------------------------------------------------ */
+const FIT_W = 40;
+const FIT_H = 26;
+const VIEW_DIR = new THREE.Vector3(0.04, 0.5, 0.87).normalize();
+
+function fitCamera() {
+  const vfov = (camera.fov * Math.PI) / 180;
+  const tan = Math.tan(vfov / 2);
+  const distH = FIT_W / 2 / (tan * Math.max(camera.aspect, 0.4));
+  const distV = FIT_H / 2 / tan;
+  const d = Math.max(distH, distV);
+  camera.position.copy(controls.target).add(VIEW_DIR.clone().multiplyScalar(d));
+  camera.updateProjectionMatrix();
+}
+
+function resize() {
+  const w = wrapEl.clientWidth, h = wrapEl.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  fitCamera();
+}
+new ResizeObserver(resize).observe(wrapEl);
+window.addEventListener('resize', resize);
+
+/* ------------------------------------------------------------------ */
+/*  sparkline                                                          */
+/* ------------------------------------------------------------------ */
+const spark = $('spark');
+let sctx = null;
+if (spark) {
+  sctx = spark.getContext('2d');
+  const resizeSpark = () => {
+    const r = spark.getBoundingClientRect();
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    spark.width = Math.max(1, Math.round(r.width * d));
+    spark.height = Math.max(1, Math.round(r.height * d));
+    sctx.setTransform(d, 0, 0, d, 0, 0);
+  };
+  new ResizeObserver(resizeSpark).observe(spark);
+  }
+
+function drawSpark() {
+  if (!spark || !spark.clientWidth) return;
+  const w = spark.clientWidth, h = spark.clientHeight;
+  sctx.clearRect(0, 0, w, h);
+  if (S.hist.length < 2) return;
+  const N = Math.min(S.hist.length, 120);
+  const slice = S.hist.slice(S.hist.length - N);
+  const max = Math.max(...slice), min = Math.min(...slice);
+
+  sctx.beginPath();
+  for (let i = 0; i < N; i++) {
+    const v = slice[i];
+    const x = (i / (N - 1)) * w;
+    const t = max === min ? 0.5 : (v - min) / (max - min);
+    const y = h - 4 - (1 - t) * (h - 10);
+    i ? sctx.lineTo(x, y) : sctx.moveTo(x, y);
+  }
+  sctx.strokeStyle = '#6b91cf';
+  sctx.lineWidth = 1.4;
+  sctx.stroke();
+
+  sctx.lineTo(w, h); sctx.lineTo(0, h); sctx.closePath();
+  const g = sctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, 'rgba(107,145,207,.22)');
+  g.addColorStop(1, 'rgba(107,145,207,0)');
+  sctx.fillStyle = g; sctx.fill();
+}
+
+/* ------------------------------------------------------------------ */
+/*  loop                                                               */
+/* ------------------------------------------------------------------ */
+let last = performance.now();
+let lastPaper = 0;
+let lastBoardAcc = -2;
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+
+  if (S.running) {
+    if (S.gradTimer > 0) {
+      S.gradTimer -= dt;
+      if (S.gradTimer <= 0) { S.gradTimer = 0; afterPromote(); }
+    } else {
+      S.genClock = (S.genClock || 0) + dt;
+      const step = 1 / Math.max(1, S.speed);
+      let guard = 0;
+      while (S.genClock >= step && guard++ < 8) { S.genClock -= step; generation(); }
+      if (S.panic > 0) S.panic -= dt;
+    }
+    maybeCaption(now);
+  }
+
+  if (flyPivot) {
+    const t = now / 1000;
+    const panic = S.panic > 0;
+    const happy = S.gradTimer > 0;
+    flyPivot.position.x = flyBaseX + (panic ? Math.sin(t * 38) * 0.18 : 0);
+    flyPivot.position.y = flyBaseY + Math.sin(t * 1.7) * 0.04 + (happy ? Math.abs(Math.sin(t * 6)) * 0.5 : 0);
+    flyPivot.rotation.z = Math.sin(t * 1.2) * 0.012 + (panic ? Math.sin(t * 30) * 0.025 : 0);
+    flyPivot.rotation.y = -0.2 + Math.sin(t * 0.55) * 0.02;
+
+  }
+
+  updateConfetti(dt);
+  dust.rotation.y += dt * 0.012;
+  dust.position.y = Math.sin(now / 4000) * 1.2;
+
+  if (now - lastPaper > 110) { drawPaper(); lastPaper = now; }
+
+  const acc = Math.round(S.acc * 16);
+  if (acc !== lastBoardAcc) { lastBoardAcc = acc; drawBoard(); }
+
+  controls.update();
+  renderer.render(scene, camera);
+
+  if (workQ && workShown < workSteps(workQ).length && now - workAt > 620) {
+    workShown++;
+    workAt = now;
+    paintWork();
+  }
+
+  drawBrain(now);
+  renderHUD();
+  drawSpark();
+  requestAnimationFrame(frame);
+}
+
+/* ------------------------------------------------------------------ */
+/*  controls                                                           */
+/* ------------------------------------------------------------------ */
+$('pause').addEventListener('click', () => {
+  S.running = !S.running;
+  $('pause').textContent = S.running ? 'Pause' : 'Resume';
+});
+$('newEq').addEventListener('click', () => {
+  S.cur = makeQuestion();
+  const pr = predict(S.cur);
+  S.cur.pred = pr.p; S.cur.err = pr.err; S.cur.ok = pr.err < 0.45;
+  S.caption = 'a new one. it pretends not to be nervous.';
+  S.captionUntil = performance.now() + 2600;
+  drawPaper();
+  renderHUD(true);
+});
+$('speed').addEventListener('input', (e) => {
+  S.speed = +e.target.value;
+  $('speedVal').textContent = S.speed + '×';
+});
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') { e.preventDefault(); $('pause').click(); }
+  if (e.key === 'n' || e.key === 'N') $('newEq').click();
+});
+
+function askQuestion() {
+  const k = LEVELS[S.level].key;
+  const f1 = parseFloat($('f1').value) || 0;
+  const f2 = parseFloat($('f2') ? $('f2').value : 0) || 0;
+  const R = levelR();
+  let q;
+
+  if (k === 'linear') {
+    const r = -f1;
+    q = { kind: 'linear', a: 1, b: f1, R, x: [f1 / R, 0], t: [r / R, r / R], r1: r, r2: r,
+          text: 'x ' + signStr(f1) + ' ' + Math.abs(f1).toFixed(1) + ' = 0', roots: 'x = ' + fmt(r) };
+  } else if (k === 'system') {
+    const x = (f1 + f2) / 2, y = (f1 - f2) / 2;
+    q = { kind: 'system', s: f1, d: f2, R, x: [f1 / R, f2 / R], t: [x / R, y / R], r1: x, r2: y,
+          text: 'x + y = ' + f1.toFixed(1) + ' ,  x − y = ' + f2.toFixed(1),
+          roots: 'x = ' + fmt(x) + ' ,  y = ' + fmt(y) };
+  } else {
+    const disc = f1 * f1 - 4 * f2;
+    const r1 = disc >= 0 ? (-f1 + Math.sqrt(disc)) / 2 : NaN;
+    const r2 = disc >= 0 ? (-f1 - Math.sqrt(disc)) / 2 : NaN;
+    q = { kind: 'quad', b: f1, c: f2, R, x: [f1 / R, f2 / R], t: [r1 / R, r2 / R], r1, r2,
+          text: 'x² ' + signStr(f1) + ' ' + Math.abs(f1).toFixed(1) + 'x ' + signStr(f2) + ' ' + Math.abs(f2).toFixed(1) + ' = 0',
+          roots: Number.isFinite(r1) ? fmt(r1) + ' , ' + fmt(r2) : 'no real roots' };
+  }
+
+  const pr = predict(q);
+  q.pred = pr;
+  q.err = Number.isFinite(q.r1) ? Math.max(Math.abs(pr[0] - q.r1), Math.abs(pr[1] - q.r2)) : null;
+  q.ok = q.err != null && q.err < 0.5;
+  S.cur = q;
+  S.hold = true;
+  S.caption = q.ok ? 'that one is yours. she shows the working.' : 'she is close, not clean. look at the working.';
+  S.captionUntil = Infinity;
+  logEvent('asked: ' + q.text, 'hi');
+  drawPaper();
+  renderHUD(true);
+}
+
+/* ------------------------------------------------------------------ */
+/*  boot                                                               */
+/* ------------------------------------------------------------------ */
+decodeBrain();
+window.__dbg = { scene, camera, renderer, controls, THREE, S, getMu: () => mu };
+resize();
+S.cur = makeQuestion();
+const pr0 = predict(S.cur);
+S.cur.pred = pr0;
+S.cur.err = Math.max(Math.abs(pr0[0] - S.cur.r1), Math.abs(pr0[1] - S.cur.r2));
+S.cur.ok = S.cur.err < 0.45;
+newTestSet();
+logEvent('enrolled. seated. pencil issued.', 'hi');
+logEvent('task: find both roots', '');
+drawPaper();
+drawBoard();
+renderHUD(true);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

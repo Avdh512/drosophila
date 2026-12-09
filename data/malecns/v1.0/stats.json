@@ -1,0 +1,45 @@
+{
+ "dataset": "MaleCNS v1.0 (flyem-male-cns)",
+ "license": "CC-BY",
+ "validBodies": 166606,
+ "annotatedRows": 211577,
+ "bodiesWithSoma": 139659,
+ "superclasses": {
+  "descending_neuron": 1308,
+  "visual_projection": 9162,
+  "visual_centrifugal": 563,
+  "cb_intrinsic": 31997,
+  "ol_intrinsic": 81055,
+  "cb_motor": 103,
+  "ascending_neuron": 1812,
+  "cb_endocrine": 68,
+  "cb_sensory": 0,
+  "vnc_intrinsic": 12729,
+  "sensory_descending": 0,
+  "ol_sensory": 28,
+  "efferent_descending": 4,
+  "sensory_ascending": 0,
+  "vnc_efferent": 90,
+  "cb_efferent": 4,
+  "ENS": 1,
+  "efferent_ascending": 8,
+  "vnc_motor": 703,
+  "vnc_sensory": 2,
+  "vnc_endocrine": 22
+ },
+ "bounds": {
+  "min": [
+   2468,
+   4758,
+   10154
+  ],
+  "max": [
+   93668,
+   68996,
+   134531
+  ]
+ },
+ "samplePoints": 23277,
+ "edges": 25574615,
+ "synapses": "25.57M weighted edges (minconf 0.5)"
+}
