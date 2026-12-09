@@ -284,7 +284,7 @@
     </div>
 
     <div class="work" id="bookCard">
-      <div class="label">Book <span id="bookMeta" class="muted">NCERT 4.3</span></div>
+      <div class="label">Book <span id="bookMeta" class="muted">NCERT Ch 4</span></div>
       <div id="bookDots" style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 6px"></div>
       <button class="btn tiny" id="bookBtn" style="margin-left:0;width:100%">Open the book</button>
       <a class="btn tiny" href="worksheet.pdf" target="_blank" rel="noopener"
@@ -515,7 +515,7 @@ function makeQuestion() {
       kind, a, b, c, R: 8, s1: 8, s2: 8,
       x: [(b / a) / 8, (c / a) / 8], t: [r1 / 8, r2 / 8],
       r1, r2,
-      text: `${a}x² ${signStr(b)} ${Math.abs(b)}x ${signStr(c)} ${Math.abs(c)} = 0`
+      text: `${a}x² ${signStr(b)} ${Math.abs(b) === 1 ? '' : Math.abs(b)}x ${signStr(c)} ${Math.abs(c)} = 0`
     };
   }
 
@@ -613,10 +613,14 @@ function evaluate() {
 }
 
 const BOOK = [
-  { a: 2, b: -7, c: 6 }, { a: 3, b: -1, c: -2 }, { a: 2, b: 1, c: -6 },
-  { a: 4, b: -4, c: 1 }, { a: 1, b: -3, c: -10 }, { a: 2, b: 7, c: 3 },
-  { a: 3, b: -5, c: 2 }, { a: 2, b: -1, c: -6 }, { a: 5, b: -13, c: 6 },
-  { a: 2, b: 3, c: -2 }, { a: 3, b: -2, c: -1 }, { a: 6, b: -1, c: -2 }
+  { a: 2, b: -7, c: 3, ref: 'Ex 4.3 Q1(i)' },
+  { a: 2, b: 1, c: -4, ref: 'Ex 4.3 Q1(ii)' },
+  { a: 1, b: -3, c: 2, ref: 'Ex 4.3 Q3(ii)' },
+  { a: 1, b: -3, c: -1, ref: 'Ex 4.3 Q3(i)' },
+  { a: 1, b: -3, c: -10, ref: 'Ex 4.2 Q1(i)' },
+  { a: 2, b: 1, c: -6, ref: 'Ex 4.2 Q1(ii)' },
+  { a: 16, b: -8, c: 1, ref: 'Ex 4.2 Q1(iv)' },
+  { a: 100, b: -20, c: 1, ref: 'Ex 4.2 Q1(v)' }
 ];
 
 S.book = { open: false, i: 0, tries: 0, marks: [] };
@@ -629,7 +633,7 @@ function bookQuestion(entry) {
     kind: 'ncert', a: entry.a, b: entry.b, c: entry.c, R: 8, s1: 8, s2: 8,
     x: [(entry.b / entry.a) / 8, (entry.c / entry.a) / 8],
     t: [r1 / 8, r2 / 8], r1, r2,
-    text: entry.a + 'x² ' + signStr(entry.b) + ' ' + Math.abs(entry.b) + 'x ' + signStr(entry.c) + ' ' + Math.abs(entry.c) + ' = 0'
+    text: entry.a + 'x² ' + signStr(entry.b) + ' ' + (Math.abs(entry.b) === 1 ? '' : Math.abs(entry.b)) + 'x ' + signStr(entry.c) + ' ' + Math.abs(entry.c) + ' = 0'
   };
 }
 
@@ -645,7 +649,7 @@ function renderBook() {
     return '<span style="width:9px;height:9px;border-radius:2px;background:' + c + ';' + ring + '"></span>';
   }).join('');
   const solved = S.book.marks.filter(m => m === 'ok').length;
-  meta.textContent = 'NCERT 4.3 · ' + (S.book.open ? ('Q' + Math.min(S.book.i + 1, BOOK.length)) : (solved + '/' + BOOK.length));
+  meta.textContent = 'NCERT Ch 4 · ' + (S.book.open ? ('Q' + Math.min(S.book.i + 1, BOOK.length)) : (solved + '/' + BOOK.length));
   btn.textContent = S.book.open ? 'Close the book' : (S.book.i >= BOOK.length ? 'Finished · open again' : 'Open the book');
 }
 
@@ -1326,6 +1330,11 @@ function drawPaper() {
 
   const q = S.cur || makeQuestion();
   const pred = q.pred || [q.r1, q.r2];
+  if (q.ref) {
+    c.fillStyle = 'rgba(120,100,70,.6)';
+    c.font = '600 13px "JetBrains Mono",monospace';
+    c.fillText('NCERT · ' + q.ref, 400, 84);
+  }
 
   c.fillStyle = 'rgba(120,100,70,.85)';
   c.font = '600 15px "Quicksand",sans-serif';
@@ -1957,7 +1966,7 @@ function askQuestion() {
     const r2 = disc >= 0 ? (-b - Math.sqrt(disc)) / (2 * a) : NaN;
     q = { kind: 'ncert', a, b, c, R: 8, s1: 8, s2: 8,
           x: [(b / a) / 8, (c / a) / 8], t: [r1 / 8, r2 / 8], r1, r2,
-          text: a + 'x² ' + signStr(b) + ' ' + Math.abs(b) + 'x ' + signStr(c) + ' ' + Math.abs(c) + ' = 0' };
+          text: a + 'x² ' + signStr(b) + ' ' + (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'x ' + signStr(c) + ' ' + Math.abs(c) + ' = 0' };
   } else {
     q = { kind: 'complex', a: f1, b: f2, R, s1: 16, s2: 16, x: [f1 / 4, f2 / 4],
           t: [(f1 * f1 - f2 * f2) / 16, (2 * f1 * f2) / 16],
