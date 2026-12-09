@@ -283,6 +283,11 @@
       <div id="record" class="muted" style="font-size:10px;margin-top:6px"></div>
     </div>
 
+    <div class="work">
+      <div class="label">Generations per topic</div>
+      <canvas id="genChart" width="720" height="360" style="display:block;width:100%;height:150px;margin-top:6px"></canvas>
+    </div>
+
     <div class="work" id="bookCard">
       <div class="label">Book <span id="bookMeta" class="muted">NCERT Ch 4</span></div>
       <div id="bookDots" style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 6px"></div>
@@ -765,6 +770,8 @@ function promote() {
   spawnConfetti();
 
   const L = LEVELS[S.level];
+  if (!RECORD.gens) RECORD.gens = {};
+  if (!RECORD.gens[L.key]) RECORD.gens[L.key] = gen;
   if (!S.memory.includes(L.key)) {
     S.memory.push(L.key);
     logEvent(`learned: ${L.name}`, "ok");
@@ -855,7 +862,7 @@ function renderLog() {
 }
 
 const REC_KEY = 'flylab.record.v1';
-let RECORD = { best: 0, passed: 0, learned: 0, semester: 1, updated: 0 };
+let RECORD = { best: 0, passed: 0, learned: 0, semester: 1, updated: 0, gens: {} };
 try { Object.assign(RECORD, JSON.parse(localStorage.getItem(REC_KEY) || '{}')); } catch (e) {}
 if (RECORD.book) { S.book.i = RECORD.book.i || 0; S.book.marks = RECORD.book.marks || []; }
 
@@ -865,9 +872,50 @@ function saveRecord() {
   RECORD.learned = Math.max(RECORD.learned, S.memory.length);
   RECORD.semester = Math.max(RECORD.semester, S.semester);
   RECORD.book = { i: S.book.i, marks: S.book.marks.slice() };
+  RECORD.gens = RECORD.gens || {};
   RECORD.updated = Date.now();
   try { localStorage.setItem(REC_KEY, JSON.stringify(RECORD)); } catch (e) {}
   renderRecord();
+}
+
+function renderGenChart() {
+  const cv = $('genChart');
+  if (!cv) return;
+  const c = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  c.clearRect(0, 0, W, H);
+
+  const gens = RECORD.gens || {};
+  const max = Math.max(1, ...LEVELS.map(l => gens[l.key] || 0));
+  const row = H / LEVELS.length;
+
+  LEVELS.forEach((l, i) => {
+    const y = i * row + row * 0.18;
+    const bh = row * 0.62;
+    const val = gens[l.key] || (i === S.level ? gen : 0);
+
+    c.fillStyle = 'rgba(239,230,207,.55)';
+    c.font = '600 20px "Quicksand", sans-serif';
+    c.textBaseline = 'middle';
+    c.fillText(l.short, 8, y + bh / 2);
+
+    const x0 = 250, x1 = W - 96;
+    c.fillStyle = 'rgba(239,230,207,.08)';
+    c.fillRect(x0, y, x1 - x0, bh);
+
+    if (val > 0) {
+      const w = Math.max(6, ((x1 - x0) * val) / max);
+      c.fillStyle = i === S.level ? '#6b91cf' : '#a3b48c';
+      c.fillRect(x0, y, w, bh);
+      c.fillStyle = 'rgba(239,230,207,.85)';
+      c.font = '600 19px "JetBrains Mono", monospace';
+      c.fillText(String(val), x0 + w + 10, y + bh / 2);
+    } else {
+      c.fillStyle = 'rgba(239,230,207,.25)';
+      c.font = '500 18px "JetBrains Mono", monospace';
+      c.fillText('—', x1 - 22, y + bh / 2);
+    }
+  });
 }
 
 function renderRecord() {
@@ -1038,6 +1086,7 @@ function renderHUD(force = false) {
   renderAsk();
   renderMemory();
   renderBook();
+  renderGenChart();
   renderRecord();
 }
 
@@ -1992,10 +2041,20 @@ function askQuestion() {
 /* ------------------------------------------------------------------ */
 decodeBrain();
 renderRecord();
+renderGenChart();
 window.addEventListener('beforeunload', saveRecord);
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveRecord(); });
 renderHubs();
 window.__dbg = {
+  seedGens(obj) {
+    RECORD.gens = Object.assign({}, RECORD.gens, obj);
+    RECORD.best = Math.max(RECORD.best, 0.91);
+    RECORD.passed = Math.max(RECORD.passed, Object.keys(RECORD.gens).length);
+    RECORD.learned = Math.max(RECORD.learned, Object.keys(RECORD.gens).length);
+    saveRecord();
+    renderGenChart();
+    return RECORD.gens;
+  },
   jump(level) {
     S.level = Math.max(0, Math.min(LEVELS.length - 1, level));
     resetPolicy();
