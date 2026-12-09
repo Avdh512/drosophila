@@ -1,13 +1,13 @@
 // The training loop. Lives in a worker so the render thread never stutters.
-// Every fly runs its own evolution-strategy policy search against a fixed
-// spiking brain; only the 156-number readout is rewritten.
+// Two flies race through four years of school; the first to finish wins the
+// match. Every fly runs its own evolution-strategy policy search against a
+// fixed spiking brain; only the 156-number readout is rewritten.
 
 import { ES, score, exam, scenariosFor } from './trainer.js';
 import { LEVELS } from './levels.js';
 import { GENOME_SIZE } from './brain.js';
-import { mulberry32 } from './rng.js';
 
-const NAMES = ['Dart', 'Nib', 'Vex', 'Mote', 'Pip', 'Zuzu'];
+const NAMES = ['Dart', 'Nib'];
 const MAX_LEVEL = LEVELS.length - 1;
 
 let flies = [];
@@ -15,7 +15,8 @@ let paused = false;
 let roundsPerSec = 5;
 let running = false;
 let seedBase = 1;
-let roundCount = 0;
+let match = 1;
+let matchOver = false;
 let lastReport = 0;
 let rateMark = { t: 0, n: 0 };
 let gensPerSec = 0;
@@ -28,15 +29,17 @@ self.onmessage = (e) => {
   if (m.type === 'init') boot(m);
   else if (m.type === 'pause') paused = !!m.value;
   else if (m.type === 'speed') roundsPerSec = m.value;
+  else if (m.type === 'newMatch') newMatch();
 };
 
 function boot(m) {
   seedBase = m.seed || 1;
   flies = [];
   const saved = m.saved && Array.isArray(m.saved.flies) ? m.saved.flies : [];
-  for (let i = 0; i < 6; i++) flies.push(makeFly(i, saved[i]));
+  for (let i = 0; i < NAMES.length; i++) flies.push(makeFly(i, saved[i]));
   running = true;
-  roundCount = 0;
+  matchOver = false;
+  match = 1;
   rateMark = { t: performance.now(), n: 0 };
   post(true);
   loop();
@@ -60,9 +63,8 @@ function makeFly(i, saved) {
     examHits: 0,
     lastImprove: 0,
     status: 'learning',
-    alumniAt: 0,
-    totalGrads: 0,
-    prevLevel: -1,
+    yearsWon: 0,
+    series: 0,
     examPhase: (i * 13) % 30,
   };
 
@@ -70,13 +72,15 @@ function makeFly(i, saved) {
     f.level = clampInt(saved.level, 0, MAX_LEVEL);
     f.gen = Math.max(0, saved.gen | 0);
     f.cohort = Math.max(0, saved.cohort | 0);
-    f.totalGrads = Math.max(0, saved.grads | 0);
-    f.name = typeof saved.name === 'string' ? saved.name : NAMES[i];
+    f.yearsWon = Math.min(3, Math.max(0, saved.yearsWon | 0));
+    f.series = Math.max(0, saved.series | 0);
+    if (typeof saved.name === 'string') f.name = saved.name;
     es.setMean(Float32Array.from(saved.weights), Number.isFinite(saved.best) ? saved.best : -1e9);
   } else {
     es.init(0.55);
   }
   f.es.bestScore = Number.isFinite(saved?.best) ? saved.best : -1e9;
+  f.levelGen = f.gen;
   return f;
 }
 
@@ -88,10 +92,10 @@ function clampInt(v, lo, hi) {
 // one generation for one fly
 function advance(f) {
   const level = LEVELS[f.level];
-  const train = scenariosFor(level); // 16 fixed starts
+  const train = scenariosFor(level);
   const cands = f.es.ask();
   const scores = new Float32Array(cands.length);
-  const g = f.gen;
+  const g = f.levelGen;
   for (let c = 0; c < cands.length; c++) {
     const sc = [
       train[(g + c) % 16],
@@ -105,14 +109,13 @@ function advance(f) {
   f.gen++;
   f.levelGen++;
 
-  // held-out-from-this-generation check, used for the curve and for early exam
   const evalSc = [train[(g + 3) % 16], train[(g + 11) % 16]];
   const m = score(f.es.mean, level, evalSc);
   f.ret = m.ret;
   f.catchRate = f.catchRate * 0.82 + (m.hits / 2) * 0.18;
   if (f.es.consider(f.es.mean, m.ret)) {
     f.best = m.ret;
-    f.lastImprove = f.gen;
+    f.lastImprove = f.levelGen;
   }
   f.curve.push(Math.round(m.ret * 10) / 10);
   if (f.curve.length > 220) f.curve.shift();
@@ -125,14 +128,20 @@ function advance(f) {
     if (e.hits === 3) graduate(f, e);
   }
 
+  let nextG = Math.max(90, f.levelGen + 1);
+  while ((nextG - f.examPhase) % 30 !== 0) nextG++;
+  f.untilExam = nextG - f.levelGen;
+
   f.status =
-    f.levelGen > 90 && f.catchRate < 0.22 && f.levelGen - f.lastImprove > 60 ? 'struggling' : 'learning';
+    f.levelGen > 90 && f.catchRate < 0.22 && f.levelGen - f.lastImprove > 60
+      ? 'struggling'
+      : 'learning';
 }
 
 function graduate(f, e) {
   const done = f.level;
-  f.totalGrads++;
   const best = e.times && e.times.length ? Math.min(...e.times) : 0;
+  f.yearsWon++;
   post(0, {
     type: 'event',
     kind: 'graduate',
@@ -140,16 +149,13 @@ function graduate(f, e) {
     name: f.name,
     level: done,
     levelName: LEVELS[done].name,
+    years: f.yearsWon,
     gen: f.gen,
     time: best,
-    cohort: f.cohort,
   });
 
   if (done >= MAX_LEVEL) {
-    f.status = 'alumni';
-    f.alumniAt = performance.now();
-    f.curve = [];
-    post(0);
+    win(f);
     return;
   }
 
@@ -160,49 +166,58 @@ function graduate(f, e) {
   f.examHits = 0;
   f.lastImprove = 0;
   f.ret = 0;
-  // keep the brain, start the new year from what already walks
   f.es.bestScore = -1e9;
   f.es.best.set(f.es.mean);
   f.status = 'learning';
   post(0);
 }
 
-function enroll(f) {
-  const nextCohort = f.cohort + 1;
-  const seed = (seedBase + f.id * 7919 + nextCohort * 104729 + Date.now()) >>> 0;
-  const es = new ES(GENOME_SIZE, seed, { pairs: 6, lr: 0.12, sigma: 0.085 });
-  es.init(0.55);
-  f.es = es;
-  f.cohort = nextCohort;
-  f.level = 0;
-  f.gen = 0;
-  f.levelGen = 0;
-  f.curve = [];
-  f.ret = 0;
-  f.best = -Infinity;
-  f.catchRate = 0;
-  f.examHits = 0;
-  f.lastImprove = 0;
-  f.status = 'learning';
-  f.alumniAt = 0;
-  post(0, { type: 'event', kind: 'enroll', id: f.id, name: f.name, cohort: nextCohort });
+function win(f) {
+  matchOver = true;
+  f.series++;
+  f.status = 'winner';
+  post(0, {
+    type: 'event',
+    kind: 'win',
+    id: f.id,
+    name: f.name,
+    match,
+    years: f.yearsWon,
+    series: f.series,
+  });
+}
+
+function newMatch() {
+  match++;
+  matchOver = false;
+  for (const f of flies) {
+    const seed = (seedBase + f.id * 7919 + match * 104729 + Date.now()) >>> 0;
+    f.es = new ES(GENOME_SIZE, seed, { pairs: 6, lr: 0.12, sigma: 0.085 });
+    f.es.init(0.55);
+    f.level = 0;
+    f.gen = 0;
+    f.levelGen = 0;
+    f.curve = [];
+    f.ret = 0;
+    f.best = -Infinity;
+    f.catchRate = 0;
+    f.examHits = 0;
+    f.lastImprove = 0;
+    f.yearsWon = 0;
+    f.status = 'learning';
+    f.cohort = match;
+  }
+  post(0, { type: 'event', kind: 'newMatch', match });
 }
 
 async function loop() {
   while (running) {
-    if (paused) {
-      await sleep(180);
+    if (paused || matchOver) {
+      await sleep(160);
       continue;
     }
     const t0 = performance.now();
-    for (const f of flies) {
-      if (f.status === 'alumni') {
-        if (f.alumniAt && performance.now() - f.alumniAt > 14000) enroll(f);
-      } else {
-        advance(f);
-      }
-    }
-    roundCount++;
+    for (const f of flies) advance(f);
     rateMark.n++;
     const now = performance.now();
     if (now - rateMark.t > 1000) {
@@ -221,10 +236,12 @@ function post(force = false, extra = null) {
   const now = performance.now();
   if (!force && !extra && now - lastReport < 100) return;
   lastReport = now;
-  const payload = {
+  self.postMessage({
     type: 'progress',
     t: now,
     gensPerSec: Math.round(gensPerSec * 10) / 10,
+    match,
+    matchOver,
     flies: flies.map((f) => ({
       id: f.id,
       name: f.name,
@@ -236,11 +253,12 @@ function post(force = false, extra = null) {
       best: f.best,
       catchRate: f.catchRate,
       examHits: f.examHits,
-      grads: f.totalGrads,
+      untilExam: f.untilExam,
+      yearsWon: f.yearsWon,
+      series: f.series,
       curve: f.curve,
       weights: f.es.mean,
     })),
-  };
-  self.postMessage(payload);
+  });
   if (extra) self.postMessage(extra);
 }

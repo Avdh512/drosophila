@@ -3,119 +3,275 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Flycademy — six flies learn to walk at a spider</title>
+    <title>Flycademy — two flies race to learn how to walk</title>
     <meta
       name="description"
-      content="A small 3D school where six cartoon flies each grow a spiking brain, learn by trial and error to walk at a moving spider, and eat it. Everything runs in your browser."
+      content="Two cartoon flies, each with a small spiking brain, learn by trial and error to run down a fleeing spider. First to finish four years of school wins the match."
     />
-    <meta name="theme-color" content="#070a0f" />
+    <meta name="theme-color" content="#171d19" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <canvas id="stage" aria-label="3D campus of six flies"></canvas>
-    <div id="grain" aria-hidden="true"></div>
-    <div id="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
 
-    <header class="topbar">
-      <div class="brand">
-        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-          <ellipse cx="16" cy="19" rx="5.2" ry="7.4" fill="currentColor" opacity=".92" />
-          <circle cx="16" cy="9.4" r="3.6" fill="currentColor" opacity=".92" />
-          <ellipse cx="9.2" cy="15.5" rx="4" ry="2" fill="currentColor" opacity=".38" transform="rotate(-24 9.2 15.5)" />
-          <ellipse cx="22.8" cy="15.5" rx="4" ry="2" fill="currentColor" opacity=".38" transform="rotate(24 22.8 15.5)" />
-          <circle cx="14.7" cy="8.8" r="1.15" fill="#070a0f" />
-          <circle cx="17.3" cy="8.8" r="1.15" fill="#070a0f" />
-        </svg>
-        <div class="brandtext">
-          <h1>Flycademy</h1>
-          <p>six flies learn to walk at a spider</p>
-        </div>
+    <div class="shell">
+      <aside class="rail" aria-label="Sections">
+        <a class="railItem active" href="#top" aria-label="The race">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 10v9h11v-9" /></svg>
+          <span>Race</span>
+          <i class="railDot"></i>
+        </a>
+        <a class="railItem" href="#learn" aria-label="How it learns">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c3 0 5 2 5 4.5 0 1-.3 1.8-.9 2.6 1 .6 1.6 1.7 1.6 2.9 0 2-1.6 3.4-3.6 3.4h-4.2C7.9 17.4 6.3 16 6.3 14c0-1.2.6-2.3 1.6-2.9-.6-.8-.9-1.6-.9-2.6C7 6 9 4 12 4Z" /><path d="M12 6.5v9" /></svg>
+          <span>Learn</span>
+        </a>
+        <button class="railItem js-board" aria-label="Roll of honour">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3.5c0 2.6-2.2 4.5-5 4.5s-5-1.9-5-4.5V4Z" /><path d="M7 6H4.5v1.5c0 2 1.4 3.3 3.3 3.3M17 6h2.5v1.5c0 2-1.4 3.3-3.3 3.3M12 12v5M8.5 20h7" /></svg>
+          <span>Honours</span>
+        </button>
+        <div class="railGrow"></div>
+        <span class="railNote">live</span>
+      </aside>
+
+      <div class="page">
+        <header class="top">
+          <a class="brand" href="#top">
+            <svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true">
+              <ellipse cx="16" cy="19.4" rx="5" ry="7.2" />
+              <circle cx="16" cy="9.6" r="3.6" />
+              <ellipse cx="9.3" cy="15.5" rx="4" ry="2" transform="rotate(-24 9.3 15.5)" opacity=".45" />
+              <ellipse cx="22.7" cy="15.5" rx="4" ry="2" transform="rotate(24 22.7 15.5)" opacity=".45" />
+              <circle cx="14.8" cy="9" r="1.05" fill="#171d19" />
+              <circle cx="17.2" cy="9" r="1.05" fill="#171d19" />
+            </svg>
+            <span class="word">Flycademy</span>
+            <i class="brandDot"></i>
+          </a>
+
+          <nav class="nav">
+            <a href="#race">The race</a>
+            <a href="#learn">How it learns</a>
+            <button class="js-board">Roll of honour</button>
+          </nav>
+
+          <div class="topRight">
+            <span class="livePill"><i></i>live</span>
+            <button id="btnPause" class="pill" title="Pause training">Pause</button>
+            <button id="btnSpeed" class="pill" title="Training speed">2&times;</button>
+          </div>
+        </header>
+
+        <main>
+          <section class="hero" id="top">
+            <div class="heroCopy">
+              <p class="kicker">a small school for small brains</p>
+              <h1>Two flies learn<br />to walk <em>the hard way.</em></h1>
+              <p class="lede">
+                Six legs and a 48-neuron spiking brain each. No dataset, no gradients — just a spider
+                that keeps escaping, and a race through four years of school.
+              </p>
+              <div class="ctaRow">
+                <a class="btn solid" href="#stageWrap">
+                  Watch the race
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" /></svg>
+                </a>
+                <button class="btn ghost js-board">
+                  Roll of honour
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h9v12l-4.5-3L6 16V4Z" /></svg>
+                </button>
+              </div>
+              <p class="micro">
+                <span class="pulse"></span> training live in this tab · match <b id="matchNo2">1</b> ·
+                series <b id="series2">0–0</b>
+              </p>
+            </div>
+
+            <div class="stageCard" id="stageWrap">
+              <canvas id="stage" aria-label="Two flies learning to catch a spider"></canvas>
+              <div class="stageTop">
+                <span class="chip"><i class="chipDot"></i>live sim</span>
+                <span class="chip quiet" id="chipMatch">match 1</span>
+              </div>
+              <span class="stageTag">48 neurons · fixed wiring</span>
+              <button class="stageHint" id="stageHint">click a fly <span>→</span></button>
+
+              <div class="winner" id="winner" hidden>
+                <div class="winnerInner">
+                  <p class="winKick">match <span id="winMatch">1</span> complete</p>
+                  <h2 id="winName">Dart</h2>
+                  <p class="winSub" id="winSub">four years to three</p>
+                  <p class="winNext">next match in <b id="winCount">10</b>s</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="strip" id="race" aria-label="Live standings">
+            <div class="stripItem">
+              <span class="sw" id="sw0"></span>
+              <div class="stripMain"><b id="name0">Dart</b><span id="year0">Freshman</span></div>
+              <em id="catch0">0%</em>
+            </div>
+            <div class="stripItem">
+              <span class="sw" id="sw1"></span>
+              <div class="stripMain"><b id="name1">Nib</b><span id="year1">Freshman</span></div>
+              <em id="catch1">0%</em>
+            </div>
+            <div class="stripItem quiet">
+              <span class="lbl">next exam</span>
+              <b id="nextExam">g90</b>
+            </div>
+            <div class="stripItem quiet">
+              <span class="lbl">match</span>
+              <b id="stripMatch">1</b>
+              <span class="stripSeries" id="stripSeries">0–0</span>
+            </div>
+          </section>
+
+          <section class="cards" aria-label="The two flies">
+            <article class="flyCard" id="card0" data-fly="0">
+              <header class="cardHead">
+                <span class="sw" id="card0sw"></span>
+                <h2 id="card0name">Dart</h2>
+                <span class="status" id="card0status">learning</span>
+              </header>
+              <div class="cardMeta"><span id="card0year">Freshman</span><span id="card0gen">gen 0</span></div>
+              <div class="yearPips" id="card0pips"><i></i><i></i><i></i><i></i></div>
+              <div class="cardStats">
+                <div><b id="card0ret">0.0</b><span>reward</span></div>
+                <div><b id="card0catch">0%</b><span>caught</span></div>
+                <div><b id="card0rate">0</b><span>gen/s</span></div>
+              </div>
+              <canvas class="spark" id="spark0" width="620" height="120"></canvas>
+              <div class="cardFoot"><span>open world</span><span>→</span></div>
+            </article>
+
+            <article class="flyCard" id="card1" data-fly="1">
+              <header class="cardHead">
+                <span class="sw" id="card1sw"></span>
+                <h2 id="card1name">Nib</h2>
+                <span class="status" id="card1status">learning</span>
+              </header>
+              <div class="cardMeta"><span id="card1year">Freshman</span><span id="card1gen">gen 0</span></div>
+              <div class="yearPips" id="card1pips"><i></i><i></i><i></i><i></i></div>
+              <div class="cardStats">
+                <div><b id="card1ret">0.0</b><span>reward</span></div>
+                <div><b id="card1catch">0%</b><span>caught</span></div>
+                <div><b id="card1rate">0</b><span>gen/s</span></div>
+              </div>
+              <canvas class="spark" id="spark1" width="620" height="120"></canvas>
+              <div class="cardFoot"><span>open world</span><span>→</span></div>
+            </article>
+          </section>
+
+          <section class="learn" id="learn">
+            <div class="learnHead">
+              <p class="kicker">the method</p>
+              <h2>No dataset. No gradients.<br />Just a spider that keeps escaping.</h2>
+            </div>
+            <div class="learnGrid">
+              <article>
+                <span class="num">01</span>
+                <h3>The body</h3>
+                <p>
+                  Six legs on anchored feet. Each stance foot is a spring the body is pulled toward,
+                  so the walk is real mechanics. Stride, rhythm, splay and a small turn command are
+                  the controls.
+                </p>
+              </article>
+              <article>
+                <span class="num">02</span>
+                <h3>The brain</h3>
+                <p>
+                  48 leaky integrate-and-fire neurons, wired sparse and recurrent in the style of the
+                  fly connectome. The wiring never changes. Only a 156-number readout is rewritten
+                  each generation.
+                </p>
+              </article>
+              <article>
+                <span class="num">03</span>
+                <h3>The exam</h3>
+                <p>
+                  A year is passed only by catching three spiders the fly has never seen, in a row.
+                  The spider runs harder every year. The first to four years takes the match.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <footer class="siteFoot">
+            <div class="footLeft">
+              <span class="footMark">FLYCADEMY</span>
+              <span class="footFine">
+                A compact 48-neuron spiking circuit, not the 166,700-neuron MaleCNS. The real
+                connectome is the point of the projects this borrows from — this is a toy that
+                borrows its shape.
+              </span>
+            </div>
+            <div class="footRight">
+              <span>three.js</span><span>·</span><span>evolution strategies</span><span>·</span>
+              <a href="https://github.com/Avdh512/flycademy">source</a>
+            </div>
+          </footer>
+        </main>
       </div>
+    </div>
 
-      <div class="stats" role="status" aria-live="polite">
-        <div class="stat"><span id="statLearning">6</span><label>learning</label></div>
-        <div class="stat"><span id="statGrad">0</span><label>graduations</label></div>
-        <div class="stat"><span id="statSpeed">0</span><label>gen / s</label></div>
-      </div>
+    <div id="scrim" hidden></div>
 
-      <div class="actions">
-        <button id="btnSpeed" class="btn ghost" title="Training speed">1&times;</button>
-        <button id="btnPause" class="btn ghost" title="Pause training">Pause</button>
-        <button id="btnBoard" class="btn">Roll of honour</button>
-      </div>
-    </header>
-
-    <div id="labels" aria-hidden="true"></div>
-
-    <aside id="detail" class="panel detail" aria-hidden="true">
-      <button id="btnBack" class="back">&#8592; campus</button>
-      <div class="detailHead">
-        <span id="dSwatch" class="swatch"></span>
+    <aside id="detail" class="sheet" aria-hidden="true">
+      <div class="sheetTop">
         <div>
+          <p class="kicker small" id="dKick">fly 01</p>
           <h2 id="dName">Dart</h2>
-          <p id="dLevel">Freshman &middot; Classroom</p>
+          <p class="sheetSub" id="dLevel">Freshman · Classroom</p>
         </div>
-        <span id="dStatus" class="chip">learning</span>
+        <button id="btnDetailClose" class="close" aria-label="Close">×</button>
       </div>
 
-      <div class="metricRow">
-        <div><b id="dReturn">0.0</b><label>reward</label></div>
-        <div><b id="dGen">0</b><label>generation</label></div>
-        <div><b id="dCatch">0%</b><label>caught</label></div>
-        <div><b id="dBrain">0</b><label>Hz / neuron</label></div>
+      <div class="dPips" id="dPips"><i></i><i></i><i></i><i></i></div>
+
+      <div class="dStats">
+        <div><b id="dReturn">0.0</b><span>reward</span></div>
+        <div><b id="dGen">0</b><span>generation</span></div>
+        <div><b id="dCatch">0%</b><span>caught</span></div>
+        <div><b id="dBrain">0</b><span>Hz / neuron</span></div>
       </div>
 
-      <div class="block">
-        <div class="blockHead"><span>reward per generation</span><em id="dExam">exam —</em></div>
-        <canvas id="graph" width="640" height="200"></canvas>
+      <div class="sheetBlock">
+        <div class="blockHead"><span>reward per generation</span><em id="dExam">exam 0/3</em></div>
+        <canvas id="graph" width="640" height="190"></canvas>
       </div>
 
-      <div class="block">
-        <div class="blockHead"><span>spiking brain &middot; 48 neurons</span><em id="dSpikes">0 spikes</em></div>
-        <canvas id="brain" width="640" height="260"></canvas>
-        <p class="fine">
-          sensory &rarr; local interneurons &rarr; descending. Fixed, connectome-inspired wiring;
-          the small readout is what learns.
-        </p>
-        <p class="fine dimmer">
-          A compact 48-neuron spiking circuit, not the full 166,700-neuron MaleCNS. The real
-          connectome is the point of the projects this is modelled on &mdash; this is a toy that
-          borrows its shape.
-        </p>
+      <div class="sheetBlock">
+        <div class="blockHead"><span>spiking brain · 48 neurons</span><em id="dSpikes">0 Hz</em></div>
+        <canvas id="brain" width="640" height="250"></canvas>
+        <p class="fine">sensory → local interneurons → descending. Fixed wiring; the readout learns.</p>
       </div>
 
-      <p class="fine" id="dNote">
-        Reaches a held-out spider three times in a row to graduate.
-      </p>
+      <p class="fine" id="dNote">Reaches a held-out spider three times in a row to graduate.</p>
+      <button id="btnBoth" class="btn ghost wide">← back to both flies</button>
     </aside>
 
-    <aside id="board" class="panel board" aria-hidden="true">
-      <div class="boardHead">
-        <h2>Roll of honour</h2>
-        <button id="btnBoardClose" class="iconBtn" aria-label="Close">&times;</button>
+    <aside id="board" class="sheet" aria-hidden="true">
+      <div class="sheetTop">
+        <div>
+          <p class="kicker small">results</p>
+          <h2>Roll of honour</h2>
+        </div>
+        <button id="btnBoardClose" class="close" aria-label="Close">×</button>
       </div>
+      <p class="sheetSub">Every match is four years, each year earned on three unseen spiders.</p>
       <ol id="boardList"></ol>
-      <p class="fine">
-        Every graduation is earned on three spiders the fly has never seen.
-      </p>
+      <p class="fine">Matches are saved on this device. The school keeps running.</p>
     </aside>
-
-    <footer class="hint">
-      <span id="hintText">click a fly to open its world</span>
-      <span class="hintKeys">drag to orbit &middot; scroll to zoom</span>
-      <span class="hintKeys">48-neuron spiking circuit &middot; not the full connectome</span>
-    </footer>
 
     <div id="toasts" aria-live="polite"></div>
 
-    <div id="boot" class="boot">
-      <div class="bootInner">
-        <div class="bootMark">
-          <span></span><span></span><span></span>
-        </div>
-        <p>wiring the brain&hellip;</p>
-      </div>
+    <div id="boot">
+      <div class="bootInner"><i></i><i></i><i></i><span>wiring the brain…</span></div>
     </div>
 
     <script type="module" src="./src/app.js"></script>

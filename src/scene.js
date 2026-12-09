@@ -7,14 +7,10 @@ const _vb = new THREE.Vector3();
 const _vc = new THREE.Vector3();
 const _dir = new THREE.Vector3();
 
-export const FLY_COLORS = ['#79e0c0', '#ffc46b', '#8fb8ff', '#ff8574', '#b79bff', '#b6e36a'];
+export const FLY_COLORS = ['#ff7a59', '#79e0c0'];
 export const ARENA_SLOTS = [
-  [-4.9, -2.5],
-  [0, -2.5],
-  [4.9, -2.5],
-  [-4.9, 2.5],
-  [0, 2.5],
-  [4.9, 2.5],
+  [-2.75, 0],
+  [2.75, 0],
 ];
 
 function gradientMap() {
@@ -31,13 +27,13 @@ function dotTexture() {
   c.width = 128;
   c.height = 128;
   const g = c.getContext('2d');
-  g.fillStyle = '#0b1119';
+  g.fillStyle = '#0a0f0b';
   g.fillRect(0, 0, 128, 128);
-  g.fillStyle = '#1b2c3f';
+  g.fillStyle = '#1b2a1e';
   g.beginPath();
   g.arc(10, 10, 2.2, 0, Math.PI * 2);
   g.fill();
-  g.fillStyle = '#162638';
+  g.fillStyle = '#16251a';
   g.beginPath();
   g.arc(74, 74, 1.4, 0, Math.PI * 2);
   g.fill();
@@ -68,22 +64,22 @@ export class World {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.16;
+    this.renderer.toneMappingExposure = 1.1;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color('#070a0f');
-    this.scene.fog = new THREE.FogExp2('#070a0f', 0.031);
+    this.scene.background = new THREE.Color('#0b100c');
+    this.scene.fog = new THREE.FogExp2('#0b100c', 0.034);
 
     this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
     this.cam = {
       yaw: 0,
-      pitch: 0.78,
-      dist: 19.5,
+      pitch: 0.7,
+      dist: 8.8,
       target: new THREE.Vector3(0, 0, 0.1),
       wantYaw: 0,
-      wantPitch: 0.78,
-      wantDist: 19.5,
+      wantpitch: 0.7,
+      wantDist: 8.8,
       wantTarget: new THREE.Vector3(0, 0, 0.1),
     };
 
@@ -92,7 +88,7 @@ export class World {
     this.buildGround();
     this.arenas = [];
     this.platforms = [];
-    for (let i = 0; i < 6; i++) this.buildArena(i);
+    for (let i = 0; i < ARENA_SLOTS.length; i++) this.buildArena(i);
 
     this.raycaster = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
@@ -101,9 +97,9 @@ export class World {
   }
 
   buildLights() {
-    this.scene.add(new THREE.HemisphereLight(0x9fc7ff, 0x0d141d, 1.35));
+    this.scene.add(new THREE.HemisphereLight(0xb9d0bd, 0x0b100c, 1.25));
 
-    const key = new THREE.DirectionalLight(0xffe2bd, 2.7);
+    const key = new THREE.DirectionalLight(0xffe6c6, 2.5);
     key.position.set(7, 13, 7);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
@@ -118,7 +114,7 @@ export class World {
     this.scene.add(key);
     this.key = key;
 
-    const rim = new THREE.DirectionalLight(0x79e0c0, 1.0);
+    const rim = new THREE.DirectionalLight(0x8fb6ff, 1.05);
     rim.position.set(-9, 5, -9);
     this.scene.add(rim);
 
@@ -164,14 +160,14 @@ export class World {
     this.scene.add(group);
 
     const top = new THREE.CylinderGeometry(2.15, 2.2, 0.07, 56);
-    const topMat = new THREE.MeshToonMaterial({ color: 0x33475e, gradientMap: this.grad });
+    const topMat = new THREE.MeshToonMaterial({ color: 0x2a3a2e, gradientMap: this.grad });
     const platform = new THREE.Mesh(top, topMat);
     platform.position.y = 0.035;
     platform.receiveShadow = true;
     group.add(platform);
     this.platforms.push(platform);
 
-    const rimMat = new THREE.MeshBasicMaterial({ color: 0x52718f });
+    const rimMat = new THREE.MeshBasicMaterial({ color: 0x5d7059 });
     const rim = new THREE.Mesh(new THREE.TorusGeometry(2.16, 0.022, 6, 72), rimMat);
     rim.rotation.x = Math.PI / 2;
     rim.position.y = FLOOR + 0.002;
@@ -331,7 +327,7 @@ export class World {
     // legs live in world space; feet are anchors
     const legs = new THREE.Group();
     arena.group.add(legs);
-    const legMat = new THREE.MeshToonMaterial({ color: 0x3c4856, gradientMap: this.grad });
+    const legMat = new THREE.MeshToonMaterial({ color: 0x2f3a30, gradientMap: this.grad });
     const segs = [];
     for (let k = 0; k < 12; k++) {
       const m = cyl(0.013, 1, legMat);
@@ -521,17 +517,22 @@ export class World {
 
   // ---- camera ----
   setCampus() {
+    // frame both plates in whatever aspect the stage card has
+    const aspect = Math.max(0.6, this.camera.aspect || 1.3);
+    const tan = Math.tan(((this.camera.fov * Math.PI) / 180) / 2);
+    const distForWidth = 5.45 / (tan * aspect);
+    const distForHeight = 3.1 / tan;
     this.cam.wantYaw = 0;
-    this.cam.wantPitch = 0.78;
-    this.cam.wantDist = 19.5;
-    this.cam.wantTarget.set(0, 0, 0.1);
+    this.cam.wantPitch = 0.7;
+    this.cam.wantDist = Math.max(distForWidth, distForHeight);
+    this.cam.wantTarget.set(0, 0.1, 0);
   }
 
   setFocus(i, shiftX = 0) {
     const a = this.arenas[i];
     this.cam.wantYaw = 0.06;
-    this.cam.wantPitch = 0.5;
-    this.cam.wantDist = 3.35;
+    this.cam.wantPitch = 0.55;
+    this.cam.wantDist = 3.5;
     this.cam.wantTarget.set(a.x + shiftX, 0.26, a.z);
   }
 
@@ -566,10 +567,10 @@ export class World {
   }
 
   resize() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const w = Math.max(1, this.canvas.clientWidth || window.innerWidth);
+    const h = Math.max(1, this.canvas.clientHeight || window.innerHeight);
     this.renderer.setSize(w, h, false);
-    this.camera.aspect = w / h;
+    this.camera.aspect = w / Math.max(1, h);
     this.camera.updateProjectionMatrix();
   }
 
@@ -587,7 +588,8 @@ export class World {
   }
 
   pick(px, py) {
-    this.pointer.set((px / window.innerWidth) * 2 - 1, -(py / window.innerHeight) * 2 + 1);
+    const r = this.canvas.getBoundingClientRect();
+    this.pointer.set(((px - r.left) / r.width) * 2 - 1, -((py - r.top) / r.height) * 2 + 1);
     this.raycaster.setFromCamera(this.pointer, this.camera);
     const hits = this.raycaster.intersectObjects(this.platforms, false);
     if (!hits.length) return -1;
