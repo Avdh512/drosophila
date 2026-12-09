@@ -108,21 +108,17 @@ The readout starts with an innate tripod gait and an optomotor reflex; RL refine
 
 ```mermaid
 flowchart TD
-  S["spider"] -->|"16-ray retina"| V["16 visual cells<br/>T4 / T5 / L2 / Lp"]
-  V --> C["720-neuron MaleCNS subgraph<br/>19,512 real synapses"]
-  C --> P["8 descending pools"]
-  R["16 retina cells"] --> A["266-number readout<br/>ES / PG / CEM / ARS"]
-  P --> A
-  A --> G["gait + turn"]
-  G --> L["6 legs"]
-  L --> S
+  R["16 retina cells"] --> C["720-neuron MaleCNS subgraph<br/>19,512 real synapses"]
+  R --> A["266-number readout<br/>ES / PG / CEM / ARS"]
+  C --> A
+  A --> L["6 legs<br/>gait + turn"]
+  L --> S["spider"]
+  S -->|"light"| R
   S -.->|"cornered"| X["escape"]
   style S fill:#2a1f2a,stroke:#e0705a,color:#eae2cc
-  style V fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
+  style R fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
   style C fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
-  style P fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
   style A fill:#2a2417,stroke:#d9bd7f,color:#eae2cc
-  style G fill:#1e2a20,stroke:#9dbb95,color:#eae2cc
   style L fill:#1e2a20,stroke:#9dbb95,color:#eae2cc
   style X fill:#2a1a1a,stroke:#e0705a,color:#eae2cc
 ```
