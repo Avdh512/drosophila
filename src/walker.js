@@ -28,6 +28,9 @@ export class Prey {
     this.z = 0;
     this.level = null;
     this.speed = 0;
+    this.charge = 0;
+    this.escaping = false;
+    this.escaped = false;
   }
 
   reset(phase, level) {
@@ -36,11 +39,15 @@ export class Prey {
     this.dir = 1;
     this.level = level;
     this.speed = level.rate;
+    this.charge = 0;
+    this.escaping = false;
+    this.escaped = false;
     this.x = Math.cos(this.th) * this.r;
     this.z = Math.sin(this.th) * this.r * 0.96;
   }
 
   step(dt, fx, fz) {
+    if (this.escaped) return this.r;
     const lv = this.level;
     const tx = -Math.sin(this.th);
     const tz = Math.cos(this.th);
@@ -53,18 +60,32 @@ export class Prey {
     const want = away >= 0 ? 1 : -1;
     this.dir += (want - this.dir) * Math.min(1, 3.2 * dt);
 
-    const panic = d < 0.62 ? 1.28 : 1;
-    this.th += lv.rate * this.dir * panic * dt;
+    // cornered long enough and it bolts for the edge
+    if (!this.escaping) {
+      if (d < 0.72) this.charge += dt;
+      else this.charge = Math.max(0, this.charge - dt * 1.4);
+      if (this.charge > 0.62) this.escaping = true;
+    }
 
-    const targetR =
-      d < 1.15
-        ? lv.orbit[1]
-        : lv.orbit[0] + 0.45 * (lv.orbit[1] - lv.orbit[0]);
-    this.r += (targetR - this.r) * Math.min(1, 0.9 * dt);
+    if (this.escaping) {
+      this.r += 3.2 * dt;
+      this.th += lv.rate * 0.2 * this.dir * dt;
+      if (this.r > ARENA_RADIUS - 0.06) {
+        this.escaped = true;
+        this.r = ARENA_RADIUS + 0.6;
+      }
+      this.speed = 3.2;
+    } else {
+      const panic = d < 0.8 ? 1.3 : 1;
+      this.th += lv.rate * this.dir * panic * dt;
+      const targetR =
+        d < 1.35 ? lv.orbit[1] : lv.orbit[0] + 0.45 * (lv.orbit[1] - lv.orbit[0]);
+      this.r += (targetR - this.r) * Math.min(1, 0.9 * dt);
+      this.speed = lv.rate * this.r * panic;
+    }
 
     this.x = Math.cos(this.th) * this.r;
     this.z = Math.sin(this.th) * this.r * 0.96;
-    this.speed = lv.rate * this.r * panic;
     return d;
   }
 }
@@ -102,12 +123,13 @@ export class Walker {
     this.input = new Float32Array(8);
     this.out = new Float32Array(10);
     this.prey = new Prey();
+    this.preyOwned = true;
     this.level = null;
   }
 
-  reset(psi, enemyPhase, level) {
-    this.x = 0;
-    this.z = 0;
+  reset(psi, enemyPhase, level, sharedPrey = null, sx = 0, sz = 0) {
+    this.x = sx;
+    this.z = sz;
     this.vx = 0;
     this.vz = 0;
     this.psi = psi;
@@ -119,7 +141,9 @@ export class Walker {
     this.splay = 0.012;
     this.hit = false;
     this.level = level;
-    this.prey.reset(enemyPhase, level);
+    this.preyOwned = !sharedPrey;
+    if (sharedPrey) this.prey = sharedPrey;
+    else this.prey.reset(enemyPhase, level);
     this._hips();
     for (let i = 0; i < N_LEGS; i++) {
       this.planted[i] = 1;
@@ -132,7 +156,9 @@ export class Walker {
       this.fy[i] = 0;
       this.frac[i] = 0;
     }
-    this.dist = Math.sqrt(this.prey.x * this.prey.x + this.prey.z * this.prey.z);
+    const ddx = this.prey.x - this.x;
+    const ddz = this.prey.z - this.z;
+    this.dist = Math.sqrt(ddx * ddx + ddz * ddz);
     return this;
   }
 
@@ -250,7 +276,7 @@ export class Walker {
     this._hips();
     this._poseFeet();
 
-    this.prey.step(dt, this.x, this.z);
+    if (this.preyOwned) this.prey.step(dt, this.x, this.z);
     const ndx = this.prey.x - this.x;
     const ndz = this.prey.z - this.z;
     this.dist = Math.sqrt(ndx * ndx + ndz * ndz);

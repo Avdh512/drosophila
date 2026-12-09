@@ -1,14 +1,17 @@
 // Headless check: does the little brain actually learn to walk at the spider?
 // Run: node tools/bench.mjs [level] [generations]
-import { ES, score, exam, scenariosFor } from '../src/trainer.js';
+import { ES, Reinforce, CEM, ARS, score, exam, scenariosFor } from '../src/trainer.js';
 import { LEVELS } from '../src/levels.js';
 import { GENOME_SIZE } from '../src/brain.js';
 
 const levelIndex = Number(process.argv[2] ?? 0);
 const GENS = Number(process.argv[3] ?? 160);
 const level = LEVELS[levelIndex] ?? LEVELS[0];
+const algo = (process.argv[4] || 'es').toLowerCase();
 
-const es = new ES(GENOME_SIZE, 12345, { pairs: 6, lr: 0.12, sigma: 0.085 });
+const Opt = { es: ES, pg: Reinforce, reinforce: Reinforce, cem: CEM, ars: ARS }[algo] || ES;
+const es = new Opt(GENOME_SIZE, 12345);
+console.log('algorithm:', algo);
 es.init(0.45);
 const train = scenariosFor(level);
 

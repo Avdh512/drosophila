@@ -3,8 +3,7 @@
 Two cartoon flies on a dark little campus, learning — by trial and error, right now, in the tab —
 to run down a spider that turns and flees.
 
-The first one to finish four years of school wins the match. Click a fly (or its card) to open its
-world: live reward curve, live spikes, its own walker, its own spider.
+Each fly runs a different reinforcement-learning algorithm on the same body and the same 48-neuron brain. First to three catches wins the match. Click a fly (or its card) for its world: first-person eye view, reward curve, live spikes.
 
 Everything runs in the browser. No server, no Python, no GPU, no build step.
 
@@ -15,11 +14,8 @@ Everything runs in the browser. No server, no Python, no GPU, no build step.
 - Each fly has its own 48-neuron spiking brain and its own 156-number readout.
 - **Four years**: Freshman → Sophomore → Junior → Senior. The spider gets faster and hugs the rim
   harder each year.
-- **The exam**: a year is only passed by catching **three spiders it has never seen, in a row**.
-  Flies that keep missing show as *struggling*.
-- Graduate all four years first and the match is yours. A new match starts after ten seconds with
-  two fresh brains. The Roll of Honour keeps the results.
-- When a fly catches the spider, it eats it. Then a new one appears.
+- **The race**: first to **three catches** takes the match. The spider flees from the nearest fly, and if it is cornered for long enough it bolts for the rim and **escapes** � escapes are counted.
+- A winner card drops over the tray, the Roll of Honour records it, and ten seconds later a new match starts on the same tray.\r\n- When a fly catches the spider, it eats it. Then a new one drops in.
 
 ## What you are watching
 

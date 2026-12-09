@@ -3,6 +3,8 @@ import { LEVELS } from './levels.js';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n, d = 1) => (Number.isFinite(n) ? n.toFixed(d) : '—');
+const SHORT = { es: 'ES', pg: 'PG', cem: 'CEM', ars: 'ARS' };
+const WIN_POINTS = 3;
 
 export class UI {
   constructor(colors) {
@@ -10,7 +12,7 @@ export class UI {
     this.focused = -1;
     this.boardItems = [];
     this.edgeLayer = this.buildEdgeLayer();
-    this.sparkSig = ['', ''];
+    this.sparkSig = ['', '', '', ''];
     this.el = {
       scrim: $('scrim'),
       detail: $('detail'),
@@ -19,8 +21,9 @@ export class UI {
       dKick: $('dKick'),
       dName: $('dName'),
       dLevel: $('dLevel'),
+      dAlgo: $('dAlgo'),
       dPips: $('dPips'),
-      dReturn: $('dReturn'),
+      dPoints: $('dPoints'),
       dGen: $('dGen'),
       dCatch: $('dCatch'),
       dBrain: $('dBrain'),
@@ -35,61 +38,64 @@ export class UI {
       winMatch: $('winMatch'),
       winName: $('winName'),
       winSub: $('winSub'),
+      winEsc: $('winEsc'),
       winCount: $('winCount'),
-      nextExam: $('nextExam'),
+      escapes: $('escapes'),
+      esc2: $('esc2'),
       stripMatch: $('stripMatch'),
-      stripSeries: $('stripSeries'),
-      series2: $('series2'),
       matchNo2: $('matchNo2'),
       chipMatch: $('chipMatch'),
       stageHint: $('stageHint'),
+      eyeLabel: $('eyeLabel'),
     };
   }
 
-  setTop(match, s0, s1) {
-    const s = `${s0}–${s1}`;
+  setTop(match, escapes, w0, w1, w2, w3) {
     this.el.matchNo2.textContent = String(match);
     this.el.stripMatch.textContent = String(match);
     this.el.chipMatch.textContent = `match ${match}`;
-    this.el.stripSeries.textContent = s;
-    this.el.series2.textContent = s;
+    this.el.escapes.textContent = String(escapes);
+    this.el.esc2.textContent = String(escapes);
   }
 
   updateFly(i, f, rate) {
     const lv = LEVELS[f.level] || LEVELS[0];
+    const short = SHORT[f.algo] || '—';
     const pct = `${Math.round(f.catchRate * 100)}%`;
     const st =
-      f.status === 'winner'
-        ? { key: 'winner', text: 'won the match' }
+      f.status === 'alumni'
+        ? { key: 'winner', text: 'alumni' }
         : f.status === 'struggling'
           ? { key: 'struggle', text: 'struggling' }
           : { key: '', text: 'learning' };
 
     $(`name${i}`).textContent = f.name;
-    $(`year${i}`).textContent = lv.name;
-    $(`catch${i}`).textContent = pct;
+    $(`year${i}`).textContent = `${lv.name} · ${short}`;
+    $(`catch${i}`).textContent = String(f.points || 0);
     $(`sw${i}`).style.background = this.colors[i];
     $(`sw${i}`).style.color = this.colors[i];
 
     $(`card${i}sw`).style.background = this.colors[i];
     $(`card${i}name`).textContent = f.name;
+    $(`card${i}algo`).textContent = short;
     $(`card${i}status`).textContent = st.text;
     $(`card${i}status`).className = `status ${st.key}`;
     $(`card${i}year`).textContent = lv.name;
     $(`card${i}gen`).textContent = `gen ${f.gen}`;
-    $(`card${i}ret`).textContent = fmt(f.ret, 1);
+    $(`card${i}points`).textContent = String(f.points || 0);
     $(`card${i}catch`).textContent = pct;
+    $(`card${i}ret`).textContent = fmt(f.ret, 1);
     $(`card${i}rate`).textContent = fmt(rate, 1);
 
     const pips = $(`card${i}pips`).children;
-    for (let j = 0; j < 4; j++) {
-      pips[j].className =
-        j < f.yearsWon ? 'on' : j === f.yearsWon && f.status !== 'winner' ? 'now' : '';
+    for (let j = 0; j < pips.length; j++) {
+      pips[j].className = j < (f.points || 0) ? 'on' : '';
     }
     this.drawSpark(i, f.curve, this.colors[i]);
   }
 
   setNextExam(n) {
+    if (!this.el.nextExam) return;
     this.el.nextExam.textContent = Number.isFinite(n) ? `g${n}` : '—';
   }
 
@@ -163,31 +169,29 @@ export class UI {
     this.el.scrim.hidden = false;
     this.el.dKick.textContent = `fly ${String(f.id + 1).padStart(2, '0')}`;
     this.el.dName.textContent = f.name;
-    this.el.stageHint.innerHTML = 'back to both <span>←</span>';
+    this.el.dAlgo.textContent = f.algoLabel;
+    this.el.stageHint.innerHTML = 'back to the tray <span>←</span>';
+    this.el.eyeLabel.textContent = 'wide field · 96°';
   }
 
   updateDetail(f, brain, spikeHz) {
     if (this.focused !== f.id) return;
     const lv = LEVELS[f.level] || LEVELS[0];
     this.el.dLevel.textContent = `${lv.name} · ${lv.place}`;
-    this.el.dReturn.textContent = fmt(f.ret, 1);
+    this.el.dPoints.textContent = `${f.points || 0}/${WIN_POINTS}`;
     this.el.dGen.textContent = String(f.gen);
     this.el.dCatch.textContent = `${Math.round(f.catchRate * 100)}%`;
     this.el.dBrain.textContent = fmt(spikeHz, 0);
-    this.el.dExam.textContent =
-      f.status === 'winner' ? 'match won' : `exam ${f.examHits}/3 · g${f.untilExam ?? '—'}`;
+    this.el.dExam.textContent = f.status === 'alumni' ? 'alumni' : `exam ${f.examHits}/3 · g${f.untilExam ?? '—'}`;
     this.el.dNote.textContent =
-      f.status === 'winner'
-        ? 'Took the match. A new one starts shortly.'
+      f.status === 'alumni'
+        ? 'Graduated the school; still training at the hardest level.'
         : f.status === 'struggling'
           ? 'Stuck: the spider keeps escaping. It is still training.'
           : 'Reaches a held-out spider three times in a row to graduate.';
 
     const pips = this.el.dPips.children;
-    for (let j = 0; j < 4; j++) {
-      pips[j].className =
-        j < f.yearsWon ? 'on' : j === f.yearsWon && f.status !== 'winner' ? 'now' : '';
-    }
+    for (let j = 0; j < pips.length; j++) pips[j].className = j < (f.points || 0) ? 'on' : '';
 
     let hz = 0;
     if (brain) {
@@ -232,7 +236,7 @@ export class UI {
     if (!items.length) {
       const li = document.createElement('li');
       li.className = 'empty';
-      li.textContent = 'no matches yet — the first four-year run lands here.';
+      li.textContent = 'no matches yet — the first three-catch run lands here.';
       list.appendChild(li);
       return;
     }
@@ -245,18 +249,19 @@ export class UI {
       const mm = String(when.getMinutes()).padStart(2, '0');
       li.innerHTML = `<span class="n">${String(it.match).padStart(2, '0')}</span>
         <span class="who" style="color:${it.color}">${esc(it.winner)}</span>
-        <span class="what">${esc(it.score)} vs ${esc(it.loser)}<br>${hh}:${mm}</span>`;
+        <span class="what">${esc(it.score)} · ${it.escapes ?? 0} esc<br>${hh}:${mm}</span>`;
       list.appendChild(li);
     }
   }
 
   /* ---------------- winner ---------------- */
 
-  showWinner(name, match, years, otherYears, color) {
+  showWinner(name, match, pts, second, color, escapes) {
     this.el.winMatch.textContent = String(match);
     this.el.winName.textContent = name;
     this.el.winName.style.color = color;
-    this.el.winSub.textContent = `${years} year${years === 1 ? '' : 's'} to ${otherYears}`;
+    this.el.winSub.textContent = `${pts} catches to ${second}`;
+    this.el.winEsc.textContent = String(escapes);
     this.el.winner.hidden = false;
   }
 

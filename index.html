@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Flycademy — two flies race to learn how to walk</title>
+    <title>Flycademy — four flies race to learn how to walk</title>
     <meta
       name="description"
-      content="Two cartoon flies, each with a small spiking brain, learn by trial and error to run down a fleeing spider. First to finish four years of school wins the match."
+      content="Four cartoon flies, four different reinforcement-learning algorithms, one spider that flees and can escape. First to three catches wins the match."
     />
     <meta name="theme-color" content="#171d19" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -66,11 +66,11 @@
         <main>
           <section class="hero" id="top">
             <div class="heroCopy">
-              <p class="kicker">a small school for small brains</p>
-              <h1>Two flies learn<br />to walk <em>the hard way.</em></h1>
+              <p class="kicker">four flies · four RL algorithms · one spider</p>
+              <h1>Four flies learn<br />to walk <em>the hard way.</em></h1>
               <p class="lede">
-                Six legs and a 48-neuron spiking brain each. No dataset, no gradients — just a spider
-                that keeps escaping, and a race through four years of school.
+                Same body, same spiking brain, four different reinforcement-learning algorithms.
+                The spider runs, and it can escape the tray. First to three catches takes the match.
               </p>
               <div class="ctaRow">
                 <a class="btn solid" href="#stageWrap">
@@ -83,26 +83,26 @@
                 </button>
               </div>
               <p class="micro">
-                <span class="pulse"></span> training live in this tab · match <b id="matchNo2">1</b> ·
-                series <b id="series2">0–0</b>
+                <span class="pulse"></span> live in this tab · match <b id="matchNo2">1</b> ·
+                escapes <b id="esc2">0</b>
               </p>
             </div>
 
             <div class="stageCard" id="stageWrap">
-              <canvas id="stage" aria-label="Two flies learning to catch a spider"></canvas>
+              <canvas id="stage" aria-label="Four flies chasing a spider"></canvas>
               <div class="stageTop">
                 <span class="chip"><i class="chipDot"></i>live sim</span>
                 <span class="chip quiet" id="chipMatch">match 1</span>
               </div>
-              <span class="stageTag">48 neurons · fixed wiring</span>
+              <span class="stageTag">4 learners · 48 neurons each · fixed wiring</span>
               <button class="stageHint" id="stageHint">click a fly <span>→</span></button>
 
               <div class="winner" id="winner" hidden>
                 <div class="winnerInner">
                   <p class="winKick">match <span id="winMatch">1</span> complete</p>
-                  <h2 id="winName">Dart</h2>
-                  <p class="winSub" id="winSub">four years to three</p>
-                  <p class="winNext">next match in <b id="winCount">10</b>s</p>
+                  <h2 id="winName">Ada</h2>
+                  <p class="winSub" id="winSub">3 catches to 1</p>
+                  <p class="winNext"><span id="winEsc">0</span> escapes · next match in <b id="winCount">10</b>s</p>
                 </div>
               </div>
             </div>
@@ -111,37 +111,48 @@
           <section class="strip" id="race" aria-label="Live standings">
             <div class="stripItem">
               <span class="sw" id="sw0"></span>
-              <div class="stripMain"><b id="name0">Dart</b><span id="year0">Freshman</span></div>
-              <em id="catch0">0%</em>
+              <div class="stripMain"><b id="name0">Ada</b><span id="year0">Freshman · ES</span></div>
+              <em id="catch0">0</em>
             </div>
             <div class="stripItem">
               <span class="sw" id="sw1"></span>
-              <div class="stripMain"><b id="name1">Nib</b><span id="year1">Freshman</span></div>
-              <em id="catch1">0%</em>
+              <div class="stripMain"><b id="name1">Rex</b><span id="year1">Freshman · PG</span></div>
+              <em id="catch1">0</em>
+            </div>
+            <div class="stripItem">
+              <span class="sw" id="sw2"></span>
+              <div class="stripMain"><b id="name2">Nova</b><span id="year2">Freshman · CEM</span></div>
+              <em id="catch2">0</em>
+            </div>
+            <div class="stripItem">
+              <span class="sw" id="sw3"></span>
+              <div class="stripMain"><b id="name3">Ash</b><span id="year3">Freshman · ARS</span></div>
+              <em id="catch3">0</em>
             </div>
             <div class="stripItem quiet">
-              <span class="lbl">next exam</span>
-              <b id="nextExam">g90</b>
+              <span class="lbl">escapes</span>
+              <b id="escapes">0</b>
             </div>
             <div class="stripItem quiet">
               <span class="lbl">match</span>
               <b id="stripMatch">1</b>
-              <span class="stripSeries" id="stripSeries">0–0</span>
             </div>
           </section>
 
-          <section class="cards" aria-label="The two flies">
+          <section class="cards" aria-label="The four flies">
             <article class="flyCard" id="card0" data-fly="0">
               <header class="cardHead">
                 <span class="sw" id="card0sw"></span>
-                <h2 id="card0name">Dart</h2>
+                <h2 id="card0name">Ada</h2>
+                <span class="algo" id="card0algo">ES</span>
                 <span class="status" id="card0status">learning</span>
               </header>
               <div class="cardMeta"><span id="card0year">Freshman</span><span id="card0gen">gen 0</span></div>
-              <div class="yearPips" id="card0pips"><i></i><i></i><i></i><i></i></div>
+              <div class="yearPips" id="card0pips"><i></i><i></i><i></i></div>
               <div class="cardStats">
+                <div><b id="card0points">0</b><span>catches</span></div>
+                <div><b id="card0catch">0%</b><span>hit rate</span></div>
                 <div><b id="card0ret">0.0</b><span>reward</span></div>
-                <div><b id="card0catch">0%</b><span>caught</span></div>
                 <div><b id="card0rate">0</b><span>gen/s</span></div>
               </div>
               <canvas class="spark" id="spark0" width="620" height="120"></canvas>
@@ -151,17 +162,57 @@
             <article class="flyCard" id="card1" data-fly="1">
               <header class="cardHead">
                 <span class="sw" id="card1sw"></span>
-                <h2 id="card1name">Nib</h2>
+                <h2 id="card1name">Rex</h2>
+                <span class="algo" id="card1algo">PG</span>
                 <span class="status" id="card1status">learning</span>
               </header>
               <div class="cardMeta"><span id="card1year">Freshman</span><span id="card1gen">gen 0</span></div>
-              <div class="yearPips" id="card1pips"><i></i><i></i><i></i><i></i></div>
+              <div class="yearPips" id="card1pips"><i></i><i></i><i></i></div>
               <div class="cardStats">
+                <div><b id="card1points">0</b><span>catches</span></div>
+                <div><b id="card1catch">0%</b><span>hit rate</span></div>
                 <div><b id="card1ret">0.0</b><span>reward</span></div>
-                <div><b id="card1catch">0%</b><span>caught</span></div>
                 <div><b id="card1rate">0</b><span>gen/s</span></div>
               </div>
               <canvas class="spark" id="spark1" width="620" height="120"></canvas>
+              <div class="cardFoot"><span>open world</span><span>→</span></div>
+            </article>
+
+            <article class="flyCard" id="card2" data-fly="2">
+              <header class="cardHead">
+                <span class="sw" id="card2sw"></span>
+                <h2 id="card2name">Nova</h2>
+                <span class="algo" id="card2algo">CEM</span>
+                <span class="status" id="card2status">learning</span>
+              </header>
+              <div class="cardMeta"><span id="card2year">Freshman</span><span id="card2gen">gen 0</span></div>
+              <div class="yearPips" id="card2pips"><i></i><i></i><i></i></div>
+              <div class="cardStats">
+                <div><b id="card2points">0</b><span>catches</span></div>
+                <div><b id="card2catch">0%</b><span>hit rate</span></div>
+                <div><b id="card2ret">0.0</b><span>reward</span></div>
+                <div><b id="card2rate">0</b><span>gen/s</span></div>
+              </div>
+              <canvas class="spark" id="spark2" width="620" height="120"></canvas>
+              <div class="cardFoot"><span>open world</span><span>→</span></div>
+            </article>
+
+            <article class="flyCard" id="card3" data-fly="3">
+              <header class="cardHead">
+                <span class="sw" id="card3sw"></span>
+                <h2 id="card3name">Ash</h2>
+                <span class="algo" id="card3algo">ARS</span>
+                <span class="status" id="card3status">learning</span>
+              </header>
+              <div class="cardMeta"><span id="card3year">Freshman</span><span id="card3gen">gen 0</span></div>
+              <div class="yearPips" id="card3pips"><i></i><i></i><i></i></div>
+              <div class="cardStats">
+                <div><b id="card3points">0</b><span>catches</span></div>
+                <div><b id="card3catch">0%</b><span>hit rate</span></div>
+                <div><b id="card3ret">0.0</b><span>reward</span></div>
+                <div><b id="card3rate">0</b><span>gen/s</span></div>
+              </div>
+              <canvas class="spark" id="spark3" width="620" height="120"></canvas>
               <div class="cardFoot"><span>open world</span><span>→</span></div>
             </article>
           </section>
@@ -169,36 +220,34 @@
           <section class="learn" id="learn">
             <div class="learnHead">
               <p class="kicker">the method</p>
-              <h2>No dataset. No gradients.<br />Just a spider that keeps escaping.</h2>
+              <h2>Same fly. Same brain.<br />Four different ways to learn.</h2>
             </div>
-            <div class="learnGrid">
+            <div class="learnGrid four">
               <article>
-                <span class="num">01</span>
-                <h3>The body</h3>
-                <p>
-                  Six legs on anchored feet. Each stance foot is a spring the body is pulled toward,
-                  so the walk is real mechanics. Stride, rhythm, splay and a small turn command are
-                  the controls.
-                </p>
+                <span class="num">ES</span>
+                <h3>Ada · Evolution Strategies</h3>
+                <p>Antithetic pairs, normalised advantages. Two mirrored readouts walk each start; the better one pulls the mean.</p>
               </article>
               <article>
-                <span class="num">02</span>
-                <h3>The brain</h3>
-                <p>
-                  48 leaky integrate-and-fire neurons, wired sparse and recurrent in the style of the
-                  fly connectome. The wiring never changes. Only a 156-number readout is rewritten
-                  each generation.
-                </p>
+                <span class="num">PG</span>
+                <h3>Rex · REINFORCE</h3>
+                <p>Score-function policy gradient. One readout per roll-out, weighted by return minus a running baseline.</p>
               </article>
               <article>
-                <span class="num">03</span>
-                <h3>The exam</h3>
-                <p>
-                  A year is passed only by catching three spiders the fly has never seen, in a row.
-                  The spider runs harder every year. The first to four years takes the match.
-                </p>
+                <span class="num">CEM</span>
+                <h3>Nova · Cross-Entropy</h3>
+                <p>Keep the best three of twelve, refit a diagonal Gaussian to them, and sample tighter around success.</p>
+              </article>
+              <article>
+                <span class="num">ARS</span>
+                <h3>Ash · Augmented Random Search</h3>
+                <p>Sample directions, roll out both ways, and step along the top three by return gap. Blunt, fast, competitive.</p>
               </article>
             </div>
+            <p class="learnNote">
+              Every fly gets the same 48-neuron spiking circuit and the same 156-number readout. Only
+              the search algorithm differs — that is the experiment.
+            </p>
           </section>
 
           <footer class="siteFoot">
@@ -211,7 +260,7 @@
               </span>
             </div>
             <div class="footRight">
-              <span>three.js</span><span>·</span><span>evolution strategies</span><span>·</span>
+              <span>three.js</span><span>·</span><span>ES / PG / CEM / ARS</span><span>·</span>
               <a href="https://github.com/Avdh512/flycademy">source</a>
             </div>
           </footer>
@@ -225,19 +274,26 @@
       <div class="sheetTop">
         <div>
           <p class="kicker small" id="dKick">fly 01</p>
-          <h2 id="dName">Dart</h2>
+          <h2 id="dName">Ada</h2>
           <p class="sheetSub" id="dLevel">Freshman · Classroom</p>
         </div>
         <button id="btnDetailClose" class="close" aria-label="Close">×</button>
       </div>
 
-      <div class="dPips" id="dPips"><i></i><i></i><i></i><i></i></div>
+      <p class="dAlgo" id="dAlgo">Evolution Strategies</p>
+      <div class="dPips" id="dPips"><i></i><i></i><i></i></div>
 
       <div class="dStats">
-        <div><b id="dReturn">0.0</b><span>reward</span></div>
+        <div><b id="dPoints">0</b><span>catches</span></div>
         <div><b id="dGen">0</b><span>generation</span></div>
-        <div><b id="dCatch">0%</b><span>caught</span></div>
+        <div><b id="dCatch">0%</b><span>hit rate</span></div>
         <div><b id="dBrain">0</b><span>Hz / neuron</span></div>
+      </div>
+
+      <div class="sheetBlock">
+        <div class="blockHead"><span>what it sees</span><em id="eyeLabel">wide field</em></div>
+        <div class="eyeWrap"><canvas id="eye" width="640" height="300"></canvas></div>
+        <p class="fine">first person, from the head · the tray, the spider, and the other flies</p>
       </div>
 
       <div class="sheetBlock">
@@ -252,7 +308,7 @@
       </div>
 
       <p class="fine" id="dNote">Reaches a held-out spider three times in a row to graduate.</p>
-      <button id="btnBoth" class="btn ghost wide">← back to both flies</button>
+      <button id="btnBoth" class="btn ghost wide">← back to all four</button>
     </aside>
 
     <aside id="board" class="sheet" aria-hidden="true">
@@ -263,7 +319,7 @@
         </div>
         <button id="btnBoardClose" class="close" aria-label="Close">×</button>
       </div>
-      <p class="sheetSub">Every match is four years, each year earned on three unseen spiders.</p>
+      <p class="sheetSub">First to three catches. Escapes are counted; they are the spider's points.</p>
       <ol id="boardList"></ol>
       <p class="fine">Matches are saved on this device. The school keeps running.</p>
     </aside>
@@ -271,7 +327,7 @@
     <div id="toasts" aria-live="polite"></div>
 
     <div id="boot">
-      <div class="bootInner"><i></i><i></i><i></i><span>wiring the brain…</span></div>
+      <div class="bootInner"><i></i><i></i><i></i><span>wiring four brains…</span></div>
     </div>
 
     <script type="module" src="./src/app.js"></script>
