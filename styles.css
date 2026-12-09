@@ -1590,3 +1590,75 @@ h1 em {
   background: #0b100c;
 }
 body.fs-lock { overflow: hidden; }
+
+/* arena occupies about 70% of the page */
+.stageCard {
+  height: clamp(340px, 70vh, 780px);
+  aspect-ratio: auto;
+}
+.stageCard.fs {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 1500px);
+  height: 70vh;
+  aspect-ratio: auto;
+  z-index: 95;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7);
+}
+body.fs-lock::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(6, 9, 7, 0.86);
+  backdrop-filter: blur(6px);
+}
+@media (max-width: 860px) {
+  .stageCard { height: 62vh; }
+  .stageCard.fs { width: 94vw; height: 70vh; }
+}
+
+/* eye cameras */
+.povGrid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  pointer-events: none;
+}
+.povCell { position: relative; }
+.povFrame {
+  position: absolute;
+  right: 10px;
+  top: 40px;
+  width: 36%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(234, 226, 204, 0.32);
+  border-radius: 8px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  background: transparent;
+}
+.povFrame span {
+  position: absolute;
+  left: 7px;
+  bottom: 5px;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.16em;
+  color: rgba(234, 226, 204, 0.72);
+  text-shadow: 0 1px 4px #000;
+}
+.povFrame::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(234, 226, 204, 0.1);
+  border-radius: 5px;
+}
+
+body.fs-lock::before { display: none; }

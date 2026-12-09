@@ -80,6 +80,7 @@ ui.setTop(1, 0);
 world.setCampus();
 resetAll();
 world.createEyeView(document.getElementById('eye'));
+world.povWalkers = flies.map((f) => f.walker);
 
 const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
 worker.onmessage = (e) => {

@@ -748,11 +748,34 @@ export class World {
       const col = k % 2;
       const row = (k / 2) | 0;
       const x = col * hw;
-      const y = (1 - row) * hh; // bottom-left origin
+      const y = (1 - row) * hh;
       r.setViewport(x, y, hw, hh);
       r.setScissor(x, y, hw, hh);
       r.clearDepth();
       r.render(this.scene, this.cams[k]);
+
+      // the fly's own eye camera, inset in the corner of its tray
+      if (this.eyeCam && this.povWalkers && this.povWalkers[k]) {
+        const a = this.arenas[k];
+        const wk = this.povWalkers[k];
+        const fw = hw * 0.36;
+        const fh = (fw * 9) / 16;
+        const fx = col * hw + hw - 10 - fw;
+        const fy = h - (row * hh + 40) - fh;
+        const pfx = Math.sin(wk.psi);
+        const pfz = Math.cos(wk.psi);
+        const ey = FLOOR + 0.5;
+        this.eyeCam.layers.set(0);
+        this.eyeCam.layers.enable(k + 1);
+        this.eyeCam.aspect = fw / fh;
+        this.eyeCam.updateProjectionMatrix();
+        this.eyeCam.position.set(a.x + wk.x + pfx * 0.6, ey, a.z + wk.z + pfz * 0.6);
+        this.eyeCam.lookAt(a.x + wk.prey.x, FLOOR + 0.18, a.z + wk.prey.z);
+        r.setViewport(fx, fy, fw, fh);
+        r.setScissor(fx, fy, fw, fh);
+        r.clearDepth();
+        r.render(this.scene, this.eyeCam);
+      }
     }
     r.setScissorTest(false);
   }
@@ -786,8 +809,10 @@ export class World {
     const y = FLOOR + 0.5;
     this.eyeCam.layers.set(0);
     this.eyeCam.layers.enable(k + 1);
+    this.eyeCam.aspect = Math.max(0.5, (this.eyeCanvas.clientWidth || 340) / (this.eyeCanvas.clientHeight || 170));
+    this.eyeCam.updateProjectionMatrix();
     this.eyeCam.position.set(a.x + walker.x + fx * 0.6, y, a.z + walker.z + fz * 0.6);
-    this.eyeCam.lookAt(a.x + walker.x + fx * 6, y - 0.2, a.z + walker.z + fz * 6);
+    this.eyeCam.lookAt(a.x + walker.prey.x, FLOOR + 0.18, a.z + walker.prey.z);
     this.eyeRenderer.render(this.scene, this.eyeCam);
   }
 
