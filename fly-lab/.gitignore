@@ -1,0 +1,10 @@
+# local data, not checked in
+weights.feather
+*.feather
+edges.bin.gz
+
+# tooling
+node_modules/
+check.mjs
+*.pyc
+__pycache__/
