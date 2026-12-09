@@ -3,12 +3,13 @@ Build a compact edge list from the MaleCNS v1.0 weighted connectome.
 
     python build_edges.py weights.feather
 
-Writes ../../data/malecns/v1.0/edges.bin.gz  (uint32 pre | uint32 post)
-and refreshes stats.json with the observed edge count.
+Verifies the SHA-256, writes ../../data/malecns/v1.0/edges.bin.gz
+(uint32 pre | uint32 post) and refreshes stats.json with the edge count.
 
 Requires: pyarrow  (pip install pyarrow)
 """
 import gzip
+import hashlib
 import json
 import os
 import struct
@@ -19,6 +20,19 @@ import pyarrow.feather as feather
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "data", "malecns", "v1.0"))
 ANN = os.path.join(OUT_DIR, "annotations.feather")
+
+EXPECTED_SHA = "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1"
+
+
+def sha256(path, chunk=8 << 20):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while True:
+            b = f.read(chunk)
+            if not b:
+                break
+            h.update(b)
+    return h.hexdigest()
 
 
 def valid_bodies():
@@ -36,6 +50,17 @@ def main():
         print(__doc__)
         return 1
     path = sys.argv[1]
+
+    print("hashing", path, "...")
+    digest = sha256(path)
+    if digest != EXPECTED_SHA:
+        print("!! SHA-256 mismatch")
+        print("   expected", EXPECTED_SHA)
+        print("   got     ", digest)
+        print("   the download is incomplete or corrupt — resume it before building")
+        return 2
+    print("sha256 ok")
+
     keep = valid_bodies()
     print("valid bodies:", len(keep))
 
@@ -46,7 +71,8 @@ def main():
     post_key = next(k for k in t if k.lower() in ("body_post", "post", "postsynaptic"))
 
     n = 0
-    with gzip.open(os.path.join(OUT_DIR, "edges.bin.gz"), "wb", compresslevel=6) as f:
+    out = os.path.join(OUT_DIR, "edges.bin.gz")
+    with gzip.open(out, "wb", compresslevel=6) as f:
         buf = bytearray()
         for a, b in zip(t[pre_key], t[post_key]):
             if a not in keep or b not in keep:
@@ -58,7 +84,7 @@ def main():
                 buf.clear()
         f.write(buf)
 
-    print("edges written:", n)
+    print("edges written:", n, "->", out, os.path.getsize(out), "bytes")
 
     stats_path = os.path.join(OUT_DIR, "stats.json")
     stats = json.load(open(stats_path))
