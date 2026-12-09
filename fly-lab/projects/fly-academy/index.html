@@ -145,7 +145,7 @@
   .btn:disabled{opacity:.38;cursor:not-allowed}
 
   .work{border:1px solid var(--line);border-radius:18px;padding:10px 13px;background:rgba(20,28,23,.35)}
-  #memory{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  #memory{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:168px;overflow:auto}
   #memory li{display:flex;flex-direction:column;gap:2px;opacity:.42;transition:.3s}
   #memory li.on{opacity:1}
   #memory b{font-family:var(--display);font-size:10.5px;letter-spacing:.08em;color:var(--cream-2);text-transform:uppercase}
@@ -252,6 +252,9 @@
       <div class="pill" data-l="3"><span class="pd"></span>IV · Derivatives</div>
       <div class="pill" data-l="4"><span class="pd"></span>V · Integrals</div>
       <div class="pill" data-l="5"><span class="pd"></span>VI · Partial</div>
+      <div class="pill" data-l="6"><span class="pd"></span>VII · Trig</div>
+      <div class="pill" data-l="7"><span class="pd"></span>VIII · Complex</div>
+      <div class="pill" data-l="8"><span class="pd"></span>IX · NCERT</div>
     </div>
 
     <div class="now">
@@ -278,6 +281,14 @@
       <div class="label">Memory</div>
       <ul id="memory"></ul>
       <div id="record" class="muted" style="font-size:10px;margin-top:6px"></div>
+    </div>
+
+    <div class="work" id="bookCard">
+      <div class="label">Book <span id="bookMeta" class="muted">NCERT 4.3</span></div>
+      <div id="bookDots" style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 6px"></div>
+      <button class="btn tiny" id="bookBtn" style="margin-left:0;width:100%">Open the book</button>
+      <a class="btn tiny" href="worksheet.pdf" target="_blank" rel="noopener"
+         style="margin:6px 0 0;width:100%;display:block;text-align:center;text-decoration:none;padding:8px 0">Sheet (PDF)</a>
     </div>
 
     <div class="work">
@@ -392,7 +403,13 @@ const LEVELS = [
   { key: 'integ', name: 'Integrals', short: 'V · Integrals',
     rule: '∫ a·xⁿ dx = a/(n+1) · xⁿ⁺¹' },
   { key: 'partial', name: 'Partial derivatives', short: 'VI · Partial',
-    rule: '∂/∂x (a·x² + b·y²) = 2a  ·  ∂/∂y = 2b' }
+    rule: '∂/∂x (a·x² + b·y²) = 2a  ·  ∂/∂y = 2b' },
+  { key: 'trig', name: 'Trigonometry', short: 'VII · Trig',
+    rule: 'θ   →   ( sin θ , cos θ )' },
+  { key: 'complex', name: 'Complex numbers', short: 'VIII · Complex',
+    rule: '(a + bi)² = (a² − b²) + 2ab·i' },
+  { key: 'ncert', name: 'NCERT · Quadratics', short: 'IX · NCERT',
+    rule: 'a·x² + b·x + c = 0   →   ÷a, then (−b ± √Δ)/2' }
 ];
 
 function levelR() {
@@ -487,6 +504,43 @@ function makeQuestion() {
     };
   }
 
+  if (kind === 'ncert') {
+    const a = 2 + Math.floor(Math.random() * 3);
+    let r1 = (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 5));
+    let r2 = (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 5));
+    if (r1 === r2) r2 = -r2;
+    const b = -a * (r1 + r2);
+    const c = a * r1 * r2;
+    return {
+      kind, a, b, c, R: 8, s1: 8, s2: 8,
+      x: [(b / a) / 8, (c / a) / 8], t: [r1 / 8, r2 / 8],
+      r1, r2,
+      text: `${a}x² ${signStr(b)} ${Math.abs(b)}x ${signStr(c)} ${Math.abs(c)} = 0`
+    };
+  }
+
+  if (kind === 'trig') {
+    const th = rnd(-Math.PI, Math.PI);
+    return {
+      kind, th, R, s1: 1, s2: 1,
+      x: [th / Math.PI, 0], t: [Math.sin(th), Math.cos(th)],
+      r1: Math.sin(th), r2: Math.cos(th),
+      span: [-Math.PI, Math.PI],
+      text: `sin θ and cos θ  at θ = ${th.toFixed(2)} rad`
+    };
+  }
+
+  if (kind === 'complex') {
+    const a = rnd(-3.2, 3.2), b = rnd(-3.2, 3.2);
+    return {
+      kind, a, b, R, s1: 16, s2: 16,
+      x: [a / 4, b / 4], t: [(a * a - b * b) / 16, (2 * a * b) / 16],
+      r1: a * a - b * b, r2: 2 * a * b,
+      span: [-4, 4],
+      text: `( ${a.toFixed(1)} + ${b.toFixed(1)}i )²`
+    };
+  }
+
   if (kind === 'partial') {
     const a = rnd(-4, 4), b = rnd(-4, 4);
     return {
@@ -518,6 +572,9 @@ function fmtAns(q, v0, v1) {
   if (q.kind === 'system') return 'x = ' + fmt(v0) + ',  y = ' + fmt(v1);
   if (q.kind === 'deriv' || q.kind === 'integ') return fmt(v0) + 'x^' + Math.round(v1);
   if (q.kind === 'partial') return '∂x ' + fmt(v0) + ' ,  ∂y ' + fmt(v1);
+  if (q.kind === 'trig') return 'sin ' + fmt(v0, 3) + ' ,  cos ' + fmt(v1, 3);
+  if (q.kind === 'ncert') return fmt(v0) + ' , ' + fmt(v1);
+  if (q.kind === 'complex') return fmt(v0) + ' + ' + fmt(v1) + 'i';
   return fmt(v0) + ' , ' + fmt(v1);
 }
 
@@ -554,6 +611,104 @@ function evaluate() {
   S.testLoss = sum / testSet.length;
   S.loss = S.testLoss;
 }
+
+const BOOK = [
+  { a: 2, b: -7, c: 6 }, { a: 3, b: -1, c: -2 }, { a: 2, b: 1, c: -6 },
+  { a: 4, b: -4, c: 1 }, { a: 1, b: -3, c: -10 }, { a: 2, b: 7, c: 3 },
+  { a: 3, b: -5, c: 2 }, { a: 2, b: -1, c: -6 }, { a: 5, b: -13, c: 6 },
+  { a: 2, b: 3, c: -2 }, { a: 3, b: -2, c: -1 }, { a: 6, b: -1, c: -2 }
+];
+
+S.book = { open: false, i: 0, tries: 0, marks: [] };
+
+function bookQuestion(entry) {
+  const disc = entry.b * entry.b - 4 * entry.a * entry.c;
+  const r1 = (-entry.b + Math.sqrt(disc)) / (2 * entry.a);
+  const r2 = (-entry.b - Math.sqrt(disc)) / (2 * entry.a);
+  return {
+    kind: 'ncert', a: entry.a, b: entry.b, c: entry.c, R: 8, s1: 8, s2: 8,
+    x: [(entry.b / entry.a) / 8, (entry.c / entry.a) / 8],
+    t: [r1 / 8, r2 / 8], r1, r2,
+    text: entry.a + 'x² ' + signStr(entry.b) + ' ' + Math.abs(entry.b) + 'x ' + signStr(entry.c) + ' ' + Math.abs(entry.c) + ' = 0'
+  };
+}
+
+function renderBook() {
+  const dots = $('bookDots');
+  const meta = $('bookMeta');
+  const btn = $('bookBtn');
+  if (!dots) return;
+  dots.innerHTML = BOOK.map((_, i) => {
+    const m = S.book.marks[i];
+    const c = m === 'ok' ? '#a3b48c' : (m === 'bad' ? '#d0694f' : 'rgba(239,230,207,.18)');
+    const ring = i === S.book.i && S.book.open ? 'outline:1px solid #efe6cf' : '';
+    return '<span style="width:9px;height:9px;border-radius:2px;background:' + c + ';' + ring + '"></span>';
+  }).join('');
+  const solved = S.book.marks.filter(m => m === 'ok').length;
+  meta.textContent = 'NCERT 4.3 · ' + (S.book.open ? ('Q' + Math.min(S.book.i + 1, BOOK.length)) : (solved + '/' + BOOK.length));
+  btn.textContent = S.book.open ? 'Close the book' : (S.book.i >= BOOK.length ? 'Finished · open again' : 'Open the book');
+}
+
+let bookAt = 0;
+function bookTick(now) {
+  if (!S.book.open || S.gradTimer > 0) return;
+  if (now - bookAt < 1600) return;
+  bookAt = now;
+
+  if (S.book.i >= BOOK.length) { S.book.open = false; S.caption = 'book finished. she wants another one.'; S.captionUntil = Infinity; renderBook(); return; }
+
+  const q = bookQuestion(BOOK[S.book.i]);
+  const pr = predict(q);
+  q.pred = pr;
+  q.err = Math.max(Math.abs(pr[0] - q.r1), Math.abs(pr[1] - q.r2));
+  q.ok = q.err < 0.5;
+  S.cur = q;
+  S.hold = true;
+  setWork(q, true);
+
+  if (q.ok) {
+    S.book.marks[S.book.i] = 'ok';
+    S.book.i++;
+    S.book.tries = 0;
+    S.caption = 'next question.';
+    spawnConfetti && spawnConfetti();
+  } else {
+    S.book.tries++;
+    S.caption = 'wrong. try again.';
+    if (S.book.tries >= 3) {
+      S.book.marks[S.book.i] = 'bad';
+      S.book.i++;
+      S.book.tries = 0;
+      S.caption = 'moving on. that one is marked.';
+    }
+  }
+  S.captionUntil = Infinity;
+  renderBook();
+  saveRecord();
+}
+
+$('bookBtn') && $('bookBtn').addEventListener('click', () => {
+  S.book.open = !S.book.open;
+  if (S.book.open && S.book.i >= BOOK.length) { S.book.i = 0; S.book.marks = []; S.book.tries = 0; }
+  S.hold = S.book.open;
+  if (S.book.open) {
+    const q = bookQuestion(BOOK[S.book.i] || BOOK[0]);
+    S.cur = q;
+    const pr = predict(q);
+    q.pred = pr;
+    q.err = Math.max(Math.abs(pr[0] - q.r1), Math.abs(pr[1] - q.r2));
+    q.ok = q.err < 0.5;
+    S.caption = 'exercise 4.3. she opens the book.';
+    S.captionUntil = performance.now() + 3000;
+    drawPaper();
+  } else {
+    S.caption = 'book closed.';
+    S.captionUntil = performance.now() + 2000;
+  }
+  bookAt = 0;
+  renderBook();
+  renderHUD(true);
+});
 
 const POP = 36, ELITE = 9, BATCH = 10;
 
@@ -667,7 +822,13 @@ const CAPS = {
   integ: ['the reverse of the thing i just learned.', 'add one to the power. divide. done.',
           'area under a curve. no, really.', 'plus a constant. they never mention the constant.'],
   partial: ['two variables. one at a time.', 'hold y still. breathe. differentiate x.',
-            'a gradient is just two answers wearing a coat.', 'partial. not half-hearted.']
+            'a gradient is just two answers wearing a coat.', 'partial. not half-hearted.'],
+  trig: ['sin and cos. the same angle, twice.', 'the circle keeps giving the same answers.',
+         'radians. not degrees. never degrees.', 'both shadows of one turning point.'],
+  complex: ['i is not imaginary. it is just perpendicular.', 'square it and the cross term doubles.',
+            'real part, imaginary part. two for the price of one.', 'rotate and stretch. that is all it is.'],
+  ncert: ['this is the one from the back of the chapter.', 'divide by a first. always divide by a first.',
+          'the book wants both roots. give it both.', 'exercise 4.3, question eleven. i think.']
 };
 
 function maybeCaption(now) {
@@ -692,12 +853,14 @@ function renderLog() {
 const REC_KEY = 'flylab.record.v1';
 let RECORD = { best: 0, passed: 0, learned: 0, semester: 1, updated: 0 };
 try { Object.assign(RECORD, JSON.parse(localStorage.getItem(REC_KEY) || '{}')); } catch (e) {}
+if (RECORD.book) { S.book.i = RECORD.book.i || 0; S.book.marks = RECORD.book.marks || []; }
 
 function saveRecord() {
   RECORD.best = Math.max(RECORD.best, bestReward);
   RECORD.passed = Math.max(RECORD.passed, S.passed);
   RECORD.learned = Math.max(RECORD.learned, S.memory.length);
   RECORD.semester = Math.max(RECORD.semester, S.semester);
+  RECORD.book = { i: S.book.i, marks: S.book.marks.slice() };
   RECORD.updated = Date.now();
   try { localStorage.setItem(REC_KEY, JSON.stringify(RECORD)); } catch (e) {}
   renderRecord();
@@ -767,6 +930,31 @@ function workSteps(q) {
     s.push(`exponent = ${q.n} + 1 = <em>${q.r2}</em>`);
     return s;
   }
+  if (q.kind === 'ncert') {
+    s.push(`divide by a = ${q.a}:  x² + (${(q.b / q.a).toFixed(2)})x + (${(q.c / q.a).toFixed(2)}) = 0`);
+    const bb = q.b / q.a, cc = q.c / q.a;
+    const disc = bb * bb - 4 * cc;
+    s.push(`Δ = ${(bb * bb).toFixed(2)} − ${(4 * cc).toFixed(2)} = <em>${disc.toFixed(2)}</em>`);
+    s.push(`√Δ = <em>${Math.sqrt(disc).toFixed(2)}</em>`);
+    s.push(`x₁ = <em>${fmt(q.r1)}</em> ,  x₂ = <em>${fmt(q.r2)}</em>`);
+    s.push(`check: ${q.a}(x − ${fmt(q.r1)})(x − ${fmt(q.r2)})`);
+    return s;
+  }
+  if (q.kind === 'trig') {
+    s.push('sin and cos of the same angle');
+    s.push(`θ = ${q.th.toFixed(3)} rad`);
+    s.push(`sin θ = <em>${q.r1.toFixed(3)}</em>`);
+    s.push(`cos θ = <em>${q.r2.toFixed(3)}</em>`);
+    s.push('check: sin² + cos² = ' + (q.r1 * q.r1 + q.r2 * q.r2).toFixed(3));
+    return s;
+  }
+  if (q.kind === 'complex') {
+    s.push('(a + bi)² = (a² − b²) + 2ab·i');
+    s.push(`a = ${q.a.toFixed(2)},  b = ${q.b.toFixed(2)}`);
+    s.push(`real = a² − b² = <em>${fmt(q.r1)}</em>`);
+    s.push(`imag = 2ab = <em>${fmt(q.r2)}</em>`);
+    return s;
+  }
   if (q.kind === 'partial') {
     s.push('hold the other variable still, then differentiate');
     s.push(`∂f/∂x = 2a·x = 2(${q.a.toFixed(1)})x → at x=1: <em>${fmt(q.r1)}</em>`);
@@ -791,20 +979,21 @@ function renderAsk() {
   if (!el) return;
   const k = LEVELS[S.level].key;
   const btn = '<button class="btn tiny" id="askBtn"' + (S.learned ? '' : ' disabled') + '>Solve</button>';
+  const inp = (id, val, step) => '<input id="' + id + '" type="number" step="' + step + '" value="' + val + '" />';
 
-  if (k === 'linear') {
-    el.innerHTML = '<span class="eqx">x +</span><input id="f1" type="number" step="0.5" value="3" /><span class="eqx">= 0</span>' + btn;
-  } else if (k === 'system') {
-    el.innerHTML = '<span class="eqx">s</span><input id="f1" type="number" step="0.5" value="6" /><span class="eqx">d</span><input id="f2" type="number" step="0.5" value="2" />' + btn;
-  } else if (k === 'quad') {
-    el.innerHTML = '<span class="eqx">x² +</span><input id="f1" type="number" step="0.5" value="5" /><span class="eqx">x +</span><input id="f2" type="number" step="0.5" value="6" />' + btn;
-  } else if (k === 'deriv') {
-    el.innerHTML = '<span class="eqx">d/dx</span><input id="f1" type="number" step="1" value="3" /><span class="eqx">x^</span><input id="f2" type="number" step="1" value="2" />' + btn;
-  } else if (k === 'integ') {
-    el.innerHTML = '<span class="eqx">∫</span><input id="f1" type="number" step="1" value="3" /><span class="eqx">x^</span><input id="f2" type="number" step="1" value="2" /><span class="eqx">dx</span>' + btn;
-  } else {
-    el.innerHTML = '<span class="eqx">f =</span><input id="f1" type="number" step="0.5" value="2" /><span class="eqx">x² +</span><input id="f2" type="number" step="0.5" value="1" /><span class="eqx">y²</span>' + btn;
-  }
+  const forms = {
+    linear:  '<span class="eqx">x +</span>' + inp('f1', 3, 0.5) + '<span class="eqx">= 0</span>',
+    system:  '<span class="eqx">s</span>' + inp('f1', 6, 0.5) + '<span class="eqx">d</span>' + inp('f2', 2, 0.5),
+    quad:    '<span class="eqx">x² +</span>' + inp('f1', 5, 0.5) + '<span class="eqx">x +</span>' + inp('f2', 6, 0.5),
+    deriv:   '<span class="eqx">d/dx</span>' + inp('f1', 3, 1) + '<span class="eqx">x^</span>' + inp('f2', 2, 1),
+    integ:   '<span class="eqx">∫</span>' + inp('f1', 3, 1) + '<span class="eqx">x^</span>' + inp('f2', 2, 1) + '<span class="eqx">dx</span>',
+    partial: '<span class="eqx">f =</span>' + inp('f1', 2, 0.5) + '<span class="eqx">x² +</span>' + inp('f2', 1, 0.5) + '<span class="eqx">y²</span>',
+    trig:    '<span class="eqx">θ =</span>' + inp('f1', 1, 0.1) + '<span class="eqx">rad</span>',
+    complex: '<span class="eqx">(</span>' + inp('f1', 2, 0.5) + '<span class="eqx">+</span>' + inp('f2', 1, 0.5) + '<span class="eqx">i)²</span>',
+    ncert:   inp('f1', 2, 1) + '<span class="eqx">x² +</span>' + inp('f2', -7, 1) + '<span class="eqx">x +</span>' + inp('f3', 3, 1)
+  };
+
+  el.innerHTML = (forms[k] || forms.linear) + btn;
   $('askBtn').addEventListener('click', askQuestion);
 }
 
@@ -844,6 +1033,7 @@ function renderHUD(force = false) {
 
   renderAsk();
   renderMemory();
+  renderBook();
   renderRecord();
 }
 
@@ -1174,16 +1364,19 @@ function drawPaper() {
 
   /* ---------- plot ---------- */
   const px0 = 400, px1 = 966, py0 = 104, py1 = 596;
-  const calculus = q.kind === 'deriv' || q.kind === 'integ' || q.kind === 'partial';
+  const calculus = q.kind === 'deriv' || q.kind === 'integ' || q.kind === 'partial' || q.kind === 'trig' || q.kind === 'complex';
   const R = calculus ? 2 : (q.R || levelR());
-  const xlo = calculus ? -2.2 : -R - 1;
-  const xhi = calculus ? 2.2 : R + 1;
+  const xlo = q.span ? q.span[0] : (calculus ? -2.2 : -R - 1);
+  const xhi = q.span ? q.span[1] : (calculus ? 2.2 : R + 1);
 
   const f1 = x => {
     if (q.kind === 'linear') return q.a * x + q.b;
     if (q.kind === 'system') return q.s - x;
     if (q.kind === 'quad') return x * x + q.b * x + q.c;
     if (q.kind === 'partial') return q.a * 2 * x;
+    if (q.kind === 'trig') return Math.sin(x);
+    if (q.kind === 'complex') return q.a * q.a - x * x;
+    if (q.kind === 'ncert') return q.a * x * x + q.b * x + q.c;
     return q.a * Math.pow(x, q.n);
   };
   const f2 = x => {
@@ -1191,6 +1384,8 @@ function drawPaper() {
     if (q.kind === 'deriv') return q.n * q.a * Math.pow(x, q.n - 1);
     if (q.kind === 'integ') return q.a / (q.n + 1) * Math.pow(x, q.n + 1);
     if (q.kind === 'partial') return q.b * 2 * x;
+    if (q.kind === 'trig') return Math.cos(x);
+    if (q.kind === 'complex') return 2 * q.a * x;
     return null;
   };
 
@@ -1242,7 +1437,7 @@ function drawPaper() {
   if (q.kind === 'system') {
     c.fillStyle = '#f3ead6'; c.strokeStyle = '#2c4a6b'; c.lineWidth = 3;
     c.beginPath(); c.arc(X(q.r1), Y(q.r2), 8, 0, Math.PI * 2); c.fill(); c.stroke();
-  } else if (q.kind === 'linear' || q.kind === 'quad') {
+  } else if (q.kind === 'linear' || q.kind === 'quad' || q.kind === 'ncert') {
     const marks = q.kind === 'linear' ? [q.r1] : [q.r1, q.r2];
     for (const r of marks) {
       c.fillStyle = '#f3ead6'; c.strokeStyle = '#2c4a6b'; c.lineWidth = 3;
@@ -1260,11 +1455,17 @@ function drawPaper() {
     };
     if (q.kind === 'system') mark(X(pred[0]), Y(pred[1]));
     else if (q.kind === 'linear') mark(X(pred[0]), Y(0));
+    else if (q.kind === 'quad' || q.kind === 'ncert') { mark(X(pred[0]), Y(0)); mark(X(pred[1]), Y(0)); }
     else { mark(X(pred[0]), Y(0)); mark(X(pred[1]), Y(0)); }
   } else {
     c.fillStyle = 'rgba(60,52,38,.55)';
     c.font = '600 14px "Quicksand",sans-serif';
-    c.fillText(q.kind === 'deriv' ? 'f(x) and f′(x)' : (q.kind === 'integ' ? 'f(x) and ∫f' : '∂f/∂x and ∂f/∂y'), px0 + 14, py0 + 24);
+    c.fillText(
+      q.kind === 'deriv' ? 'f(x) and f′(x)' :
+      q.kind === 'integ' ? 'f(x) and ∫f' :
+      q.kind === 'partial' ? '∂f/∂x and ∂f/∂y' :
+      q.kind === 'trig' ? 'sin θ and cos θ' : 're and im of z²',
+      px0 + 14, py0 + 24);
   }
 
   paperTex.needsUpdate = true;
@@ -1303,7 +1504,10 @@ function drawBoard() {
     quad: 'the discriminant decides how many roots.',
     deriv: 'the power comes down, the power drops by one.',
     integ: 'the power goes up, divide by the new power.',
-    partial: 'two variables. hold one still, differentiate the other.'
+    partial: 'two variables. hold one still, differentiate the other.',
+    trig: 'one angle, two shadows: sin and cos.',
+    complex: 'real squared minus imaginary squared, then twice the cross.',
+    ncert: 'the textbook way: divide by a, then the formula.'
   };
   c.fillText(subs[L.key], 60, 244);
 
@@ -1675,6 +1879,7 @@ function frame(now) {
     paintWork();
   }
 
+  bookTick(now);
   drawBrain(now);
   renderHUD();
   drawSpark();
@@ -1732,14 +1937,32 @@ function askQuestion() {
     const coef = n * f1, exp = n - 1;
     q = { kind: 'deriv', a: f1, n, R, s1: 16, s2: 4, x: [f1 / 4, n / 4], t: [coef / 16, exp / 4], r1: coef, r2: exp,
           text: 'd/dx ( ' + f1.toFixed(1) + 'x^' + n + ' )' };
-  } else if (k === 'partial') {
-    q = { kind: 'partial', a: f1, b: f2, R, s1: 12, s2: 12, x: [f1 / 5, f2 / 5], t: [(2 * f1) / 12, (2 * f2) / 12], r1: 2 * f1, r2: 2 * f2,
-          text: 'f = ' + f1.toFixed(1) + 'x² ' + signStr(f2) + ' ' + Math.abs(f2).toFixed(1) + 'y²  at (1,1)' };
-  } else {
+  } else if (k === 'integ') {
     const n = Math.max(1, Math.round(f2));
     const coef = f1 / (n + 1), exp = n + 1;
     q = { kind: 'integ', a: f1, n, R, s1: 4, s2: 4, x: [f1 / 4, n / 4], t: [coef / 4, exp / 4], r1: coef, r2: exp,
           text: '∫ ' + f1.toFixed(1) + 'x^' + n + ' dx' };
+  } else if (k === 'partial') {
+    q = { kind: 'partial', a: f1, b: f2, R, s1: 12, s2: 12, x: [f1 / 5, f2 / 5], t: [(2 * f1) / 12, (2 * f2) / 12], r1: 2 * f1, r2: 2 * f2,
+          text: 'f = ' + f1.toFixed(1) + 'x² ' + signStr(f2) + ' ' + Math.abs(f2).toFixed(1) + 'y²  at (1,1)' };
+  } else if (k === 'trig') {
+    const th = f1;
+    q = { kind: 'trig', th, R, s1: 1, s2: 1, x: [th / Math.PI, 0], t: [Math.sin(th), Math.cos(th)],
+          r1: Math.sin(th), r2: Math.cos(th), span: [-Math.PI, Math.PI],
+          text: 'sin θ and cos θ  at θ = ' + th.toFixed(2) + ' rad' };
+  } else if (k === 'ncert') {
+    const a = f1 || 1, b = f2, c = parseFloat($('f3').value) || 0;
+    const disc = b * b - 4 * a * c;
+    const r1 = disc >= 0 ? (-b + Math.sqrt(disc)) / (2 * a) : NaN;
+    const r2 = disc >= 0 ? (-b - Math.sqrt(disc)) / (2 * a) : NaN;
+    q = { kind: 'ncert', a, b, c, R: 8, s1: 8, s2: 8,
+          x: [(b / a) / 8, (c / a) / 8], t: [r1 / 8, r2 / 8], r1, r2,
+          text: a + 'x² ' + signStr(b) + ' ' + Math.abs(b) + 'x ' + signStr(c) + ' ' + Math.abs(c) + ' = 0' };
+  } else {
+    q = { kind: 'complex', a: f1, b: f2, R, s1: 16, s2: 16, x: [f1 / 4, f2 / 4],
+          t: [(f1 * f1 - f2 * f2) / 16, (2 * f1 * f2) / 16],
+          r1: f1 * f1 - f2 * f2, r2: 2 * f1 * f2, span: [-4, 4],
+          text: '( ' + f1.toFixed(1) + ' + ' + f2.toFixed(1) + 'i )²' };
   }
 
   const pr = predict(q);
@@ -1774,6 +1997,7 @@ window.__dbg = {
     S.cur.err = Math.max(Math.abs(pr[0] - S.cur.r1), Math.abs(pr[1] - S.cur.r2));
     S.cur.ok = S.cur.err < 0.45;
     askLevel = -1;
+    setWork(S.cur, true);
     drawBoard();
     drawPaper();
     renderHUD(true);
