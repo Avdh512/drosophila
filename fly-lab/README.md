@@ -3,7 +3,7 @@
 Experiments in teaching a fruit fly mathematics.
 
 A fly sits at a desk — chair, pencil, notebook — and works through a curriculum:
-linear equations, then 2×2 systems, then quadratics. She learns by trial and
+linear equations, 2×2 systems, quadratics, then derivatives and integrals. She learns by trial and
 error, keeps what she learns, and only once she is actually good does she let
 you ask her a question.
 
@@ -74,6 +74,8 @@ and the reward curve is the honest record of it.
 | I · Linear | `a·x + b = 0` | one root |
 | II · Systems | `x + y = s`, `x − y = d` | `x` and `y` |
 | III · Quadratics | `x² + bx + c = 0` | both roots |
+| IV · Derivatives | `d/dx (a·xⁿ)` | `n·a·xⁿ⁻¹` |
+| V · Integrals | `∫ a·xⁿ dx` | `a/(n+1)·xⁿ⁺¹` |
 
 A level is passed when the reward holds above threshold for long enough. Then the
 policy resets and the next, harder concept begins. Numbers get larger each
