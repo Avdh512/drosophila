@@ -12,7 +12,7 @@ First to three catches takes the match. <strong>Forever.</strong></p>
 <a href="https://avdh512.github.io/flycademy/">
   <img src="https://img.shields.io/badge/MIRROR-GitHub%20Pages-e0705a?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Mirror">
 </a>
-<a href="https://github.com/Avdh512/fruit-fly-torture">
+<a href="https://github.com/Avdh512/drosophila">
   <img src="https://img.shields.io/badge/THE%20CAGE-Fruit%20Fly%20Torture-d9bd7f?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Umbrella repo">
 </a>
 
@@ -29,7 +29,7 @@ First to three catches takes the match. <strong>Forever.</strong></p>
 <a href="https://flycademy.surge.sh"><b>Live</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/flycademy/"><b>Mirror</b></a> &nbsp;·&nbsp;
 <a href="https://github.com/Avdh512/flycademy"><b>Source</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/Avdh512/fruit-fly-torture"><b>Cage</b></a>
+<a href="https://github.com/Avdh512/drosophila"><b>Cage</b></a>
 
 <br><br>
 
