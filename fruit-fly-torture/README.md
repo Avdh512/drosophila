@@ -8,7 +8,7 @@ One body. One spiking brain. Four reinforcement-learning algorithms. One spider 
 <a href="https://flycademy.surge.sh">
   <img src="https://img.shields.io/badge/%E2%96%B6%20WATCH%20LIVE-Surge-79e0c0?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Live">
 </a>
-<a href="https://avdh512.github.io/flycademy/">
+<a href="https://avdh512.github.io/drosophila/flycademy/">
   <img src="https://img.shields.io/badge/MIRROR-GitHub%20Pages-e0705a?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Mirror">
 </a>
 <a href="https://github.com/Avdh512/drosophila">
@@ -26,7 +26,7 @@ One body. One spiking brain. Four reinforcement-learning algorithms. One spider 
 <br><br>
 
 <a href="https://flycademy.surge.sh"><b>Live</b></a> &nbsp;·&nbsp;
-<a href="https://avdh512.github.io/flycademy/"><b>Mirror</b></a> &nbsp;·&nbsp;
+<a href="https://avdh512.github.io/drosophila/flycademy/"><b>Mirror</b></a> &nbsp;·&nbsp;
 <a href="flycademy/README.md"><b>App docs</b></a> &nbsp;·&nbsp;
 <a href="https://github.com/Avdh512/drosophila"><b>Source</b></a>
 
@@ -56,7 +56,7 @@ One body. One spiking brain. Four reinforcement-learning algorithms. One spider 
 
 | Folder | What it is | Live |
 |:---|:---|:---|
-| **[`flycademy/`](flycademy/)** | Four cartoon flies on four big trays. Same body, same 720-neuron spiking brain, four different RL algorithms. They learn to see a spider with a 16-cell retina, chase it, eat it. The spider can escape. First to three catches wins. | [Surge](https://flycademy.surge.sh) · [Pages](https://avdh512.github.io/flycademy/) |
+| **[`flycademy/`](../flycademy/)** | Four cartoon flies on four big trays. Same body, same 720-neuron spiking brain, four different RL algorithms. They learn to see a spider with a 16-cell retina, chase it, eat it. The spider can escape. First to three catches wins. | [Surge](https://flycademy.surge.sh) · [Pages](https://avdh512.github.io/drosophila/flycademy/) |
 
 *More experiments will land here as separate folders. This repo is the cage, not a single app.*
 
@@ -90,8 +90,8 @@ npx surge . flycademy.surge.sh
 ```
 
 Live at **[flycademy.surge.sh](https://flycademy.surge.sh)** ·
-mirrored at **[avdh512.github.io/flycademy](https://avdh512.github.io/flycademy/)** ·
-folder preview at **[avdh512.github.io/fruit-fly-torture/flycademy](https://avdh512.github.io/drosophila/fruit-fly-torture/flycademy/)**.
+mirrored at **[avdh512.github.io/flycademy](https://avdh512.github.io/drosophila/flycademy/)** ·
+folder preview at **[avdh512.github.io/fruit-fly-torture/flycademy](https://avdh512.github.io/drosophila/flycademy/)**.
 
 ## 📁 Layout
 

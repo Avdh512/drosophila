@@ -9,7 +9,7 @@ First to three catches takes the match. <strong>Forever.</strong></p>
 <a href="https://flycademy.surge.sh">
   <img src="https://img.shields.io/badge/%E2%96%B6%20WATCH%20LIVE-Surge-79e0c0?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Live">
 </a>
-<a href="https://avdh512.github.io/flycademy/">
+<a href="https://avdh512.github.io/drosophila/flycademy/">
   <img src="https://img.shields.io/badge/MIRROR-GitHub%20Pages-e0705a?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Mirror">
 </a>
 <a href="https://github.com/Avdh512/drosophila">
@@ -31,8 +31,8 @@ First to three catches takes the match. <strong>Forever.</strong></p>
 <br><br>
 
 <a href="https://flycademy.surge.sh"><b>Live</b></a> &nbsp;·&nbsp;
-<a href="https://avdh512.github.io/flycademy/"><b>Mirror</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/Avdh512/flycademy"><b>Source</b></a> &nbsp;·&nbsp;
+<a href="https://avdh512.github.io/drosophila/flycademy/"><b>Mirror</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/Avdh512/drosophila"><b>Source</b></a> &nbsp;·&nbsp;
 <a href="https://github.com/Avdh512/drosophila"><b>Cage</b></a>
 
 <br><br>
@@ -163,8 +163,8 @@ later the same four brains start again. Nothing resets the learning.
 ## 🚀 Quick start
 
 ```bash
-git clone https://github.com/Avdh512/flycademy.git
-cd flycademy
+git clone https://github.com/Avdh512/drosophila.git
+cd drosophila/flycademy
 python -m http.server 4173        # open http://localhost:4173
 ```
 
