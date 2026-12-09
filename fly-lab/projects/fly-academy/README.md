@@ -19,6 +19,8 @@ Double-click `index.html`. No build, no server. Internet for three.js + fonts.
 | I · Linear | `a·x + b = 0` | `x = −b/a` |
 | II · Systems | `x + y = s`, `x − y = d` | `x = (s+d)/2`, `y = (s−d)/2` |
 | III · Quadratics | `x² + bx + c = 0` | both roots |
+| IV · Derivatives | `d/dx (a·xⁿ)` | `n·a·xⁿ⁻¹` |
+| V · Integrals | `∫ a·xⁿ dx` | `a/(n+1)·xⁿ⁺¹` |
 
 Each level is passed when the reward holds above threshold for enough
 generations. Then the policy resets and the next concept begins. Numbers grow
