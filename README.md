@@ -26,7 +26,7 @@ First to three catches takes the match. <strong>Forever.</strong></p>
 
 <br>
 
-<img src="assets/demo.gif" width="760" alt="Live demo: four trays, stereo eye cameras, catches and escapes">
+<img src="assets/demo-v2.gif" width="760" alt="Live demo: four trays, stereo eye cameras, catches and escapes">
 
 <br><br>
 
