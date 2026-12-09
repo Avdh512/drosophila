@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drosophila — a fruit-fly lab</title>
+<style>
+  :root{--ink:#1b241f;--cream:#efe6cf;--dim:#9dab98;--blue:#6b91cf;--coral:#d0694f;--line:rgba(239,230,207,.16)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 100% 0%,rgba(107,145,207,.10),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(208,105,79,.08),transparent 60%),var(--ink);color:var(--cream);font-family:"Quicksand",system-ui,sans-serif;display:grid;place-items:center;padding:40px 20px}
+  .wrap{width:min(880px,100%)}
+  h1{font-size:34px;margin:0 0 6px;font-weight:700}
+  p.lead{color:var(--dim);margin:0 0 28px;font-size:15px;line-height:1.6}
+  .grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  a.card{display:block;padding:20px;border:1px solid var(--line);border-radius:20px;background:rgba(20,28,23,.45);color:inherit;text-decoration:none;transition:.2s}
+  a.card:hover{border-color:rgba(239,230,207,.32);background:rgba(30,40,34,.6);transform:translateY(-2px)}
+  a.card b{display:block;font-size:18px;margin-bottom:6px}
+  a.card span{display:block;color:var(--dim);font-size:13px;line-height:1.5}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:8px;box-shadow:0 0 8px var(--blue)}
+  footer{margin-top:26px;color:rgba(239,230,207,.38);font-size:12px;line-height:1.7}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Drosophila</h1>
+  <p class="lead">A fruit-fly lab: teaching flies mathematics with reinforcement learning, on top of real MaleCNS connectome data.</p>
+  <div class="grid">
+    <a class="card" href="fly-lab/projects/fly-academy/index.html">
+      <b><span class="dot"></span>Fly Academy</b>
+      <span>One fly, a desk, a curriculum: linear → systems → quadratics. Cross-entropy policy search, a memory panel, and 139,659 real soma positions.</span>
+    </a>
+    <a class="card" href="fruit-fly-torture/flycademy/index.html">
+      <b><span class="dot" style="background:var(--coral);box-shadow:0 0 8px var(--coral)"></span>Flycademy</b>
+      <span>Four cartoon flies, four RL algorithms, one real MaleCNS subgraph.</span>
+    </a>
+  </div>
+  <footer>MaleCNS v1.0 · 166,606 neurons · 25,574,615 edges · CC-BY<br>
+  <a href="https://github.com/Avdh512/drosophila" style="color:var(--dim)">source on GitHub</a></footer>
+</div>
+</body>
+</html>
