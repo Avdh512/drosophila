@@ -66,6 +66,16 @@ let paused = false;
 let lastSavedBest = [-Infinity, -Infinity, -Infinity, -Infinity];
 
 ui.setBoard(board);
+for (const f of flies) {
+  const head = document.querySelector(`#card${f.id} .cardHead`);
+  if (head) {
+    const b = document.createElement('span');
+    b.className = 'rankBadge';
+    b.id = `card${f.id}rank`;
+    b.textContent = '\u2014';
+    head.prepend(b);
+  }
+}
 ui.setTop(1, 0);
 world.setCampus();
 resetAll();
@@ -112,6 +122,16 @@ function resetAll() {
   }
 }
 
+function rankFlies() {
+  return flies.slice().sort(
+    (a, b) =>
+      b.points - a.points ||
+      b.catchRate - a.catchRate ||
+      b.wins - a.wins ||
+      a.id - b.id,
+  );
+}
+
 // ---------------------------------------------------------------- progress --
 function onProgress(m) {
   genRate = m.gensPerSec || 0;
@@ -149,6 +169,7 @@ function onProgress(m) {
   if (performance.now() - lastHud > 110) {
     lastHud = performance.now();
     ui.setTop(matchNo, totalEsc);
+    ui.setRanks(rankFlies());
     ui.setNextExam(Number.isFinite(nextExam) ? nextExam : null);
     for (let i = 0; i < flies.length; i++) ui.updateFly(i, flies[i], genRate);
     if (ui.focused >= 0) ui.updateDetail(flies[ui.focused], flies[ui.focused].brain, flies[ui.focused].spikeHz);
@@ -188,6 +209,7 @@ function endMatch(w) {
   const escapes = flies.reduce((a, f) => a + f.escapes, 0);
   board.push({ match: matchNo, winner: w.name, score, escapes, at: Date.now(), color: w.color });
   ui.setBoard(board);
+  ui.setRanks(rankFlies());
   ui.showWinner(w.name, matchNo, w.points, second, w.color, escapes);
   ui.toast(`<b>${esc(w.name)}</b> takes match ${matchNo} · ${score}`);
 
@@ -319,7 +341,39 @@ function closeFocus() {
   ui.closeSheets();
 }
 
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  world.setZoom(world.zoom * (1 - e.deltaY * 0.0012));
+}, { passive: false });
+
+document.getElementById('btnZoomIn').addEventListener('click', () => world.setZoom(world.zoom * 1.15));
+document.getElementById('btnZoomOut').addEventListener('click', () => world.setZoom(world.zoom / 1.15));
+function toggleFull() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+    return;
+  }
+  if (stageWrap.classList.contains('fs')) {
+    stageWrap.classList.remove('fs');
+    document.body.classList.remove('fs-lock');
+    world.resize();
+    return;
+  }
+  const p = stageWrap.requestFullscreen?.();
+  const fallback = () => {
+    stageWrap.classList.add('fs');
+    document.body.classList.add('fs-lock');
+    setTimeout(() => world.resize(), 60);
+  };
+  if (p && p.catch) p.catch(fallback);
+  else fallback();
+}
+
+document.getElementById('btnFull').addEventListener('click', toggleFull);
+document.addEventListener('fullscreenchange', () => setTimeout(() => world.resize(), 130));
+
 canvas.addEventListener('pointerup', (e) => {
+  if (document.fullscreenElement) return;
   const i = world.pickFly(e.clientX, e.clientY);
   if (i >= 0) {
     if (ui.focused === i) closeFocus();
@@ -379,7 +433,15 @@ btnSpeed.addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeFocus();
+  if (e.key === 'Escape') {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (stageWrap.classList.contains('fs')) {
+      stageWrap.classList.remove('fs');
+      document.body.classList.remove('fs-lock');
+      world.resize();
+    } else closeFocus();
+  }
+  if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey) toggleFull();
 });
 
 const ro = new ResizeObserver(() => {
@@ -443,4 +505,11 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-window.__fc = { open: openFocus, close: closeFocus, flies, world, ui, points: () => flies.map((f) => f.points) };
+window.__fc = {
+  open: openFocus,
+  close: closeFocus,
+  flies,
+  world,
+  ui,
+  points: () => flies.map((f) => f.points),
+};

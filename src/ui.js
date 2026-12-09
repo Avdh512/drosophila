@@ -58,6 +58,24 @@ export class UI {
     this.el.esc2.textContent = String(escapes);
   }
 
+  setRanks(sorted) {
+    const ord = ['1st', '2nd', '3rd', '4th'];
+    const list = document.getElementById('standingsList');
+    if (list) list.innerHTML = '';
+    for (let p = 0; p < sorted.length; p++) {
+      const f = sorted[p];
+      const plate = document.getElementById(`plate${f.id}rank`);
+      if (plate) plate.textContent = ord[p];
+      const badge = document.getElementById(`card${f.id}rank`);
+      if (badge) badge.textContent = ord[p];
+      if (list) {
+        const li = document.createElement('li');
+        li.innerHTML = `<b>${p + 1}</b><span class="sw" style="background:${this.colors[f.id]}"></span><span>${esc(f.name)}</span><em>${f.points || 0}</em>`;
+        list.appendChild(li);
+      }
+    }
+  }
+
   updateFly(i, f, rate) {
     const lv = LEVELS[f.level] || LEVELS[0];
     const short = SHORT[f.algo] || '—';

@@ -97,11 +97,17 @@
               <span class="stageTag">4 learners · 56 neurons each · fixed wiring</span>
               <button class="stageHint" id="stageHint">click a tray <span>→</span></button>
 
+              <div class="stageTools">
+                <button class="tool" id="btnZoomOut" aria-label="Zoom out">−</button>
+                <button class="tool" id="btnZoomIn" aria-label="Zoom in">+</button>
+                <button class="tool" id="btnFull" aria-label="Fullscreen">⛶</button>
+              </div>
+
               <div class="trayGrid" aria-hidden="true">
-                <div class="trayPlate" id="plate0"><span class="sw" style="background:#e0705a"></span><b>Ada</b><em>ES</em><i id="plate0pts">0</i></div>
-                <div class="trayPlate" id="plate1"><span class="sw" style="background:#6f9fe0"></span><b>Rex</b><em>PG</em><i id="plate1pts">0</i></div>
-                <div class="trayPlate" id="plate2"><span class="sw" style="background:#d9bd7f"></span><b>Nova</b><em>CEM</em><i id="plate2pts">0</i></div>
-                <div class="trayPlate" id="plate3"><span class="sw" style="background:#9dbb95"></span><b>Ash</b><em>ARS</em><i id="plate3pts">0</i></div>
+                <div class="trayPlate" id="plate0"><i class="rk" id="plate0rank">1st</i><span class="sw" style="background:#e0705a"></span><b>Ada</b><em>ES</em><i id="plate0pts">0</i></div>
+                <div class="trayPlate" id="plate1"><i class="rk" id="plate1rank">2nd</i><span class="sw" style="background:#6f9fe0"></span><b>Rex</b><em>PG</em><i id="plate1pts">0</i></div>
+                <div class="trayPlate" id="plate2"><i class="rk" id="plate2rank">3rd</i><span class="sw" style="background:#d9bd7f"></span><b>Nova</b><em>CEM</em><i id="plate2pts">0</i></div>
+                <div class="trayPlate" id="plate3"><i class="rk" id="plate3rank">4th</i><span class="sw" style="background:#9dbb95"></span><b>Ash</b><em>ARS</em><i id="plate3pts">0</i></div>
               </div>
 
               <div class="winner" id="winner" hidden>
@@ -144,6 +150,11 @@
               <span class="lbl">match</span>
               <b id="stripMatch">1</b>
             </div>
+          </section>
+
+          <section class="standings" aria-label="Standings">
+            <span class="stLbl">standings</span>
+            <ol id="standingsList"></ol>
           </section>
 
           <section class="cards" aria-label="The four flies">

@@ -157,6 +157,7 @@ export class World {
     this.platforms = [];
     for (let k = 0; k < ARENA_SLOTS.length; k++) this.buildArena(k);
 
+    this.zoom = 1;
     this.eyeRenderer = null;
     this.resize();
   }
@@ -724,6 +725,14 @@ export class World {
       c.updateProjectionMatrix();
     }
     if (this.eyeRenderer) this.resizeEye();
+  }
+
+  setZoom(z) {
+    this.zoom = Math.max(0.8, Math.min(2.4, z));
+    for (const c of this.cams) {
+      c.fov = 38 / this.zoom;
+      c.updateProjectionMatrix();
+    }
   }
 
   renderStage() {
