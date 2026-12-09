@@ -3,7 +3,7 @@
 Two cartoon flies on a dark little campus, learning — by trial and error, right now, in the tab —
 to run down a spider that turns and flees.
 
-Each fly runs a different reinforcement-learning algorithm on the same body and the same 48-neuron brain. First to three catches wins the match. Click a fly (or its card) for its world: first-person eye view, reward curve, live spikes.
+Each fly runs a different reinforcement-learning algorithm on the same body and the same 56-neuron brain. First to three catches wins the match. Click a fly (or its card) for its world: first-person eye view, reward curve, live spikes.
 
 Everything runs in the browser. No server, no Python, no GPU, no build step.
 
@@ -11,7 +11,7 @@ Everything runs in the browser. No server, no Python, no GPU, no build step.
 
 ## The race
 
-- Each fly has its own 48-neuron spiking brain and its own 156-number readout.
+- Each fly has its own 56-neuron spiking brain and its own 236-number readout.
 - **Four years**: Freshman → Sophomore → Junior → Senior. The spider gets faster and hugs the rim
   harder each year.
 - **The race**: first to **three catches** takes the match. The spider flees from the nearest fly, and if it is cornered for long enough it bolts for the rim and **escapes** � escapes are counted.
@@ -23,10 +23,10 @@ Everything runs in the browser. No server, no Python, no GPU, no build step.
 pulled toward, so the gait is real mechanics, not a canned animation. Stride, frequency, splay and
 per-leg phase are the controls.
 
-**The brain.** 48 leaky integrate-and-fire neurons in three layers — 8 sensory, 32 local
+**The brain.** 56 leaky integrate-and-fire neurons in three layers — 8 sensory, 32 local
 interneurons, 8 descending — wired sparse and recurrent in the style of the *Drosophila*
 connectome: Dale's law, local + long-range edges, tonic drive, one-step synaptic delay. The wiring
-is fixed. What learns is a 156-number readout (14 inputs → 10 motor outputs, plus a 6-value gait
+is fixed. What learns is a 236-number readout (14 inputs → 10 motor outputs, plus a 6-value gait
 pattern).
 
 **The loop.** Every generation: 12 mutated readouts walk four different starts, get a reward for
@@ -42,7 +42,7 @@ The real thing is the point of the projects this borrows from: the **MaleCNS** c
 166,700 neurons, 25.6 million synapses — and the **FlyWire** reconstruction of the female brain,
 running as spiking models on CPU or in WebGPU. This is not that.
 
-This is a **48-neuron, connectome-shaped** circuit: real LIF dynamics, real spiking, real recurrent
+This is a **56-neuron, connectome-shaped** circuit: real LIF dynamics, real spiking, real recurrent
 wiring, but small, synthetic, and selected to be legible in a browser. It is not a simulation of a
 fly's nervous system, it makes no claim about insect experience, and the "learning" is a small
 readout being fitted by search — not a biological plasticity rule.
@@ -88,7 +88,7 @@ default so the page stays smooth.
 index.html            shell
 styles.css            the whole look: dark botanical, cream type, thin rules
 src/walker.js         anchored-gait body + the fleeing spider
-src/brain.js          48-neuron LIF circuit + learned readout (fixed wiring)
+src/brain.js          56-neuron LIF circuit + learned readout (fixed wiring)
 src/trainer.js        reward, rollouts, held-out exam, evolution strategies
 src/worker.js         the always-on training loop and match logic
 src/scene.js          Three.js campus, flies, spiders, camera, click picking

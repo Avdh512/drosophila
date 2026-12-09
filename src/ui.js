@@ -81,11 +81,13 @@ export class UI {
     $(`card${i}status`).textContent = st.text;
     $(`card${i}status`).className = `status ${st.key}`;
     $(`card${i}year`).textContent = lv.name;
-    $(`card${i}gen`).textContent = `gen ${f.gen}`;
+    $(`card${i}gen`).textContent = `g${f.gen} · ${f.escapes || 0} esc`;
     $(`card${i}points`).textContent = String(f.points || 0);
     $(`card${i}catch`).textContent = pct;
     $(`card${i}ret`).textContent = fmt(f.ret, 1);
     $(`card${i}rate`).textContent = fmt(rate, 1);
+    const plate = document.getElementById(`plate${i}pts`);
+    if (plate) plate.textContent = String(f.points || 0);
 
     const pips = $(`card${i}pips`).children;
     for (let j = 0; j < pips.length; j++) {

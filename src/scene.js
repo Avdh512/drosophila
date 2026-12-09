@@ -2,13 +2,20 @@ import * as THREE from '../vendor/three.module.min.js';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const FLOOR = 0.07;
+const ARENA_R = 3.35;
 const _va = new THREE.Vector3();
 const _vb = new THREE.Vector3();
 const _vc = new THREE.Vector3();
 const _dir = new THREE.Vector3();
 
 export const FLY_COLORS = ['#e0705a', '#6f9fe0', '#d9bd7f', '#9dbb95'];
-export const ARENA_SLOTS = [[0, 0]];
+// four separate trays, far enough apart that fog hides the neighbours
+export const ARENA_SLOTS = [
+  [-20, -20],
+  [20, -20],
+  [-20, 20],
+  [20, 20],
+];
 
 function gradientMap() {
   const data = new Uint8Array([52, 112, 172, 232]);
@@ -30,10 +37,6 @@ function dotTexture() {
   g.beginPath();
   g.arc(10, 10, 2.2, 0, Math.PI * 2);
   g.fill();
-  g.fillStyle = '#16251a';
-  g.beginPath();
-  g.arc(74, 74, 1.4, 0, Math.PI * 2);
-  g.fill();
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
@@ -43,12 +46,6 @@ function dotTexture() {
   return tex;
 }
 
-function cyl(r, h, mat) {
-  const geo = new THREE.CylinderGeometry(r, r * 0.82, h, 6, 1);
-  geo.translate(0, h / 2, 0);
-  return new THREE.Mesh(geo, mat);
-}
-
 let _gridTex = null;
 function gridTexture() {
   if (_gridTex) return _gridTex;
@@ -56,7 +53,7 @@ function gridTexture() {
   c.width = c.height = 512;
   const g = c.getContext('2d');
   g.clearRect(0, 0, 512, 512);
-  g.strokeStyle = 'rgba(214,232,234,0.30)';
+  g.strokeStyle = 'rgba(214,232,234,0.3)';
   g.lineWidth = 2;
   for (let i = 0; i <= 8; i++) {
     const p = i * 64;
@@ -125,6 +122,12 @@ function wingTexture() {
   return t;
 }
 
+function cyl(r, h, mat) {
+  const geo = new THREE.CylinderGeometry(r, r * 0.82, h, 6, 1);
+  geo.translate(0, h / 2, 0);
+  return new THREE.Mesh(geo, mat);
+}
+
 export class World {
   constructor(canvas) {
     this.canvas = canvas;
@@ -137,102 +140,140 @@ export class World {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.1;
+    this.renderer.toneMappingExposure = 1.16;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.autoClear = false;
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#0b100c');
-    this.scene.fog = new THREE.FogExp2('#0b100c', 0.034);
-
-    this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
-    this.cam = {
-      yaw: 0,
-      pitch: 0.52,
-      dist: 8.8,
-      target: new THREE.Vector3(0, 0, 0.1),
-      wantYaw: 0,
-      wantpitch: 0.52,
-      wantDist: 8.8,
-      wantTarget: new THREE.Vector3(0, 0, 0.1),
-    };
+    this.scene.fog = new THREE.FogExp2('#0b100c', 0.03);
 
     this.grad = gradientMap();
     this.buildLights();
     this.buildGround();
+
     this.arenas = [];
+    this.cams = [];
     this.platforms = [];
-    for (let i = 0; i < ARENA_SLOTS.length; i++) this.buildArena(i);
+    for (let k = 0; k < ARENA_SLOTS.length; k++) this.buildArena(k);
 
-    this.raycaster = new THREE.Raycaster();
-    this.pointer = new THREE.Vector2();
-
+    this.eyeRenderer = null;
     this.resize();
   }
 
   buildLights() {
-    this.scene.add(new THREE.HemisphereLight(0xb9d0bd, 0x0b100c, 1.25));
+    const hemi = new THREE.HemisphereLight(0xb9d0bd, 0x0b100c, 1.3);
+    hemi.layers.set(0);
+    this.scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xffe6c6, 2.5);
-    key.position.set(7, 13, 7);
+    const key = new THREE.DirectionalLight(0xffe6c6, 2.6);
+    key.position.set(7, 16, 9);
     key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    key.shadow.camera.left = -12;
-    key.shadow.camera.right = 12;
-    key.shadow.camera.top = 12;
-    key.shadow.camera.bottom = -12;
+    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.camera.left = -28;
+    key.shadow.camera.right = 28;
+    key.shadow.camera.top = 28;
+    key.shadow.camera.bottom = -28;
     key.shadow.camera.near = 1;
-    key.shadow.camera.far = 44;
+    key.shadow.camera.far = 70;
     key.shadow.bias = -0.0006;
     key.shadow.radius = 2.5;
     this.scene.add(key);
-    this.key = key;
 
-    const rim = new THREE.DirectionalLight(0x8fb6ff, 1.05);
-    rim.position.set(-9, 5, -9);
+    const rim = new THREE.DirectionalLight(0x8fb6ff, 1.0);
+    rim.position.set(-9, 6, -9);
+    rim.layers.set(0);
     this.scene.add(rim);
-
-    const warm = new THREE.PointLight(0xffb066, 22, 36, 1.6);
-    warm.position.set(0, 5.5, -6);
-    this.scene.add(warm);
   }
 
   buildGround() {
-    const tex = dotTexture();
-    const geo = new THREE.CircleGeometry(70, 64);
-    geo.rotateX(-Math.PI / 2);
-    const mat = new THREE.MeshStandardMaterial({
-      map: tex,
-      color: 0xffffff,
-      roughness: 0.95,
-      metalness: 0,
-    });
-    const ground = new THREE.Mesh(geo, mat);
-    ground.position.y = -0.02;
-    ground.receiveShadow = true;
-    this.scene.add(ground);
+    const floorTex = (() => {
+      const c = document.createElement('canvas');
+      c.width = c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#111713';
+      g.fillRect(0, 0, 512, 512);
+      g.strokeStyle = 'rgba(210,230,215,0.06)';
+      g.lineWidth = 3;
+      for (let i = 0; i <= 8; i++) {
+        const p = i * 64;
+        g.beginPath();
+        g.moveTo(0, p);
+        g.lineTo(512, p);
+        g.stroke();
+      }
+      g.strokeStyle = 'rgba(0,0,0,0.35)';
+      g.lineWidth = 6;
+      for (let i = 0; i <= 8; i++) {
+        const p = i * 64;
+        g.beginPath();
+        g.moveTo(p, 0);
+        g.lineTo(p, 512);
+        g.stroke();
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(14, 14);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 4;
+      return t;
+    })();
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(120, 120),
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.96 }),
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.01;
+    floor.receiveShadow = true;
+    this.scene.add(floor);
 
-    // a soft pool of light under the campus
-    const glowGeo = new THREE.CircleGeometry(12, 48);
-    glowGeo.rotateX(-Math.PI / 2);
-    const glowMat = new THREE.MeshBasicMaterial({
-      color: 0x2a3c50,
-      transparent: true,
-      opacity: 0.16,
-      depthWrite: false,
-    });
-    const glow = new THREE.Mesh(glowGeo, glowMat);
-    glow.position.y = 0.0;
-    this.scene.add(glow);
+    const wallTex = (() => {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#18251e';
+      g.fillRect(0, 0, 512, 256);
+      for (let i = 0; i < 8; i++) {
+        const x = i * 64;
+        g.fillStyle = i % 2 ? '#1b2a22' : '#16211b';
+        g.fillRect(x, 0, 64, 256);
+        g.strokeStyle = 'rgba(210,230,215,0.05)';
+        g.lineWidth = 2;
+        g.strokeRect(x + 8, 10, 48, 236);
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(8, 1);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    })();
+    const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.94 });
+    const wallGeo = new THREE.PlaneGeometry(120, 26);
+    const back = new THREE.Mesh(wallGeo, wallMat);
+    back.position.set(0, 13, -40);
+    this.scene.add(back);
+    const front = new THREE.Mesh(wallGeo, wallMat);
+    front.position.set(0, 13, 40);
+    front.rotation.y = Math.PI;
+    this.scene.add(front);
+    const left = new THREE.Mesh(wallGeo, wallMat);
+    left.position.set(-40, 13, 0);
+    left.rotation.y = Math.PI / 2;
+    this.scene.add(left);
+    const right = new THREE.Mesh(wallGeo, wallMat);
+    right.position.set(40, 13, 0);
+    right.rotation.y = -Math.PI / 2;
+    this.scene.add(right);
   }
 
-  buildArena(i) {
-    const [x, z] = ARENA_SLOTS[i];
+  buildArena(k) {
+    const [x, z] = ARENA_SLOTS[k];
     const group = new THREE.Group();
     group.position.set(x, 0, z);
     this.scene.add(group);
 
-    const R = 3.35;
-    const top = new THREE.CylinderGeometry(R, R + 0.06, 0.07, 80);
+    const top = new THREE.CylinderGeometry(ARENA_R, ARENA_R + 0.06, 0.07, 96);
     const topMat = new THREE.MeshToonMaterial({ color: 0x1a2a2b, gradientMap: this.grad });
     const platform = new THREE.Mesh(top, topMat);
     platform.position.y = 0.035;
@@ -240,9 +281,8 @@ export class World {
     group.add(platform);
     this.platforms.push(platform);
 
-    // specimen-stage grid floor
     const grid = new THREE.Mesh(
-      new THREE.CircleGeometry(R - 0.02, 80),
+      new THREE.CircleGeometry(ARENA_R - 0.02, 96),
       new THREE.MeshBasicMaterial({ map: gridTexture(), transparent: true }),
     );
     grid.rotation.x = -Math.PI / 2;
@@ -250,90 +290,86 @@ export class World {
     group.add(grid);
 
     const rim = new THREE.Mesh(
-      new THREE.TorusGeometry(R + 0.005, 0.026, 6, 120),
+      new THREE.TorusGeometry(ARENA_R + 0.005, 0.026, 6, 140),
       new THREE.MeshBasicMaterial({ color: 0xc7d8cd }),
     );
     rim.rotation.x = Math.PI / 2;
     rim.position.y = FLOOR + 0.004;
     group.add(rim);
 
-    const chalkMat = new THREE.MeshBasicMaterial({
-      color: 0xe9e2cc,
-      transparent: true,
-      opacity: 0.16,
-    });
-    const chalk = new THREE.Mesh(new THREE.TorusGeometry(R - 0.32, 0.006, 5, 120), chalkMat);
-    chalk.rotation.x = Math.PI / 2;
-    chalk.position.y = FLOOR + 0.003;
-    group.add(chalk);
-
-    // a coloured disc under each fly so you can tell them apart in the scrum
-    const markers = [];
-    for (let k = 0; k < FLY_COLORS.length; k++) {
-      const m = new THREE.Mesh(
-        new THREE.TorusGeometry(0.32, 0.01, 5, 36),
-        new THREE.MeshBasicMaterial({
-          color: new THREE.Color(FLY_COLORS[k]),
-          transparent: true,
-          opacity: 0.9,
-        }),
-      );
-      m.rotation.x = Math.PI / 2;
-      m.position.y = FLOOR + 0.012;
-      group.add(m);
-      markers.push(m);
-    }
+    const marker = new THREE.Mesh(
+      new THREE.TorusGeometry(0.34, 0.011, 5, 40),
+      new THREE.MeshBasicMaterial({
+        color: new THREE.Color(FLY_COLORS[k]),
+        transparent: true,
+        opacity: 0.9,
+      }),
+    );
+    marker.rotation.x = Math.PI / 2;
+    marker.position.y = FLOOR + 0.012;
+    group.add(marker);
 
     const arena = {
-      i,
+      k,
       x,
       z,
-      R,
       group,
       platform,
-      chalkMat,
-      markers,
-      fly: [],
-      legs: [],
-      legSegs: [],
-      wings: [],
-      proboscis: [],
-      trail: [],
-      trailArr: [],
+      marker,
+      fly: null,
+      legSegs: null,
+      wings: null,
+      proboscis: null,
+      spider: null,
+      spiderLegs: null,
+      spiderRing: null,
+      trail: null,
+      trailArr: null,
       trailPts: [],
       trailN: 110,
-      eatT: [-1, -1, -1, -1],
-      catchX: [0, 0, 0, 0],
-      catchZ: [0, 0, 0, 0],
+      eatT: -1,
+      catchX: 0,
+      catchZ: 0,
     };
 
-    this.arenas.push(arena);
-    for (let k = 0; k < FLY_COLORS.length; k++) {
-      this.buildFly(arena, k);
-      this.buildTrail(arena, k);
-    }
+    this.buildFly(arena, k);
     this.buildSpider(arena);
+    this.buildTrail(arena);
+
+    // put the whole tray on its own layer, so each camera sees only its tray
+    group.traverse((o) => o.layers.set(k + 1));
+    arena.group = group;
+
+    const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
+    const d = 9.4;
+    const p = 0.42;
+    cam.position.set(x, d * Math.sin(p), z + d * Math.cos(p));
+    cam.lookAt(x, 0.0, z);
+    cam.layers.enable(0);
+    cam.layers.enable(k + 1);
+    this.cams.push(cam);
+    this.arenas.push(arena);
   }
 
   buildFly(arena, k) {
-    const accent = new THREE.Color(FLY_COLORS[k]);
-    const body = new THREE.MeshStandardMaterial({
-      color: k === 3 ? 0xc97f46 : 0xd98a4f,
-      roughness: 0.58,
-      metalness: 0.04,
+    const style = k;
+    const bodyColor = style === 3 ? 0x9aa86a : style === 2 ? 0xb9714a : 0xd98a4f;
+    const body = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.58, metalness: 0.04 });
+    const body2 = new THREE.MeshStandardMaterial({
+      color: style === 3 ? 0x7f8c55 : 0xac6538,
+      roughness: 0.72,
     });
-    const body2 = new THREE.MeshStandardMaterial({ color: 0xac6538, roughness: 0.72 });
     const eyeMat = new THREE.MeshStandardMaterial({
-      color: k === 1 ? 0x8f1414 : 0xc0151d,
+      color: style === 1 ? 0xa31414 : 0xc0151d,
       roughness: 0.26,
       metalness: 0.12,
     });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x2a1a12, roughness: 0.85 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x241812, roughness: 0.85 });
+    const black = new THREE.MeshStandardMaterial({ color: 0x16181c, roughness: 0.5 });
 
     const g = new THREE.Group();
     arena.group.add(g);
 
-    // abdomen
     const abdomen = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 16), body);
     abdomen.scale.set(0.12, 0.108, 0.185);
     abdomen.position.set(0, 0.155, -0.14);
@@ -346,7 +382,6 @@ export class World {
       g.add(band);
     }
 
-    // thorax with bristles
     const thorax = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 16), body);
     thorax.scale.set(0.12, 0.112, 0.13);
     thorax.position.set(0, 0.17, 0.015);
@@ -360,7 +395,6 @@ export class World {
       g.add(bristle);
     }
 
-    // head + the big compound eyes
     const head = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), body);
     head.scale.set(0.085, 0.082, 0.078);
     head.position.set(0, 0.178, 0.16);
@@ -408,10 +442,9 @@ export class World {
     proboscis.scale.y = 0.4;
     g.add(proboscis);
 
-    // translucent, veined wings
     const wingMat = new THREE.MeshBasicMaterial({
       map: wingTexture(),
-      color: accent.clone().lerp(new THREE.Color('#ffffff'), 0.55),
+      color: new THREE.Color(FLY_COLORS[k]).lerp(new THREE.Color('#ffffff'), 0.55),
       transparent: true,
       opacity: 0.62,
       side: THREE.DoubleSide,
@@ -426,10 +459,80 @@ export class World {
       wings.push(w);
     }
 
-    // legs live in world space; three segments per leg
+    // ---- character accessories, one per fly ----
+    if (style === 1) {
+      // sunglasses + a pencil behind the head
+      const glass = new THREE.MeshStandardMaterial({ color: 0x101014, roughness: 0.3, metalness: 0.3 });
+      for (const s of [-1, 1]) {
+        const lens = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.055, 0.02), glass);
+        lens.position.set(s * 0.058, 0.196, 0.227);
+        lens.rotation.y = s * 0.14;
+        g.add(lens);
+      }
+      const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.01, 0.012), glass);
+      bridge.position.set(0, 0.205, 0.232);
+      g.add(bridge);
+      const pencil = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.014, 0.014, 0.3, 6),
+        new THREE.MeshStandardMaterial({ color: 0xe3b94a, roughness: 0.6 }),
+      );
+      pencil.position.set(0.12, 0.31, -0.02);
+      pencil.rotation.set(0.2, 0, -0.45);
+      g.add(pencil);
+      const tip = new THREE.Mesh(
+        new THREE.ConeGeometry(0.014, 0.04, 6),
+        new THREE.MeshStandardMaterial({ color: 0xd98a7a, roughness: 0.7 }),
+      );
+      tip.position.set(0.185, 0.44, -0.02);
+      tip.rotation.z = -0.45;
+      g.add(tip);
+    } else if (style === 2) {
+      // black cap + hoodie collar
+      const capMat = new THREE.MeshStandardMaterial({ color: 0x1d1f24, roughness: 0.75 });
+      const cap = new THREE.Mesh(
+        new THREE.SphereGeometry(0.075, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+        capMat,
+      );
+      cap.position.set(0, 0.238, 0.145);
+      cap.scale.set(1.15, 0.8, 1.1);
+      g.add(cap);
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.012, 16, 1, false, 0, Math.PI), capMat);
+      brim.position.set(0, 0.236, 0.225);
+      brim.rotation.set(-0.12, 0, 0);
+      g.add(brim);
+      const hood = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.028, 6, 18), capMat);
+      hood.position.set(0, 0.17, 0.02);
+      hood.rotation.x = Math.PI / 2;
+      g.add(hood);
+    } else if (style === 3) {
+      // headphones with a cyan glow
+      const band = new THREE.Mesh(
+        new THREE.TorusGeometry(0.105, 0.014, 6, 20, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0x191b20, roughness: 0.5 }),
+      );
+      band.position.set(0, 0.235, 0.145);
+      band.rotation.y = Math.PI / 2;
+      band.rotation.z = Math.PI / 2;
+      g.add(band);
+      const neon = new THREE.MeshBasicMaterial({ color: 0x4fe0d0 });
+      for (const s of [-1, 1]) {
+        const cup = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.042, 0.042, 0.032, 14),
+          new THREE.MeshStandardMaterial({ color: 0x191b20, roughness: 0.5 }),
+        );
+        cup.position.set(s * 0.115, 0.195, 0.14);
+        cup.rotation.z = Math.PI / 2;
+        g.add(cup);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.005, 4, 18), neon);
+        ring.position.set(s * 0.132, 0.195, 0.14);
+        ring.rotation.y = Math.PI / 2;
+        g.add(ring);
+      }
+    }
+
     const legs = new THREE.Group();
     arena.group.add(legs);
-    const legMat = new THREE.MeshStandardMaterial({ color: 0xc07a44, roughness: 0.7 });
+    const legMat = new THREE.MeshStandardMaterial({ color: style === 3 ? 0x87995a : 0xc07a44, roughness: 0.7 });
     const segs = [];
     for (let s = 0; s < 18; s++) {
       const m = cyl(0.0088, 1, legMat);
@@ -438,16 +541,14 @@ export class World {
       segs.push(m);
     }
 
-    arena.fly[k] = g;
-    arena.legs[k] = legs;
-    arena.legSegs[k] = segs;
-    arena.wings[k] = wings;
-    arena.proboscis[k] = proboscis;
+    arena.fly = g;
+    arena.legSegs = segs;
+    arena.wings = wings;
+    arena.proboscis = proboscis;
   }
 
   buildSpider(arena) {
     const g = new THREE.Group();
-    g.position.set(0, 0, 0);
     arena.group.add(g);
 
     const bodyMat = new THREE.MeshToonMaterial({ color: 0x5c3550, gradientMap: this.grad });
@@ -484,7 +585,6 @@ export class World {
 
     arena.spider = g;
     arena.spiderLegs = legs;
-
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(0.3, 0.009, 4, 40),
       new THREE.MeshBasicMaterial({ color: 0xff6b5c, transparent: true, opacity: 0.5 }),
@@ -495,30 +595,30 @@ export class World {
     arena.spiderRing = ring;
   }
 
-  buildTrail(arena, k) {
+  buildTrail(arena) {
     const geo = new THREE.BufferGeometry();
     const n = arena.trailN;
     const arr = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) arr[i * 3 + 1] = -10;
     geo.setAttribute('position', new THREE.BufferAttribute(arr, 3));
     const mat = new THREE.LineBasicMaterial({
-      color: new THREE.Color(FLY_COLORS[k]),
+      color: new THREE.Color(FLY_COLORS[arena.k]),
       transparent: true,
       opacity: 0.3,
     });
     const line = new THREE.Line(geo, mat);
     line.frustumCulled = false;
     arena.group.add(line);
-    arena.trail[k] = line;
-    arena.trailArr[k] = arr;
-    arena.trailPts[k] = [];
+    arena.trail = line;
+    arena.trailArr = arr;
+    arena.trailPts = [];
   }
 
-  pushTrail(arena, k, x, z) {
-    const pts = arena.trailPts[k];
+  pushTrail(arena, x, z) {
+    const pts = arena.trailPts;
     pts.push(x, z);
     if (pts.length > arena.trailN * 2) pts.splice(0, pts.length - arena.trailN * 2);
-    const arr = arena.trailArr[k];
+    const arr = arena.trailArr;
     arr.fill(-10);
     const count = pts.length / 2;
     for (let i = 0; i < count; i++) {
@@ -526,17 +626,17 @@ export class World {
       arr[i * 3 + 1] = FLOOR + 0.02;
       arr[i * 3 + 2] = pts[i * 2 + 1];
     }
-    arena.trail[k].geometry.attributes.position.needsUpdate = true;
+    arena.trail.geometry.attributes.position.needsUpdate = true;
   }
 
-  clearTrail(arena, k) {
-    arena.trailPts[k].length = 0;
-    arena.trailArr[k].fill(-10);
-    arena.trail[k].geometry.attributes.position.needsUpdate = true;
+  clearTrail(arena) {
+    arena.trailPts.length = 0;
+    arena.trailArr.fill(-10);
+    arena.trail.geometry.attributes.position.needsUpdate = true;
   }
 
-  updateFly(arena, k, walker, t, dt) {
-    const g = arena.fly[k];
+  updateFly(arena, walker, t, dt) {
+    const g = arena.fly;
     const S = 1.7;
     const bob =
       Math.sin(walker.gait * Math.PI * 2) * 0.005 + Math.sin(walker.gait * Math.PI * 4) * 0.002;
@@ -545,16 +645,15 @@ export class World {
     g.scale.setScalar(S);
 
     const sp = Math.min(1, Math.hypot(walker.vx, walker.vz));
-    const flutter = Math.sin(t * 44 + k) * (0.06 + sp * 0.18);
-    arena.wings[k][0].rotation.z = 0.34 + flutter;
-    arena.wings[k][1].rotation.z = -0.34 - flutter;
+    const flutter = Math.sin(t * 44 + arena.k) * (0.06 + sp * 0.18);
+    arena.wings[0].rotation.z = 0.34 + flutter;
+    arena.wings[1].rotation.z = -0.34 - flutter;
 
-    const eating = arena.eatT[k] >= 0 && arena.eatT[k] < 1.1;
+    const eating = arena.eatT >= 0 && arena.eatT < 1.1;
     const ext = eating ? 1.7 + Math.sin(t * 24) * 0.22 : 0.4;
-    arena.proboscis[k].scale.y += (ext - arena.proboscis[k].scale.y) * Math.min(1, dt * 14);
+    arena.proboscis.scale.y += (ext - arena.proboscis.scale.y) * Math.min(1, dt * 14);
 
-    // three-segment legs with a raised insect knee
-    const segs = arena.legSegs[k];
+    const segs = arena.legSegs;
     const hy = FLOOR + 0.152 * S + bob;
     for (let i = 0; i < 6; i++) {
       const hx = walker.x + (walker.hipX[i] - walker.x) * S;
@@ -565,14 +664,14 @@ export class World {
 
       _va.set(hx, hy, hz);
       _vb.set(hx + (fx - hx) * 0.32, FLOOR + (0.245 + Math.sin(t * 3 + i) * 0.004) * S, hz + (fz - hz) * 0.32);
-      _vc.set(hx + (fx - hx) * 0.70, FLOOR + 0.085 * S, hz + (fz - hz) * 0.70);
+      _vc.set(hx + (fx - hx) * 0.7, FLOOR + 0.085 * S, hz + (fz - hz) * 0.7);
       this.placeSeg(segs[i * 3], _va, _vb);
       this.placeSeg(segs[i * 3 + 1], _vb, _vc);
       _vb.set(fx, fy, fz);
       this.placeSeg(segs[i * 3 + 2], _vc, _vb);
     }
 
-    arena.markers[k].position.set(walker.x, FLOOR + 0.012, walker.z);
+    arena.marker.position.set(walker.x, FLOOR + 0.012, walker.z);
   }
 
   placeSeg(mesh, a, b) {
@@ -608,71 +707,45 @@ export class World {
     arena.spiderRing.visible = scale > 0.05;
   }
 
-  hitLabel(i) {
-    return this.arenas[i].labelEl;
-  }
-
-  // ---- camera ----
-  setCampus() {
-    // frame both plates in whatever aspect the stage card has
-    const aspect = Math.max(0.6, this.camera.aspect || 1.3);
-    const tan = Math.tan(((this.camera.fov * Math.PI) / 180) / 2);
-    const distForWidth = 3.35 / (0.72 * tan * aspect);
-    const distForHeight = 2.15 / tan;
-    this.cam.wantYaw = 0;
-    this.cam.wantPitch = 0.52;
-    this.cam.wantDist = Math.max(distForWidth, distForHeight);
-    this.cam.wantTarget.set(0, -0.55, 0);
-  }
-
-  setFocus(k, shiftX = 0) {
-    this.cam.wantYaw = 0.06;
-    this.cam.wantPitch = 0.52;
-    this.cam.wantDist = 3.0;
-    // target is driven by trackFocus() so the camera can follow the fly
-    this.cam.wantTarget.set(0 + shiftX, 0.26, 0);
-  }
-
-  trackFocus(x, z, shiftX) {
-    this.cam.wantTarget.set(x + shiftX, 0.26, z);
-  }
-
-  updateCamera(dt) {
-    const c = this.cam;
-    const k = 1 - Math.pow(0.0015, dt);
-    c.yaw += (c.wantYaw - c.yaw) * k;
-    c.pitch += (c.wantPitch - c.pitch) * k;
-    c.dist += (c.wantDist - c.dist) * k;
-    c.target.lerp(c.wantTarget, k);
-
-    const cp = Math.cos(c.pitch);
-    this.camera.position.set(
-      c.target.x + c.dist * cp * Math.sin(c.yaw),
-      c.target.y + c.dist * Math.sin(c.pitch),
-      c.target.z + c.dist * cp * Math.cos(c.yaw),
-    );
-    this.camera.lookAt(c.target);
-  }
-
-  orbit(dx, dy) {
-    this.cam.wantYaw -= dx * 0.005;
-    this.cam.wantPitch = Math.max(0.18, Math.min(1.35, this.cam.wantPitch + dy * 0.004));
-  }
-
-  zoom(delta) {
-    this.cam.wantDist = Math.max(3.2, Math.min(34, this.cam.wantDist * (1 + delta * 0.0012)));
+  setEating(k, x, z) {
+    const a = this.arenas[k];
+    a.eatT = 0;
+    a.catchX = x;
+    a.catchZ = z;
   }
 
   resize() {
     const w = Math.max(1, this.canvas.clientWidth || window.innerWidth);
     const h = Math.max(1, this.canvas.clientHeight || window.innerHeight);
     this.renderer.setSize(w, h, false);
-    this.camera.aspect = w / Math.max(1, h);
-    this.camera.updateProjectionMatrix();
+    const qa = w / 2 / (h / 2);
+    for (const c of this.cams) {
+      c.aspect = qa;
+      c.updateProjectionMatrix();
+    }
+    if (this.eyeRenderer) this.resizeEye();
   }
 
-  render() {
-    this.renderer.render(this.scene, this.camera);
+  renderStage() {
+    const r = this.renderer;
+    const w = this.canvas.clientWidth;
+    const h = this.canvas.clientHeight;
+    r.setScissorTest(false);
+    r.clear(true, true, true);
+    r.setScissorTest(true);
+    const hw = w / 2;
+    const hh = h / 2;
+    for (let k = 0; k < this.arenas.length; k++) {
+      const col = k % 2;
+      const row = (k / 2) | 0;
+      const x = col * hw;
+      const y = (1 - row) * hh; // bottom-left origin
+      r.setViewport(x, y, hw, hh);
+      r.setScissor(x, y, hw, hh);
+      r.clearDepth();
+      r.render(this.scene, this.cams[k]);
+    }
+    r.setScissorTest(false);
   }
 
   createEyeView(canvas) {
@@ -683,6 +756,7 @@ export class World {
     this.eyeRenderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.eyeRenderer.toneMappingExposure = 1.15;
     this.eyeCam = new THREE.PerspectiveCamera(96, 1.7, 0.05, 80);
+    this.eyeCam.layers.enable(0);
     this.resizeEye();
   }
 
@@ -697,47 +771,33 @@ export class World {
 
   renderEye(k, walker) {
     if (!this.eyeRenderer) return;
+    const a = this.arenas[k];
     const fx = Math.sin(walker.psi);
     const fz = Math.cos(walker.psi);
     const y = FLOOR + 0.5;
-    this.eyeCam.position.set(walker.x + fx * 0.6, y, walker.z + fz * 0.6);
-    this.eyeCam.lookAt(walker.x + fx * 6, y - 0.2, walker.z + fz * 6);
+    this.eyeCam.layers.set(0);
+    this.eyeCam.layers.enable(k + 1);
+    this.eyeCam.position.set(a.x + walker.x + fx * 0.6, y, a.z + walker.z + fz * 0.6);
+    this.eyeCam.lookAt(a.x + walker.x + fx * 6, y - 0.2, a.z + walker.z + fz * 6);
     this.eyeRenderer.render(this.scene, this.eyeCam);
   }
 
-  project(x, y, z) {
-    _va.set(x, y, z).project(this.camera);
-    return {
-      x: (_va.x * 0.5 + 0.5) * window.innerWidth,
-      y: (-_va.y * 0.5 + 0.5) * window.innerHeight,
-      visible: _va.z < 1,
-    };
-  }
-
-  setEating(k, x, z) {
-    const a = this.arenas[0];
-    a.eatT[k] = 0;
-    a.catchX[k] = x;
-    a.catchZ[k] = z;
-  }
-
   pickFly(px, py) {
-    const a = this.arenas[0];
     const r = this.canvas.getBoundingClientRect();
-    let best = -1;
-    let bestD = 110;
-    for (let k = 0; k < a.fly.length; k++) {
-      _va.copy(a.fly[k].position);
-      _va.y += 0.25;
-      _va.project(this.camera);
-      const sx = r.left + (_va.x * 0.5 + 0.5) * r.width;
-      const sy = r.top + (-_va.y * 0.5 + 0.5) * r.height;
-      const d = Math.hypot(sx - px, sy - py);
-      if (d < bestD) {
-        bestD = d;
-        best = k;
-      }
-    }
-    return best;
+    const x = (px - r.left) / r.width;
+    const y = (py - r.top) / r.height;
+    if (x < 0 || y < 0 || x > 1 || y > 1) return -1;
+    const col = x < 0.5 ? 0 : 1;
+    const row = y < 0.5 ? 0 : 1;
+    return row * 2 + col;
+  }
+
+  orbit() {}
+  zoom() {}
+  setCampus() {}
+  setFocus() {}
+  updateCamera() {}
+  render() {
+    this.renderStage();
   }
 }

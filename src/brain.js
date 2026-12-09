@@ -9,15 +9,15 @@
 
 import { mulberry32 } from './rng.js';
 
-export const N_SENS = 8;
+export const N_SENS = 16;
 export const N_LOCAL = 32;
 export const N_DESC = 8;
 export const N_N = N_SENS + N_LOCAL + N_DESC; // 48
 export const N_POOL = 5;
-export const READOUT_IN = N_SENS + N_POOL + 1; // 14
+export const READOUT_IN = N_SENS + N_POOL + 1; // 22
 export const N_OUT = 10;
 export const N_GAIT = 6;
-export const GENOME_SIZE = READOUT_IN * N_OUT + N_OUT + N_GAIT; // 156
+export const GENOME_SIZE = READOUT_IN * N_OUT + N_OUT + N_GAIT; // 236
 
 const TAU = 0.028;
 const V_TH = 1;

@@ -1,5 +1,5 @@
 import { World, FLY_COLORS } from './scene.js';
-import { Walker, Prey } from './walker.js';
+import { Walker } from './walker.js';
 import { FlyBrain } from './brain.js';
 import { LEVELS } from './levels.js';
 import { UI } from './ui.js';
@@ -10,18 +10,15 @@ const FLIES = [
   { name: 'Nova', algo: 'cem', label: 'Cross-Entropy Method' },
   { name: 'Ash', algo: 'ars', label: 'Augmented Random Search' },
 ];
-const KEY = 'flycademy.v3';
+const KEY = 'flycademy.v4';
 const DT = 1 / 60;
 const WIN_POINTS = 3;
 const EAT_TIME = 1.6;
-const START_R = 1.55;
 
 const canvas = document.getElementById('stage');
 const stageWrap = document.getElementById('stageWrap');
 const world = new World(canvas);
 const ui = new UI(FLY_COLORS);
-const arena = world.arenas[0];
-const prey = new Prey();
 
 const fresh = new URLSearchParams(location.search).has('fresh');
 const saved = fresh ? null : loadSave();
@@ -33,6 +30,7 @@ const flies = FLIES.map((cfg, i) => ({
   algo: cfg.algo,
   algoLabel: cfg.label,
   color: FLY_COLORS[i],
+  arena: world.arenas[i],
   walker: new Walker(),
   brain: new FlyBrain(),
   level: 0,
@@ -43,8 +41,11 @@ const flies = FLIES.map((cfg, i) => ({
   examHits: 0,
   untilExam: 90,
   weights: null,
+  bestWeights: null,
+  bestScore: -Infinity,
   curve: [],
   points: 0,
+  escapes: 0,
   wins: 0,
   eating: 0,
   catchX: 0,
@@ -54,8 +55,6 @@ const flies = FLIES.map((cfg, i) => ({
   lastLoad: 0,
 }));
 
-const points = [0, 0, 0, 0];
-let escapes = 0;
 let matchNo = 1;
 let matchOver = false;
 let countdown = null;
@@ -64,15 +63,14 @@ let lastSpark = 0;
 let genRate = 0;
 let booted = false;
 let paused = false;
+let lastSavedBest = [-Infinity, -Infinity, -Infinity, -Infinity];
 
 ui.setBoard(board);
-ui.setTop(1, 0, 0, 0, 0, 0);
+ui.setTop(1, 0);
 world.setCampus();
-world.updateCamera(1);
-resetArena();
+resetAll();
 world.createEyeView(document.getElementById('eye'));
 
-// ---------------------------------------------------------------- worker ----
 const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
 worker.onmessage = (e) => {
   const m = e.data;
@@ -92,55 +90,33 @@ function levelNow() {
   return LEVELS[Math.min(3, lv)];
 }
 
-function spawnPositions() {
-  for (let i = 0; i < flies.length; i++) {
-    const a = (i / flies.length) * Math.PI * 2 + Math.PI / 4;
-    flies[i].sx = Math.cos(a) * START_R;
-    flies[i].sz = Math.sin(a) * START_R;
-    flies[i].si = a + Math.PI; // face the middle
-  }
+function spawnPrey(f) {
+  const lv = levelNow();
+  const phase = Math.random() * Math.PI * 2;
+  f.walker.prey.reset(phase, lv);
+  f.arena.spider.visible = true;
+  f.arena.spiderRing.visible = true;
 }
 
-function resetArena() {
+function resetAll() {
   const lv = levelNow();
-  spawnPositions();
   for (const f of flies) {
     f.eating = 0;
-    f.arena = arena;
-    f.walker.reset(f.si, 0, lv, prey, f.sx, f.sz);
+    f.arena.eatT = -1;
+    const psi = Math.random() * Math.PI * 2;
+    f.walker.reset(psi, Math.random() * Math.PI * 2, lv);
     f.brain.reset();
     if (f.weights) f.brain.load(f.weights);
-    arena.eatT[f.id] = -1;
-    world.clearTrail(arena, f.id);
+    world.clearTrail(f.arena);
+    spawnPrey(f);
   }
-  respawnPrey(true);
-}
-
-function respawnPrey(initial = false) {
-  const lv = levelNow();
-  let bestPhase = Math.random() * Math.PI * 2;
-  let bestMin = -Infinity;
-  for (let k = 0; k < 16; k++) {
-    const ph = (k / 16) * Math.PI * 2;
-    const x = Math.cos(ph) * lv.orbit[0];
-    const z = Math.sin(ph) * lv.orbit[0] * 0.96;
-    let minD = Infinity;
-    for (const f of flies) minD = Math.min(minD, Math.hypot(f.walker.x - x, f.walker.z - z));
-    if (minD > bestMin) {
-      bestMin = minD;
-      bestPhase = ph;
-    }
-  }
-  prey.reset(bestPhase, lv);
-  arena.spider.visible = true;
-  arena.spiderRing.visible = true;
-  if (!initial) ui.toast('a fresh spider drops onto the tray');
 }
 
 // ---------------------------------------------------------------- progress --
 function onProgress(m) {
   genRate = m.gensPerSec || 0;
   let nextExam = Infinity;
+  let totalEsc = 0;
 
   for (let i = 0; i < flies.length; i++) {
     const src = m.flies[i];
@@ -158,7 +134,10 @@ function onProgress(m) {
     f.untilExam = src.untilExam;
     f.curve = src.curve || [];
     if (src.weights) f.weights = src.weights;
-    if (!f.status || f.status !== 'alumni') nextExam = Math.min(nextExam, f.untilExam ?? Infinity);
+    if (src.bestWeights) f.bestWeights = src.bestWeights;
+    if (Number.isFinite(src.bestScore)) f.bestScore = src.bestScore;
+    if (f.status !== 'alumni') nextExam = Math.min(nextExam, f.untilExam ?? Infinity);
+    totalEsc += f.escapes;
 
     const now = performance.now();
     if (f.weights && now - f.lastLoad > 3200) {
@@ -169,7 +148,7 @@ function onProgress(m) {
 
   if (performance.now() - lastHud > 110) {
     lastHud = performance.now();
-    ui.setTop(matchNo, escapes, ...[0, 1, 2, 3].map((i) => flies[i].wins));
+    ui.setTop(matchNo, totalEsc);
     ui.setNextExam(Number.isFinite(nextExam) ? nextExam : null);
     for (let i = 0; i < flies.length; i++) ui.updateFly(i, flies[i], genRate);
     if (ui.focused >= 0) ui.updateDetail(flies[ui.focused], flies[ui.focused].brain, flies[ui.focused].spikeHz);
@@ -185,47 +164,31 @@ function onProgress(m) {
 }
 
 function onEvent(m) {
-  if (m.kind === 'graduate') {
-    ui.toast(`<b>${esc(m.name)}</b> finished ${esc(m.levelName)}`);
-  } else if (m.kind === 'alumni') {
-    ui.toast(`<b>${esc(m.name)}</b> has graduated — still training at the hardest level`);
-  }
+  if (m.kind === 'graduate') ui.toast(`<b>${esc(m.name)}</b> finished ${esc(m.levelName)}`);
+  else if (m.kind === 'alumni') ui.toast(`<b>${esc(m.name)}</b> graduated — still training at the hardest level`);
 }
 
 // ------------------------------------------------------------------ match ---
-function onCatch(i) {
-  const f = flies[i];
-  points[i]++;
-  f.points = points[i];
+function onCatch(f) {
+  f.points++;
   f.eating = EAT_TIME;
-  f.catchX = prey.x;
-  f.catchZ = prey.z;
-  arena.eatT[i] = 0.0001;
-  world.setEating(i, prey.x, prey.z);
-  ui.toast(`<b>${esc(f.name)}</b> caught the spider · ${points[i]}/${WIN_POINTS}`);
-
-  if (points[i] >= WIN_POINTS) {
-    endMatch(i);
-  }
+  f.catchX = f.walker.prey.x;
+  f.catchZ = f.walker.prey.z;
+  f.arena.eatT = 0.0001;
+  world.setEating(f.id, f.catchX, f.catchZ);
+  ui.toast(`<b>${esc(f.name)}</b> caught its spider · ${f.points}/${WIN_POINTS}`);
+  if (f.points >= WIN_POINTS) endMatch(f);
 }
 
-function endMatch(i) {
+function endMatch(w) {
   matchOver = true;
-  const w = flies[i];
   w.wins++;
-  const others = points.filter((_, j) => j !== i);
-  const second = Math.max(...others);
-  const score = `${points[i]}–${second}`;
-  board.push({
-    match: matchNo,
-    winner: w.name,
-    score,
-    escapes,
-    at: Date.now(),
-    color: w.color,
-  });
+  const second = Math.max(...flies.filter((f) => f !== w).map((f) => f.points));
+  const score = `${w.points}–${second}`;
+  const escapes = flies.reduce((a, f) => a + f.escapes, 0);
+  board.push({ match: matchNo, winner: w.name, score, escapes, at: Date.now(), color: w.color });
   ui.setBoard(board);
-  ui.showWinner(w.name, matchNo, points[i], second, w.color, escapes);
+  ui.showWinner(w.name, matchNo, w.points, second, w.color, escapes);
   ui.toast(`<b>${esc(w.name)}</b> takes match ${matchNo} · ${score}`);
 
   let n = 10;
@@ -245,12 +208,13 @@ function endMatch(i) {
 function newMatch() {
   matchNo++;
   matchOver = false;
-  points.fill(0);
-  for (const f of flies) f.points = 0;
-  escapes = 0;
+  for (const f of flies) {
+    f.points = 0;
+    f.escapes = 0;
+  }
   ui.hideWinner();
-  resetArena();
-  ui.setTop(matchNo, 0, ...flies.map((f) => f.wins));
+  resetAll();
+  ui.setTop(matchNo, 0);
 }
 
 // ------------------------------------------------------------------- loop ---
@@ -280,161 +244,88 @@ function frame(now) {
   if (guard >= 4) acc = 0;
 
   drawVisuals(now / 1000, dt);
-  world.updateCamera(dt);
   if (ui.focused >= 0) world.renderEye(ui.focused, flies[ui.focused].walker);
-  if (stageVisible) world.render();
+  if (stageVisible) world.renderStage();
   requestAnimationFrame(frame);
 }
 
 function simulate(dt) {
   if (matchOver) return;
   const lv = levelNow();
-  let finished = false;
 
   for (const f of flies) {
     if (f.eating > 0) {
       f.eating -= dt;
       if (f.eating <= 0) {
         f.eating = 0;
-        arena.eatT[f.id] = -1;
-        finished = true;
+        f.arena.eatT = -1;
+        spawnPrey(f);
       }
       continue;
     }
     f.walker.step(f.brain, lv, dt);
-    f.spikeHz += ((f.brain.spikeCount / 48) * 60 - f.spikeHz) * 0.05;
+    f.spikeHz += ((f.brain.spikeCount / 56) * 60 - f.spikeHz) * 0.05;
     f.frame++;
-  }
 
-  if (finished) respawnPrey();
-
-  // the spider is frozen while someone is eating it
-  let eating = false;
-  for (const f of flies) if (f.eating > 0) eating = true;
-
-  if (!eating && !prey.escaped) {
-    const nearest = nearestFly();
-    prey.step(dt, nearest.walker.x, nearest.walker.z);
-  }
-
-  if (prey.escaped) {
-    escapes++;
-    ui.toast('the spider escaped the tray');
-    respawnPrey();
-    return;
-  }
-  if (eating) return;
-
-  let catcher = -1;
-  let best = lv.reach;
-  for (const f of flies) {
-    const d = Math.hypot(f.walker.x - prey.x, f.walker.z - prey.z);
-    if (d < best) {
-      best = d;
-      catcher = f.id;
+    if (f.walker.prey.escaped) {
+      f.escapes++;
+      ui.toast(`<b>${esc(f.name)}</b>'s spider escaped the tray`);
+      spawnPrey(f);
+      continue;
     }
+    if (f.walker.dist < lv.reach) onCatch(f);
   }
-  if (catcher >= 0) onCatch(catcher);
-}
-
-function nearestFly() {
-  let best = flies[0];
-  let bd = Infinity;
-  for (const f of flies) {
-    const d = Math.hypot(f.walker.x - prey.x, f.walker.z - prey.z);
-    if (d < bd) {
-      bd = d;
-      best = f;
-    }
-  }
-  return best;
 }
 
 function drawVisuals(now, dt) {
-  let eater = -1;
   for (const f of flies) {
-    world.updateFly(arena, f.id, f.walker, now, dt);
-    if (f.eating > 0) eater = f.id;
-    else if (!matchOver && f.frame % 3 === 0) world.pushTrail(arena, f.id, f.walker.x, f.walker.z);
-    arena.markers[f.id].material.opacity =
-      f.status === 'struggling' ? 0.35 : f.status === 'alumni' ? 0.5 : 0.9;
-  }
+    const a = f.arena;
+    world.updateFly(a, f.walker, now, dt);
 
-  if (eater >= 0) {
-    const f = flies[eater];
-    const p = 1 - f.eating / EAT_TIME;
-    const e = Math.min(1, p * 1.35);
-    const k = e * e * (3 - 2 * e);
-    const fly = arena.fly[eater].position;
-    const face = Math.atan2(fly.x - f.catchX, fly.z - f.catchZ);
-    world.updateSpider(
-      arena,
-      f.catchX + (fly.x - f.catchX) * k,
-      f.catchZ + (fly.z - f.catchZ) * k,
-      now,
-      Math.max(0, 1 - k * 1.12),
-      face,
-    );
-    arena.eatT[eater] += dt;
-  } else if (!matchOver) {
-    const tx = -Math.sin(prey.th) * prey.dir;
-    const tz = Math.cos(prey.th) * prey.dir;
-    world.updateSpider(arena, prey.x, prey.z, now, prey.escaped ? 0 : 1, Math.atan2(tx, tz));
+    if (f.eating > 0) {
+      const p = 1 - f.eating / EAT_TIME;
+      const e = Math.min(1, p * 1.35);
+      const k = e * e * (3 - 2 * e);
+      const fly = a.fly.position;
+      const face = Math.atan2(fly.x - f.catchX, fly.z - f.catchZ);
+      world.updateSpider(
+        a,
+        f.catchX + (fly.x - f.catchX) * k,
+        f.catchZ + (fly.z - f.catchZ) * k,
+        now,
+        Math.max(0, 1 - k * 1.12),
+        face,
+      );
+      a.eatT += dt;
+    } else {
+      const p = f.walker.prey;
+      const tx = -Math.sin(p.th) * p.dir;
+      const tz = Math.cos(p.th) * p.dir;
+      world.updateSpider(a, p.x, p.z, now, p.escaped ? 0 : 1, Math.atan2(tx, tz));
+      if (f.frame % 3 === 0) world.pushTrail(a, f.walker.x, f.walker.z);
+      a.marker.material.opacity =
+        f.status === 'struggling' ? 0.35 : f.status === 'alumni' ? 0.5 : 0.9;
+    }
   }
 }
+
 // ------------------------------------------------------------------ input ---
-let dragging = false;
-let moved = 0;
-
-function focusShift() {
-  return window.innerWidth > 900 ? 0.5 : 0;
-}
-
 function openFocus(i) {
   ui.openDetail(flies[i]);
-  world.setFocus(i, focusShift());
   setTimeout(() => world.resizeEye(), 380);
 }
 
 function closeFocus() {
   ui.closeSheets();
-  world.setCampus();
 }
 
-canvas.addEventListener('pointerdown', (e) => {
-  dragging = true;
-  moved = 0;
-  try {
-    canvas.setPointerCapture(e.pointerId);
-  } catch (err) {
-    /* synthetic pointers have no capture */
-  }
-});
-
-canvas.addEventListener('pointermove', (e) => {
-  if (!dragging) return;
-  moved += Math.abs(e.movementX) + Math.abs(e.movementY);
-  world.orbit(e.movementX, e.movementY);
-});
-
 canvas.addEventListener('pointerup', (e) => {
-  dragging = false;
-  if (moved >= 7) return;
   const i = world.pickFly(e.clientX, e.clientY);
   if (i >= 0) {
     if (ui.focused === i) closeFocus();
     else openFocus(i);
   }
 });
-
-canvas.addEventListener(
-  'wheel',
-  (e) => {
-    e.preventDefault();
-    world.zoom(e.deltaY);
-  },
-  { passive: false },
-);
 
 for (let i = 0; i < flies.length; i++) {
   const card = document.getElementById(`card${i}`);
@@ -493,33 +384,39 @@ window.addEventListener('keydown', (e) => {
 
 const ro = new ResizeObserver(() => {
   world.resize();
-  if (ui.focused >= 0) {
-    world.setFocus(ui.focused, focusShift());
-    world.resizeEye();
-  } else world.setCampus();
 });
 ro.observe(stageWrap);
 
 // ------------------------------------------------------------------ save ----
-function save() {
+// only ever write a fly's brain when its best score has improved
+function saveBest() {
+  let improved = false;
+  for (let i = 0; i < flies.length; i++) {
+    if (flies[i].bestScore > lastSavedBest[i] + 1e-6) improved = true;
+  }
+  if (!improved) return;
   try {
     localStorage.setItem(
       KEY,
       JSON.stringify({
-        v: 3,
+        v: 4,
         at: Date.now(),
         board,
         flies: flies.map((f) => ({
           name: f.name,
           level: f.level,
           gen: f.gen,
-          cohort: matchNo,
           alumni: f.status === 'alumni',
-          best: f.ret,
-          weights: f.weights ? Array.from(f.weights) : null,
+          best: Number.isFinite(f.bestScore) ? f.bestScore : null,
+          weights: f.bestWeights
+            ? Array.from(f.bestWeights)
+            : f.weights
+              ? Array.from(f.weights)
+              : null,
         })),
       }),
     );
+    lastSavedBest = flies.map((f) => f.bestScore);
   } catch (err) {
     /* storage is optional */
   }
@@ -537,8 +434,8 @@ function loadSave() {
   }
 }
 
-setInterval(save, 9000);
-window.addEventListener('pagehide', save);
+setInterval(saveBest, 4000);
+window.addEventListener('pagehide', saveBest);
 
 requestAnimationFrame(frame);
 
@@ -546,4 +443,4 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-window.__fc = { open: openFocus, close: closeFocus, flies, world, ui, prey, points };
+window.__fc = { open: openFocus, close: closeFocus, flies, world, ui, points: () => flies.map((f) => f.points) };

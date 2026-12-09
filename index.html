@@ -94,8 +94,15 @@
                 <span class="chip"><i class="chipDot"></i>live sim</span>
                 <span class="chip quiet" id="chipMatch">match 1</span>
               </div>
-              <span class="stageTag">4 learners · 48 neurons each · fixed wiring</span>
-              <button class="stageHint" id="stageHint">click a fly <span>→</span></button>
+              <span class="stageTag">4 learners · 56 neurons each · fixed wiring</span>
+              <button class="stageHint" id="stageHint">click a tray <span>→</span></button>
+
+              <div class="trayGrid" aria-hidden="true">
+                <div class="trayPlate" id="plate0"><span class="sw" style="background:#e0705a"></span><b>Ada</b><em>ES</em><i id="plate0pts">0</i></div>
+                <div class="trayPlate" id="plate1"><span class="sw" style="background:#6f9fe0"></span><b>Rex</b><em>PG</em><i id="plate1pts">0</i></div>
+                <div class="trayPlate" id="plate2"><span class="sw" style="background:#d9bd7f"></span><b>Nova</b><em>CEM</em><i id="plate2pts">0</i></div>
+                <div class="trayPlate" id="plate3"><span class="sw" style="background:#9dbb95"></span><b>Ash</b><em>ARS</em><i id="plate3pts">0</i></div>
+              </div>
 
               <div class="winner" id="winner" hidden>
                 <div class="winnerInner">
@@ -245,7 +252,7 @@
               </article>
             </div>
             <p class="learnNote">
-              Every fly gets the same 48-neuron spiking circuit and the same 156-number readout. Only
+              Every fly gets the same 56-neuron spiking circuit and the same 236-number readout. Only
               the search algorithm differs — that is the experiment.
             </p>
           </section>
@@ -254,7 +261,7 @@
             <div class="footLeft">
               <span class="footMark">FLYCADEMY</span>
               <span class="footFine">
-                A compact 48-neuron spiking circuit, not the 166,700-neuron MaleCNS. The real
+                A compact 56-neuron spiking circuit, not the 166,700-neuron MaleCNS. The real
                 connectome is the point of the projects this borrows from — this is a toy that
                 borrows its shape.
               </span>

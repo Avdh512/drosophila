@@ -240,6 +240,8 @@ function post(force = false, extra = null) {
       untilExam: f.untilExam,
       curve: f.curve,
       weights: f.es.mean,
+      bestWeights: f.es.best,
+      bestScore: Number.isFinite(f.es.bestScore) ? f.es.bestScore : null,
     })),
   });
   if (extra) self.postMessage(extra);

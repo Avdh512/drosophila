@@ -1,4 +1,5 @@
 import { clamp, wrapPi } from './rng.js';
+import { N_SENS } from './brain.js';
 import { ARENA_RADIUS } from './levels.js';
 
 // Six legs, arranged like a fly: front / middle / rear on each side.
@@ -120,7 +121,7 @@ export class Walker {
     this.hipX = new Float32Array(N_LEGS);
     this.hipZ = new Float32Array(N_LEGS);
 
-    this.input = new Float32Array(8);
+    this.input = new Float32Array(N_SENS);
     this.out = new Float32Array(10);
     this.prey = new Prey();
     this.preyOwned = true;
@@ -162,6 +163,21 @@ export class Walker {
     return this;
   }
 
+  // a compound-eye retina: 16 rays across the visual field.
+  // Any ray that hits the spider lights a sensory cell. No distance, no
+  // world bearing -- only what the eyes can see.
+  _retina(dx, dz) {
+    const inp = this.input;
+    const dist = Math.sqrt(dx * dx + dz * dz) || 1e-4;
+    const rel = wrapPi(Math.atan2(dx, dz) - this.psi);
+    const half = Math.atan2(0.3, Math.max(dist, 0.25));
+    const span = 2.65;
+    for (let i = 0; i < N_SENS; i++) {
+      const ray = -span + (i / (N_SENS - 1)) * span * 2;
+      inp[i] = Math.abs(wrapPi(ray - rel)) <= half ? 1 : 0;
+    }
+  }
+
   _hips() {
     const s = Math.sin(this.psi);
     const c = Math.cos(this.psi);
@@ -187,17 +203,9 @@ export class Walker {
     const rx = Math.cos(this.psi);
     const rz = -Math.sin(this.psi);
 
-    const inp = this.input;
-    inp[0] = Math.sin(rel);
-    inp[1] = Math.cos(rel);
-    inp[2] = Math.min(1, dist / 2.2);
-    inp[3] = clamp((this.vx * fx + this.vz * fz) / 1.2, -1, 1);
-    inp[4] = clamp((this.vx * rx + this.vz * rz) / 1.2, -1, 1);
-    inp[5] = Math.min(1, Math.sqrt(this.vx * this.vx + this.vz * this.vz) / 1.2);
-    inp[6] = 1;
-    inp[7] = Math.min(1, this.t / level.duration);
+    this._retina(dx, dz);
 
-    const o = brain.think(inp, dt);
+    const o = brain.think(this.input, dt);
     this.out.set(o);
 
     const strideT = 0.085 + 0.105 * (0.5 + 0.5 * o[6]);
