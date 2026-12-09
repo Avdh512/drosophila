@@ -5,7 +5,6 @@ import { mulberry32, makeGaussian } from './rng.js';
 
 const brain = new FlyBrain();
 const walker = new Walker();
-const EMPTY = new Float32Array(0);
 
 // Fixed, precomputed training scenarios per year. Reused every generation so
 // the hot loop never allocates and never calls sin/cos for the spider.
@@ -179,4 +178,3 @@ export class ES {
   }
 }
 
-export { EMPTY };

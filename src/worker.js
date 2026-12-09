@@ -63,6 +63,7 @@ function makeFly(i, saved) {
     alumniAt: 0,
     totalGrads: 0,
     prevLevel: -1,
+    examPhase: (i * 13) % 30,
   };
 
   if (saved && Array.isArray(saved.weights) && saved.weights.length === GENOME_SIZE) {
@@ -118,7 +119,7 @@ function advance(f) {
 
   if (f.levelGen % 30 === 0 && f.ret < f.es.bestScore * 0.55) f.es.resetToBest();
 
-  if (f.levelGen >= 90 && f.levelGen % 30 === 0) {
+  if (f.levelGen >= 90 && (f.levelGen - f.examPhase) % 30 === 0) {
     const e = exam(f.es.best, level, f.id * 10007 + f.gen * 13 + f.cohort * 7);
     f.examHits = e.hits;
     if (e.hits === 3) graduate(f, e);
