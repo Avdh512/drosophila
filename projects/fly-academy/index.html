@@ -279,6 +279,7 @@
     <div class="work">
       <div class="label">Brain <span id="brainMeta" class="muted">—</span></div>
       <canvas id="brain" width="720" height="240"></canvas>
+      <div id="brainTop" class="muted" style="font-size:10px;margin-top:5px;line-height:1.5"></div>
     </div>
 
     <div class="work">
@@ -316,6 +317,7 @@
 </div>
 
 <script src="brain-data.js"></script>
+<script src="brain-hubs.js"></script>
 <script type="importmap">
 {
   "imports": {
@@ -815,6 +817,14 @@ function drawBrain(now) {
     c.fillStyle = 'rgba(239,230,207,.9)';
     c.fill();
   }
+}
+
+function renderHubs() {
+  const H = window.FLY_HUBS;
+  const el = $('brainTop');
+  if (!H || !el || !H.top || !H.top.length) return;
+  const t = H.top[0];
+  el.textContent = 'busiest: ' + (t.type || 'unknown') + ' · ' + ((t.in + t.out).toLocaleString('en-US')) + ' links · ' + H.edges.toLocaleString('en-US') + ' edges';
 }
 
 /* ------------------------------------------------------------------ */
@@ -1630,6 +1640,7 @@ function askQuestion() {
 /*  boot                                                               */
 /* ------------------------------------------------------------------ */
 decodeBrain();
+renderHubs();
 window.__dbg = { scene, camera, renderer, controls, THREE, S, getMu: () => mu };
 resize();
 S.cur = makeQuestion();
