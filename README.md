@@ -13,7 +13,7 @@ First to three catches takes the match. <strong>Forever.</strong></p>
   <img src="https://img.shields.io/badge/MIRROR-GitHub%20Pages-e0705a?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Mirror">
 </a>
 <a href="https://github.com/Avdh512/drosophila">
-  <img src="https://img.shields.io/badge/THE%20CAGE-Fruit%20Fly%20Torture-d9bd7f?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Umbrella repo">
+  <img src="https://img.shields.io/badge/THE%20CAGE-Drosophila-d9bd7f?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Umbrella repo">
 </a>
 
 <br>
@@ -108,12 +108,12 @@ The readout starts with an innate tripod gait and an optomotor reflex; RL refine
 
 ```mermaid
 flowchart LR
-  S["🕷️ spider<br/>flees the nearest fly"] -->|"16-ray retina"| V["16 real visual cells<br/>T4 · T5 · L2 · Lp"]
+  S["spider<br/>flees the nearest fly"] -->|"16-ray retina"| V["16 real visual cells<br/>T4 / T5 / L2 / Lp"]
   V --> C["720-neuron MaleCNS subgraph<br/>19,512 real synapses"]
   C --> P["8 descending pools"]
   R["16 retina cells"] --> A["266-number readout<br/>ES / PG / CEM / ARS"]
   P --> A
-  A --> G["gait + turn<br/>stride · rhythm · splay"]
+  A --> G["gait + turn<br/>stride / rhythm / splay"]
   G --> L["6 legs<br/>anchored feet"]
   L --> S
   S -.->|"cornered"| X["bolts for the rim<br/>escape counted"]
@@ -189,18 +189,11 @@ real 720-neuron circuit.
 
 ## ⚙️ Under the hood
 
-```
-retina (16 rays) ──► 16 real sensory cells ──► 720-neuron MaleCNS subgraph ──► 8 descending pools
-        ▲                                              │
-        │                                              ▼
-        └──────── spider flees / escapes ◄──── 266-number readout ──► 6 legs
-```
-
 - **Body** — six legs on anchored feet; stance feet are springs, so the gait is mechanics
 - **Retina** — 16 rays across the visual field; only ray hits light sensory cells
 - **Connectome** — MaleCNS v1.0 subgraph: 720 neurons, 19,512 synapses, real cell types and signs, fixed weights
 - **Learning** — only the readout; four black-box RL algorithms run in a worker
-- **Rendering** — four cameras, four viewports, one renderer; instanced primitives, zero per-frame allocation in the sim
+- **Rendering** — four cameras, four viewports, one renderer; zero per-frame allocation in the sim
 - **Saving** — best genome only, when it improves; scores always
 
 ## 📊 The real data
@@ -243,7 +236,12 @@ flycademy/
 <div align="center">
 
 **Connectome data** — FlyEM / HHMI Janelia, University of Cambridge, MRC LMB, Google Research (CC BY 4.0)
-<br><sub>extracted from the MaleCNS v1.0 release used by the open fly-brain demos</sub>
+<br><sub>720-neuron subgraph extracted from the MaleCNS v1.0 release used by the open fly-brain demos</sub>
+
+<br><br>
+
+**Algorithms** — ES (Hansen) · REINFORCE (Williams) · CEM (Rubinstein) · ARS (Mania et al.)
+<br><sub>implemented from the papers; no RL library involved</sub>
 
 <br><br>
 
@@ -251,10 +249,6 @@ flycademy/
 <a href="https://deepseek.com"><img src="https://img.shields.io/badge/Model-DeepSeek_V4.1_Flash_1017_(high)-4D6BFE?style=for-the-badge&logo=openai&logoColor=white" alt="DeepSeek V4.1 Flash 1017"></a>
 
 <br><br>
-
-
-**Algorithms** — ES (Hansen), REINFORCE (Williams), CEM (Rubinstein), ARS (Mania et al.)
-<br><sub>implemented from the papers; no RL library involved</sub>
 
 **Type** — Bricolage Grotesque · **UI** — DM Sans / DM Mono · **3D** — three.js · **License** — [MIT](LICENSE)
 <br><sub>the flies are fictional; the spider had it coming</sub>
