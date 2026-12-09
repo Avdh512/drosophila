@@ -1,0 +1,329 @@
+{
+ "edges": 25574615,
+ "preSynapticNeurons": 165401,
+ "postSynapticNeurons": 166249,
+ "maxOut": 11203,
+ "maxIn": 11526,
+ "top": [
+  {
+   "bodyId": 10009,
+   "in": 11526,
+   "out": 9636,
+   "type": "CT1",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10157,
+   "in": 11220,
+   "out": 9406,
+   "type": "CT1",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10093,
+   "in": 5506,
+   "out": 11203,
+   "type": "Am1",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10085,
+   "in": 5708,
+   "out": 10539,
+   "type": "Am1",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10072,
+   "in": 4926,
+   "out": 10738,
+   "type": "OA-AL2i1",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10278,
+   "in": 4935,
+   "out": 10144,
+   "type": "5-HTPMPV03",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10050,
+   "in": 4832,
+   "out": 10044,
+   "type": "5-HTPMPV03",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10051,
+   "in": 6227,
+   "out": 7710,
+   "type": "Li39",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10611,
+   "in": 5882,
+   "out": 7385,
+   "type": "Li39",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10011,
+   "in": 4403,
+   "out": 8821,
+   "type": "OA-AL2i1",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10046,
+   "in": 1874,
+   "out": 10950,
+   "type": "MeVC11",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10432,
+   "in": 4083,
+   "out": 8627,
+   "type": "LoVCLo3",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10100,
+   "in": 3753,
+   "out": 7939,
+   "type": "LoVCLo3",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10260,
+   "in": 1924,
+   "out": 9256,
+   "type": "MeVC11",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10060,
+   "in": 6467,
+   "out": 4420,
+   "type": "MeVPOL1",
+   "superclass": "ol_intrinsic",
+   "class": "ol_bilateral"
+  },
+  {
+   "bodyId": 10330,
+   "in": 6593,
+   "out": 4009,
+   "type": "MeVPOL1",
+   "superclass": "ol_intrinsic",
+   "class": "ol_bilateral"
+  },
+  {
+   "bodyId": 10503,
+   "in": 3568,
+   "out": 6127,
+   "type": "LPi4b",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10053,
+   "in": 2453,
+   "out": 7053,
+   "type": "LoVC16",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10029,
+   "in": 2409,
+   "out": 6983,
+   "type": "LoVC16",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10352,
+   "in": 3797,
+   "out": 5464,
+   "type": "Li32",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10452,
+   "in": 3637,
+   "out": 5604,
+   "type": "LPi4b",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10129,
+   "in": 2308,
+   "out": 6728,
+   "type": "LoVC16",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 537032,
+   "in": 4941,
+   "out": 3969,
+   "type": "LT33",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10220,
+   "in": 2273,
+   "out": 6627,
+   "type": "LoVC16",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10102,
+   "in": 3683,
+   "out": 5132,
+   "type": "MeVC25",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 13612,
+   "in": 3632,
+   "out": 5155,
+   "type": "Li32",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10187,
+   "in": 2657,
+   "out": 6018,
+   "type": "OA-VPM3",
+   "superclass": "cb_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10414,
+   "in": 4813,
+   "out": 3732,
+   "type": "LT33",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10302,
+   "in": 5674,
+   "out": 2815,
+   "type": "Li38",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10518,
+   "in": 4192,
+   "out": 4119,
+   "type": "Cm31b",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10185,
+   "in": 2401,
+   "out": 5849,
+   "type": "OA-VUMa8",
+   "superclass": "cb_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10351,
+   "in": 3615,
+   "out": 4630,
+   "type": "Li33",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10428,
+   "in": 1242,
+   "out": 6965,
+   "type": "MeVCMe1",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10222,
+   "in": 1274,
+   "out": 6930,
+   "type": "MeVCMe1",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10531,
+   "in": 4872,
+   "out": 3316,
+   "type": "Pm12",
+   "superclass": "ol_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 536048,
+   "in": 2830,
+   "out": 5355,
+   "type": "DNp27",
+   "superclass": "descending_neuron",
+   "class": null
+  },
+  {
+   "bodyId": 10255,
+   "in": 1243,
+   "out": 6901,
+   "type": "MeVCMe1",
+   "superclass": "visual_centrifugal",
+   "class": null
+  },
+  {
+   "bodyId": 10175,
+   "in": 2388,
+   "out": 5735,
+   "type": "OA-VUMa6",
+   "superclass": "cb_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 287884,
+   "in": 2408,
+   "out": 5624,
+   "type": "OA-VPM3",
+   "superclass": "cb_intrinsic",
+   "class": null
+  },
+  {
+   "bodyId": 10105,
+   "in": 3510,
+   "out": 4505,
+   "type": "MeVC25",
+   "superclass": "visual_centrifugal",
+   "class": null
+  }
+ ]
+}

@@ -34,7 +34,7 @@ totals: **166,606 neurons** and **25,574,615** retained directed edges.
 Full provenance and binary layouts: [`data/malecns/v1.0/README.md`](data/malecns/v1.0/README.md).
 
 The raw weighted edge table is 1.05 GB; a packed edge list is ~205 MB and gzips
-to roughly 80–100 MB, which is where the 70–80 MB figure comes from. It is not
+to **92 MB** (92,087,367 bytes), matching the 70–80 MB ballpark. It is not
 checked in. To build it:
 
 ```bash

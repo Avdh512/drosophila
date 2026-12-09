@@ -41,8 +41,19 @@ blocked when the page is opened from disk.
 
 The raw weighted edge table is **1.05 GB** (1,051,241,946 bytes), not 70–80 MB.
 A packed `uint32 pre + uint32 post` edge list of all 25.57M edges is ~205 MB raw,
-which gzips to roughly 80–100 MB — that is probably where the 70–80 MB figure
-comes from. It is not checked in here; download it with:
+which gzips to **92,087,367 bytes (92 MB)** — that is where the 70–80 MB figure
+comes from. Built and verified locally; it is not checked in.
+
+Built output (verified):
+
+```
+sha256 ok
+valid bodies: 166606
+columns: ['body_pre', 'body_post', 'weight']
+edges written: 25574615 -> edges.bin.gz  92087367 bytes
+```
+
+Download it with:
 
 ```bash
 curl -o weights.feather \
