@@ -3,7 +3,7 @@
 Experiments in teaching a fruit fly mathematics.
 
 A fly sits at a desk — chair, pencil, notebook — and works through a curriculum:
-linear equations, 2×2 systems, quadratics, then derivatives and integrals. She learns by trial and
+linear equations, systems, quadratics, calculus, trigonometry, complex numbers, and NCERT textbook problems. She learns by trial and
 error, keeps what she learns, and only once she is actually good does she let
 you ask her a question.
 
@@ -77,6 +77,9 @@ and the reward curve is the honest record of it.
 | IV · Derivatives | `d/dx (a·xⁿ)` | `n·a·xⁿ⁻¹` |
 | V · Integrals | `∫ a·xⁿ dx` | `a/(n+1)·xⁿ⁺¹` |
 | VI · Partial derivatives | `f = a·x² + b·y²` | `∂x = 2a, ∂y = 2b` |
+| VII · Trigonometry | `θ` | `sin θ, cos θ` |
+| VIII · Complex numbers | `(a+bi)²` | `a²−b², 2ab` |
+| IX · NCERT | `ax² + bx + c = 0`, a ≠ 1 | both roots, Class 10 style |
 
 A level is passed when the reward holds above threshold for long enough. Then the
 policy resets and the next, harder concept begins. Numbers get larger each
