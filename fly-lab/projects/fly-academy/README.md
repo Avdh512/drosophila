@@ -54,6 +54,7 @@ No labels, no backprop. The reward curve is the only teacher.
 - **Record** — best reward, passes and levels learned, saved to `localStorage` so it survives a refresh.
 - **Book** — NCERT Class 10, Chapter 4. Eight questions taken from Exercises 4.2 and 4.3; the fly answers one at a time, three tries each, marks are kept.
 - **Sheet (PDF)** — the printable worksheet, `worksheet.pdf`, with the answer key.
+- **Generations per topic** — a bar chart of how many policy generations each level needed, kept across sessions in `localStorage`.
 
 ## Files
 
