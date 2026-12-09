@@ -76,6 +76,7 @@ and the reward curve is the honest record of it.
 | III · Quadratics | `x² + bx + c = 0` | both roots |
 | IV · Derivatives | `d/dx (a·xⁿ)` | `n·a·xⁿ⁻¹` |
 | V · Integrals | `∫ a·xⁿ dx` | `a/(n+1)·xⁿ⁺¹` |
+| VI · Partial derivatives | `f = a·x² + b·y²` | `∂x = 2a, ∂y = 2b` |
 
 A level is passed when the reward holds above threshold for long enough. Then the
 policy resets and the next, harder concept begins. Numbers get larger each
