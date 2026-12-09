@@ -249,6 +249,8 @@
       <div class="pill on" data-l="0"><span class="pd"></span>I · Linear</div>
       <div class="pill" data-l="1"><span class="pd"></span>II · Systems</div>
       <div class="pill" data-l="2"><span class="pd"></span>III · Quadratics</div>
+      <div class="pill" data-l="3"><span class="pd"></span>IV · Derivatives</div>
+      <div class="pill" data-l="4"><span class="pd"></span>V · Integrals</div>
     </div>
 
     <div class="now">
@@ -380,9 +382,13 @@ const LEVELS = [
   { key: 'linear', name: 'Linear equations', short: 'I · Linear',
     rule: 'a·x + b = 0   →   x = −b / a' },
   { key: 'system', name: '2×2 systems', short: 'II · Systems',
-    rule: 'x + y = s ,  x − y = d   →   x = (s+d)/2', },
+    rule: 'x + y = s ,  x − y = d   →   x = (s+d)/2' },
   { key: 'quad', name: 'Quadratics', short: 'III · Quadratics',
-    rule: 'x² + bx + c = 0   →   x = (−b ± √Δ) / 2' }
+    rule: 'x² + bx + c = 0   →   x = (−b ± √Δ) / 2' },
+  { key: 'deriv', name: 'Derivatives', short: 'IV · Derivatives',
+    rule: 'd/dx ( a·xⁿ ) = n·a·xⁿ⁻¹' },
+  { key: 'integ', name: 'Integrals', short: 'V · Integrals',
+    rule: '∫ a·xⁿ dx = a/(n+1) · xⁿ⁺¹' }
 ];
 
 function levelR() {
@@ -442,11 +448,10 @@ function makeQuestion() {
     const b = rnd(-R, R);
     const r = -b / a;
     return {
-      kind, a, b, R,
+      kind, a, b, R, s1: R, s2: R,
       x: [b / R, a], t: [r / R, r / R],
       r1: r, r2: r,
-      text: `${a.toFixed(1)}x ${signStr(b)} ${Math.abs(b).toFixed(1)} = 0`,
-      roots: `x = ${fmt(r)}`
+      text: `${a.toFixed(1)}x ${signStr(b)} ${Math.abs(b).toFixed(1)} = 0`
     };
   }
 
@@ -454,11 +459,27 @@ function makeQuestion() {
     const s = rnd(-R, R), d = rnd(-R, R);
     const x = (s + d) / 2, y = (s - d) / 2;
     return {
-      kind, s, d, R,
+      kind, s, d, R, s1: R, s2: R,
       x: [s / R, d / R], t: [x / R, y / R],
       r1: x, r2: y,
-      text: `x + y = ${s.toFixed(1)} ,  x − y = ${d.toFixed(1)}`,
-      roots: `x = ${fmt(x)} ,  y = ${fmt(y)}`
+      text: `x + y = ${s.toFixed(1)} ,  x − y = ${d.toFixed(1)}`
+    };
+  }
+
+  if (kind === 'deriv' || kind === 'integ') {
+    const a = (Math.random() < 0.5 ? -1 : 1) * rnd(1, 4);
+    const n = kind === 'deriv' ? 2 + Math.floor(Math.random() * 3) : 1 + Math.floor(Math.random() * 3);
+    const coef = kind === 'deriv' ? n * a : a / (n + 1);
+    const exp = kind === 'deriv' ? n - 1 : n + 1;
+    const s1 = kind === 'deriv' ? 16 : 4;
+    const s2 = 4;
+    return {
+      kind, a, n, R, s1, s2,
+      x: [a / 4, n / 4], t: [coef / s1, exp / s2],
+      r1: coef, r2: exp,
+      text: kind === 'deriv'
+        ? `d/dx ( ${a.toFixed(1)}x^${n} )`
+        : `∫ ${a.toFixed(1)}x^${n} dx`
     };
   }
 
@@ -471,20 +492,27 @@ function makeQuestion() {
   const r1 = (-b + Math.sqrt(disc)) / 2;
   const r2 = (-b - Math.sqrt(disc)) / 2;
   return {
-    kind: 'quad', b, c, R,
+    kind: 'quad', b, c, R, s1: R, s2: R,
     x: [b / R, c / R], t: [r1 / R, r2 / R],
     r1, r2,
-    text: `x² ${signStr(b)} ${Math.abs(b).toFixed(1)}x ${signStr(c)} ${Math.abs(c).toFixed(1)} = 0`,
-    roots: `${fmt(r1)} , ${fmt(r2)}`
+    text: `x² ${signStr(b)} ${Math.abs(b).toFixed(1)}x ${signStr(c)} ${Math.abs(c).toFixed(1)} = 0`
   };
+}
+
+function fmtAns(q, v0, v1) {
+  if (q.kind === 'linear') return 'x = ' + fmt(v0);
+  if (q.kind === 'system') return 'x = ' + fmt(v0) + ',  y = ' + fmt(v1);
+  if (q.kind === 'deriv' || q.kind === 'integ') return fmt(v0) + 'x^' + Math.round(v1);
+  return fmt(v0) + ' , ' + fmt(v1);
 }
 
 function newTestSet() { testSet = Array.from({ length: 40 }, makeQuestion); }
 
 function predictWith(p, q) {
   const y = forwardNet(unpack(p), q.x);
-  const R = q.R || levelR();
-  return [y[0] * R, y[1] * R];
+  const s1 = q.s1 || q.R || levelR();
+  const s2 = q.s2 || q.R || levelR();
+  return [y[0] * s1, y[1] * s2];
 }
 function predict(q) { return predictWith(mu, q); }
 function relErr(p, q) {
@@ -617,7 +645,11 @@ const CAPS = {
   system: ['two lines. one meeting point.', 'add them. subtract them. something cancels.',
            'x and y are in this together.', 'two equations, two suspects.'],
   quad: ['two roots, or none, or the same one twice.', 'the discriminant decides before i do.',
-         'parabola. it always comes back down.', 'b squared minus four a c. again.']
+         'parabola. it always comes back down.', 'b squared minus four a c. again.'],
+  deriv: ['bring the power down. drop it by one.', 'slope of a curve. at every point.',
+          'the exponent is doing all the work.', 'differentiate. do not be dramatic.'],
+  integ: ['the reverse of the thing i just learned.', 'add one to the power. divide. done.',
+          'area under a curve. no, really.', 'plus a constant. they never mention the constant.']
 };
 
 function maybeCaption(now) {
@@ -681,7 +713,20 @@ function workSteps(q) {
     s.push(`x − y = ${q.d.toFixed(2)}`);
     s.push(`add: 2x = ${(q.s + q.d).toFixed(2)}  →  x = <em>${fmt(q.r1)}</em>`);
     s.push(`subtract: 2y = ${(q.s - q.d).toFixed(2)}  →  y = <em>${fmt(q.r2)}</em>`);
-    s.push(`check: ${fmt(q.r1)} + ${fmt(q.r2)} = ${(q.r1 + q.r2).toFixed(2)}`);
+    return s;
+  }
+  if (q.kind === 'deriv') {
+    s.push('power rule:  d/dx ( a·xⁿ ) = n·a·xⁿ⁻¹');
+    s.push(`n = ${q.n},  a = ${q.a.toFixed(1)}`);
+    s.push(`coefficient = ${q.n} × ${q.a.toFixed(1)} = <em>${fmt(q.r1)}</em>`);
+    s.push(`exponent = ${q.n} − 1 = <em>${q.r2}</em>`);
+    return s;
+  }
+  if (q.kind === 'integ') {
+    s.push('reverse power rule:  ∫ a·xⁿ dx = a/(n+1) · xⁿ⁺¹');
+    s.push(`n = ${q.n},  a = ${q.a.toFixed(1)}`);
+    s.push(`coefficient = ${q.a.toFixed(1)} / ${q.n + 1} = <em>${fmt(q.r1)}</em>`);
+    s.push(`exponent = ${q.n} + 1 = <em>${q.r2}</em>`);
     return s;
   }
   const disc = q.b * q.b - 4 * q.c;
@@ -701,17 +746,18 @@ function renderAsk() {
   const el = $('askFields');
   if (!el) return;
   const k = LEVELS[S.level].key;
+  const btn = '<button class="btn tiny" id="askBtn"' + (S.learned ? '' : ' disabled') + '>Solve</button>';
+
   if (k === 'linear') {
-    el.innerHTML = '<span class="eqx">x +</span><input id="f1" type="number" step="0.5" value="3" /><span class="eqx">= 0</span>' +
-      '<button class="btn tiny" id="askBtn"' + (S.learned ? '' : ' disabled') + '>Solve</button>';
+    el.innerHTML = '<span class="eqx">x +</span><input id="f1" type="number" step="0.5" value="3" /><span class="eqx">= 0</span>' + btn;
   } else if (k === 'system') {
-    el.innerHTML = '<span class="eqx">s</span><input id="f1" type="number" step="0.5" value="6" />' +
-      '<span class="eqx">d</span><input id="f2" type="number" step="0.5" value="2" />' +
-      '<button class="btn tiny" id="askBtn"' + (S.learned ? '' : ' disabled') + '>Solve</button>';
+    el.innerHTML = '<span class="eqx">s</span><input id="f1" type="number" step="0.5" value="6" /><span class="eqx">d</span><input id="f2" type="number" step="0.5" value="2" />' + btn;
+  } else if (k === 'quad') {
+    el.innerHTML = '<span class="eqx">x² +</span><input id="f1" type="number" step="0.5" value="5" /><span class="eqx">x +</span><input id="f2" type="number" step="0.5" value="6" />' + btn;
+  } else if (k === 'deriv') {
+    el.innerHTML = '<span class="eqx">d/dx</span><input id="f1" type="number" step="1" value="3" /><span class="eqx">x^</span><input id="f2" type="number" step="1" value="2" />' + btn;
   } else {
-    el.innerHTML = '<span class="eqx">x² +</span><input id="f1" type="number" step="0.5" value="5" />' +
-      '<span class="eqx">x +</span><input id="f2" type="number" step="0.5" value="6" />' +
-      '<button class="btn tiny" id="askBtn"' + (S.learned ? '' : ' disabled') + '>Solve</button>';
+    el.innerHTML = '<span class="eqx">∫</span><input id="f1" type="number" step="1" value="3" /><span class="eqx">x^</span><input id="f2" type="number" step="1" value="2" /><span class="eqx">dx</span>' + btn;
   }
   $('askBtn').addEventListener('click', askQuestion);
 }
@@ -724,7 +770,7 @@ function renderHUD(force = false) {
   const q = S.cur;
   if (q) {
     $('eq').textContent = q.text;
-    $('truth').textContent = q.roots;
+    $('truth').textContent = fmtAns(q, q.r1, q.r2);
     $('fit').textContent = 'err ' + (q.err == null ? '—' : q.err.toFixed(3));
     setWork(q);
   }
@@ -1049,7 +1095,7 @@ function drawPaper() {
   c.fillText('THE QUESTION', 64, 122);
 
   c.fillStyle = '#241d14';
-  c.font = q.kind === 'quad' ? '600 26px "JetBrains Mono",monospace' : '600 24px "JetBrains Mono",monospace';
+  c.font = q.kind === 'quad' || q.kind === 'deriv' || q.kind === 'integ' ? '600 25px "JetBrains Mono",monospace' : '600 24px "JetBrains Mono",monospace';
   const words = q.text.split(' ,  ');
   c.fillText(words[0], 64, 158);
   if (words[1]) c.fillText(words[1], 64, 190);
@@ -1057,18 +1103,18 @@ function drawPaper() {
   let y = 236;
   c.fillStyle = 'rgba(120,100,70,.85)';
   c.font = '600 15px "Quicksand",sans-serif';
-  c.fillText(q.kind === 'linear' ? 'HER ROOT' : 'HER ANSWER', 64, y);
+  c.fillText('HER ANSWER', 64, y);
   c.fillStyle = '#b4651e';
-  c.font = '600 27px "JetBrains Mono",monospace';
-  c.fillText(fmt(pred[0]) + (q.kind === 'linear' ? '' : '   ' + fmt(pred[1])), 64, y + 34);
+  c.font = '600 26px "JetBrains Mono",monospace';
+  c.fillText(fmtAns(q, pred[0], pred[1]), 64, y + 34);
 
   y += 74;
   c.fillStyle = 'rgba(120,100,70,.85)';
   c.font = '600 15px "Quicksand",sans-serif';
   c.fillText('TRUE', 64, y);
   c.fillStyle = '#2c4a6b';
-  c.font = '600 27px "JetBrains Mono",monospace';
-  c.fillText(fmt(q.r1) + (q.kind === 'linear' ? '' : '   ' + fmt(q.r2)), 64, y + 34);
+  c.font = '600 26px "JetBrains Mono",monospace';
+  c.fillText(fmtAns(q, q.r1, q.r2), 64, y + 34);
 
   c.fillStyle = q.ok ? 'rgba(60,110,80,.9)' : 'rgba(160,70,50,.9)';
   c.font = '700 20px "Quicksand",sans-serif';
@@ -1081,19 +1127,33 @@ function drawPaper() {
 
   /* ---------- plot ---------- */
   const px0 = 400, px1 = 966, py0 = 104, py1 = 596;
-  const R = q.R || levelR();
-  const xlo = -R - 1, xhi = R + 1;
+  const calculus = q.kind === 'deriv' || q.kind === 'integ';
+  const R = calculus ? 2 : (q.R || levelR());
+  const xlo = calculus ? -2.2 : -R - 1;
+  const xhi = calculus ? 2.2 : R + 1;
 
-  let ys = [];
-  const samples = 60;
-  for (let i = 0; i <= samples; i++) {
-    const x = xlo + (i / samples) * (xhi - xlo);
-    if (q.kind === 'linear') ys.push(q.a * x + q.b);
-    else if (q.kind === 'system') { ys.push(q.s - x); ys.push(x - q.d); }
-    else ys.push(x * x + q.b * x + q.c);
+  const f1 = x => {
+    if (q.kind === 'linear') return q.a * x + q.b;
+    if (q.kind === 'system') return q.s - x;
+    if (q.kind === 'quad') return x * x + q.b * x + q.c;
+    return q.a * Math.pow(x, q.n);
+  };
+  const f2 = x => {
+    if (q.kind === 'system') return x - q.d;
+    if (q.kind === 'deriv') return q.n * q.a * Math.pow(x, q.n - 1);
+    if (q.kind === 'integ') return q.a / (q.n + 1) * Math.pow(x, q.n + 1);
+    return null;
+  };
+
+  let ys = [0];
+  for (let i = 0; i <= 80; i++) {
+    const x = xlo + (i / 80) * (xhi - xlo);
+    ys.push(f1(x));
+    const v = f2(x);
+    if (v != null) ys.push(v);
   }
-  let ymin = Math.min(0, ...ys), ymax = Math.max(0, ...ys);
-  const pad = (ymax - ymin) * 0.12 + 0.8;
+  let ymin = Math.min(...ys), ymax = Math.max(...ys);
+  const pad = (ymax - ymin) * 0.12 + 0.6;
   ymin -= pad; ymax += pad;
 
   const X = x => px0 + ((x - xlo) / (xhi - xlo)) * (px1 - px0);
@@ -1108,59 +1168,55 @@ function drawPaper() {
     const gy = py0 + (i / 8) * (py1 - py0);
     c.beginPath(); c.moveTo(px0, gy); c.lineTo(px1, gy); c.stroke();
   }
-
   c.strokeStyle = 'rgba(70,58,42,.55)'; c.lineWidth = 2;
   c.beginPath(); c.moveTo(px0, Y(0)); c.lineTo(px1, Y(0)); c.stroke();
   c.beginPath(); c.moveTo(X(0), py0); c.lineTo(X(0), py1); c.stroke();
 
-  c.strokeStyle = '#2c4a6b'; c.lineWidth = 4; c.lineJoin = 'round';
-  c.beginPath();
-  for (let i = 0; i <= 120; i++) {
-    const x = xlo + (i / 120) * (xhi - xlo);
-    let v;
-    if (q.kind === 'linear') v = q.a * x + q.b;
-    else if (q.kind === 'system') v = q.s - x;
-    else v = x * x + q.b * x + q.c;
-    i ? c.lineTo(X(x), Y(v)) : c.moveTo(X(x), Y(v));
-  }
-  c.stroke();
-
-  if (q.kind === 'system') {
-    c.strokeStyle = '#6b91cf';
+  const curve = (f, colour, width, dash) => {
+    c.save();
+    if (dash) c.setLineDash(dash);
+    c.strokeStyle = colour; c.lineWidth = width; c.lineJoin = 'round';
     c.beginPath();
-    for (let i = 0; i <= 120; i++) {
-      const x = xlo + (i / 120) * (xhi - xlo);
-      const v = x - q.d;
+    for (let i = 0; i <= 160; i++) {
+      const x = xlo + (i / 160) * (xhi - xlo);
+      const v = f(x);
+      if (!Number.isFinite(v)) continue;
       i ? c.lineTo(X(x), Y(v)) : c.moveTo(X(x), Y(v));
     }
     c.stroke();
-  }
+    c.restore();
+  };
 
-  // true answers
+  curve(f1, '#2c4a6b', 4);
+  if (f2) curve(f2, 'rgba(176,106,34,.85)', 3.5, [10, 7]);
+
   if (q.kind === 'system') {
     c.fillStyle = '#f3ead6'; c.strokeStyle = '#2c4a6b'; c.lineWidth = 3;
     c.beginPath(); c.arc(X(q.r1), Y(q.r2), 8, 0, Math.PI * 2); c.fill(); c.stroke();
-  } else if (q.kind === 'linear') {
-    c.fillStyle = '#f3ead6'; c.strokeStyle = '#2c4a6b'; c.lineWidth = 3;
-    c.beginPath(); c.arc(X(q.r1), Y(0), 8, 0, Math.PI * 2); c.fill(); c.stroke();
-  } else {
-    for (const r of [q.r1, q.r2]) {
+  } else if (q.kind === 'linear' || q.kind === 'quad') {
+    const marks = q.kind === 'linear' ? [q.r1] : [q.r1, q.r2];
+    for (const r of marks) {
       c.fillStyle = '#f3ead6'; c.strokeStyle = '#2c4a6b'; c.lineWidth = 3;
       c.beginPath(); c.arc(X(r), Y(0), 8, 0, Math.PI * 2); c.fill(); c.stroke();
     }
   }
 
-  // her guesses
-  c.strokeStyle = 'rgba(176,100,34,.9)'; c.lineWidth = 3;
-  const mark = (gx, gy) => {
-    c.beginPath();
-    c.moveTo(gx - 7, gy - 7); c.lineTo(gx + 7, gy + 7);
-    c.moveTo(gx + 7, gy - 7); c.lineTo(gx - 7, gy + 7);
-    c.stroke();
-  };
-  if (q.kind === 'system') mark(X(pred[0]), Y(pred[1]));
-  else if (q.kind === 'linear') mark(X(pred[0]), Y(0));
-  else { mark(X(pred[0]), Y(0)); mark(X(pred[1]), Y(0)); }
+  if (!calculus) {
+    c.strokeStyle = 'rgba(176,100,34,.9)'; c.lineWidth = 3;
+    const mark = (gx, gy) => {
+      c.beginPath();
+      c.moveTo(gx - 7, gy - 7); c.lineTo(gx + 7, gy + 7);
+      c.moveTo(gx + 7, gy - 7); c.lineTo(gx - 7, gy + 7);
+      c.stroke();
+    };
+    if (q.kind === 'system') mark(X(pred[0]), Y(pred[1]));
+    else if (q.kind === 'linear') mark(X(pred[0]), Y(0));
+    else { mark(X(pred[0]), Y(0)); mark(X(pred[1]), Y(0)); }
+  } else {
+    c.fillStyle = 'rgba(60,52,38,.55)';
+    c.font = '600 14px "Quicksand",sans-serif';
+    c.fillText(q.kind === 'deriv' ? 'f(x) and f′(x)' : 'f(x) and ∫f', px0 + 14, py0 + 24);
+  }
 
   paperTex.needsUpdate = true;
 }
@@ -1195,7 +1251,9 @@ function drawBoard() {
   const subs = {
     linear: 'one unknown. isolate it.',
     system: 'add and subtract to cancel one unknown.',
-    quad: 'the discriminant decides how many roots.'
+    quad: 'the discriminant decides how many roots.',
+    deriv: 'the power comes down, the power drops by one.',
+    integ: 'the power goes up, divide by the new power.'
   };
   c.fillText(subs[L.key], 60, 244);
 
@@ -1607,20 +1665,28 @@ function askQuestion() {
 
   if (k === 'linear') {
     const r = -f1;
-    q = { kind: 'linear', a: 1, b: f1, R, x: [f1 / R, 0], t: [r / R, r / R], r1: r, r2: r,
-          text: 'x ' + signStr(f1) + ' ' + Math.abs(f1).toFixed(1) + ' = 0', roots: 'x = ' + fmt(r) };
+    q = { kind: 'linear', a: 1, b: f1, R, s1: R, s2: R, x: [f1 / R, 0], t: [r / R, r / R], r1: r, r2: r,
+          text: 'x ' + signStr(f1) + ' ' + Math.abs(f1).toFixed(1) + ' = 0' };
   } else if (k === 'system') {
     const x = (f1 + f2) / 2, y = (f1 - f2) / 2;
-    q = { kind: 'system', s: f1, d: f2, R, x: [f1 / R, f2 / R], t: [x / R, y / R], r1: x, r2: y,
-          text: 'x + y = ' + f1.toFixed(1) + ' ,  x − y = ' + f2.toFixed(1),
-          roots: 'x = ' + fmt(x) + ' ,  y = ' + fmt(y) };
-  } else {
+    q = { kind: 'system', s: f1, d: f2, R, s1: R, s2: R, x: [f1 / R, f2 / R], t: [x / R, y / R], r1: x, r2: y,
+          text: 'x + y = ' + f1.toFixed(1) + ' ,  x − y = ' + f2.toFixed(1) };
+  } else if (k === 'quad') {
     const disc = f1 * f1 - 4 * f2;
     const r1 = disc >= 0 ? (-f1 + Math.sqrt(disc)) / 2 : NaN;
     const r2 = disc >= 0 ? (-f1 - Math.sqrt(disc)) / 2 : NaN;
-    q = { kind: 'quad', b: f1, c: f2, R, x: [f1 / R, f2 / R], t: [r1 / R, r2 / R], r1, r2,
-          text: 'x² ' + signStr(f1) + ' ' + Math.abs(f1).toFixed(1) + 'x ' + signStr(f2) + ' ' + Math.abs(f2).toFixed(1) + ' = 0',
-          roots: Number.isFinite(r1) ? fmt(r1) + ' , ' + fmt(r2) : 'no real roots' };
+    q = { kind: 'quad', b: f1, c: f2, R, s1: R, s2: R, x: [f1 / R, f2 / R], t: [r1 / R, r2 / R], r1, r2,
+          text: 'x² ' + signStr(f1) + ' ' + Math.abs(f1).toFixed(1) + 'x ' + signStr(f2) + ' ' + Math.abs(f2).toFixed(1) + ' = 0' };
+  } else if (k === 'deriv') {
+    const n = Math.max(1, Math.round(f2));
+    const coef = n * f1, exp = n - 1;
+    q = { kind: 'deriv', a: f1, n, R, s1: 16, s2: 4, x: [f1 / 4, n / 4], t: [coef / 16, exp / 4], r1: coef, r2: exp,
+          text: 'd/dx ( ' + f1.toFixed(1) + 'x^' + n + ' )' };
+  } else {
+    const n = Math.max(1, Math.round(f2));
+    const coef = f1 / (n + 1), exp = n + 1;
+    q = { kind: 'integ', a: f1, n, R, s1: 4, s2: 4, x: [f1 / 4, n / 4], t: [coef / 4, exp / 4], r1: coef, r2: exp,
+          text: '∫ ' + f1.toFixed(1) + 'x^' + n + ' dx' };
   }
 
   const pr = predict(q);
@@ -1641,7 +1707,22 @@ function askQuestion() {
 /* ------------------------------------------------------------------ */
 decodeBrain();
 renderHubs();
-window.__dbg = { scene, camera, renderer, controls, THREE, S, getMu: () => mu };
+window.__dbg = {
+  jump(level) {
+    S.level = Math.max(0, Math.min(LEVELS.length - 1, level));
+    resetPolicy();
+    newTestSet();
+    S.cur = makeQuestion();
+    const pr = predict(S.cur);
+    S.cur.pred = pr;
+    S.cur.err = Math.max(Math.abs(pr[0] - S.cur.r1), Math.abs(pr[1] - S.cur.r2));
+    S.cur.ok = S.cur.err < 0.45;
+    askLevel = -1;
+    drawBoard();
+    drawPaper();
+    renderHUD(true);
+    return LEVELS[S.level].key;
+  }, scene, camera, renderer, controls, THREE, S, getMu: () => mu };
 resize();
 S.cur = makeQuestion();
 const pr0 = predict(S.cur);
