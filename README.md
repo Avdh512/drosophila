@@ -2,6 +2,13 @@
 
 One home for the fruit-fly lab: two projects, side by side, with their original git histories intact.
 
+## Live
+
+| Project | Play |
+|---|---|
+| Fly Academy | https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/ |
+| Flycademy | https://avdh512.github.io/drosophila/fruit-fly-torture/flycademy/ |
+
 ## Contents
 
 | Folder | Project |
@@ -9,7 +16,8 @@ One home for the fruit-fly lab: two projects, side by side, with their original 
 | `fly-lab/` | Teaching a fruit fly mathematics: an RL fly with a linear → systems → quadratics curriculum and real MaleCNS data. |
 | `fruit-fly-torture/` | Small, slightly mean experiments on tiny artificial animals. Experiment 01: four flies, four RL algorithms, one spider. |
 
-Each folder is a self-contained project root — start at `fly-lab/index.html` or `fruit-fly-torture/index.html`.
+Each folder is a self-contained project root — start at `fly-lab/projects/fly-academy/index.html` or
+`fruit-fly-torture/flycademy/index.html`.
 
 ## History
 

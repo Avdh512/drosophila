@@ -11,7 +11,7 @@ One body. One spiking brain. Four reinforcement-learning algorithms. One spider 
 <a href="https://avdh512.github.io/flycademy/">
   <img src="https://img.shields.io/badge/MIRROR-GitHub%20Pages-e0705a?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Mirror">
 </a>
-<a href="https://github.com/Avdh512/fruit-fly-torture">
+<a href="https://github.com/Avdh512/drosophila">
   <img src="https://img.shields.io/badge/SOURCE-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Source">
 </a>
 
@@ -28,7 +28,7 @@ One body. One spiking brain. Four reinforcement-learning algorithms. One spider 
 <a href="https://flycademy.surge.sh"><b>Live</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/flycademy/"><b>Mirror</b></a> &nbsp;·&nbsp;
 <a href="flycademy/README.md"><b>App docs</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/Avdh512/fruit-fly-torture"><b>Source</b></a>
+<a href="https://github.com/Avdh512/drosophila"><b>Source</b></a>
 
 <br><br>
 
@@ -56,7 +56,7 @@ One body. One spiking brain. Four reinforcement-learning algorithms. One spider 
 
 | Folder | What it is | Live |
 |:---|:---|:---|
-| **[`flycademy/`](flycademy/)** | Four cartoon flies on four big trays. Same body, same 56-neuron spiking brain, four different RL algorithms. They learn to see a spider with a 16-cell retina, chase it, eat it. The spider can escape. First to three catches wins. | [Surge](https://flycademy.surge.sh) · [Pages](https://avdh512.github.io/flycademy/) |
+| **[`flycademy/`](flycademy/)** | Four cartoon flies on four big trays. Same body, same 720-neuron spiking brain, four different RL algorithms. They learn to see a spider with a 16-cell retina, chase it, eat it. The spider can escape. First to three catches wins. | [Surge](https://flycademy.surge.sh) · [Pages](https://avdh512.github.io/flycademy/) |
 
 *More experiments will land here as separate folders. This repo is the cage, not a single app.*
 
@@ -75,7 +75,7 @@ One body. One spiking brain. Four reinforcement-learning algorithms. One spider 
 ## 🛠️ Quick start
 
 ```bash
-git clone https://github.com/Avdh512/fruit-fly-torture.git
+git clone https://github.com/Avdh512/drosophila.git
 cd fruit-fly-torture/flycademy
 python -m http.server 4173      # open http://localhost:4173
 ```
@@ -91,7 +91,7 @@ npx surge . flycademy.surge.sh
 
 Live at **[flycademy.surge.sh](https://flycademy.surge.sh)** ·
 mirrored at **[avdh512.github.io/flycademy](https://avdh512.github.io/flycademy/)** ·
-folder preview at **[avdh512.github.io/fruit-fly-torture/flycademy](https://avdh512.github.io/fruit-fly-torture/flycademy/)**.
+folder preview at **[avdh512.github.io/fruit-fly-torture/flycademy](https://avdh512.github.io/drosophila/fruit-fly-torture/flycademy/)**.
 
 ## 📁 Layout
 
@@ -121,7 +121,7 @@ Four learners, same body, same wiring, only the search algorithm differs. That i
 
 ## ⚖️ Is this cruel?
 
-No — and the name is a provocation, not a claim. This is a **56-neuron synthetic circuit**, not the 166,700-neuron MaleCNS connectome. There is no measured wiring, no chemistry, no plasticity rule, and nothing here establishes experience. The flies are six-legged meshes with a small readout being fitted by search.
+No — and the name is a provocation, not a claim. This is a **720-neuron synthetic circuit**, not the 166,700-neuron MaleCNS connectome. There is no measured wiring, no chemistry, no plasticity rule, and nothing here establishes experience. The flies are six-legged meshes with a small readout being fitted by search.
 
 If you want the real thing, and the real ethical questions that come with it:
 
