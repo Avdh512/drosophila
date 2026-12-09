@@ -24,6 +24,9 @@ Double-click `index.html`. No build, no server. Internet for three.js + fonts.
 | IV · Derivatives | `d/dx (a·xⁿ)` | `n·a·xⁿ⁻¹` |
 | V · Integrals | `∫ a·xⁿ dx` | `a/(n+1)·xⁿ⁺¹` |
 | VI · Partial | `f = a·x² + b·y²` | `∂x = 2a, ∂y = 2b` |
+| VII · Trig | `θ` | `sin θ, cos θ` |
+| VIII · Complex | `(a+bi)²` | `a²−b², 2ab` |
+| IX · NCERT | `ax² + bx + c = 0`, a ≠ 1 | both roots, textbook style |
 
 Each level is passed when the reward holds above threshold for enough
 generations. Then the policy resets and the next concept begins. Numbers grow
