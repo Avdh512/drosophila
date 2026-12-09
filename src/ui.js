@@ -1,4 +1,4 @@
-import { N_N, N_SENS, N_LOCAL, EDGE_SRC, EDGE_DST, NEURON_INH } from './brain.js';
+import { N_N, POS, TYPES, TYPE_NAMES, EDGE_SRC, EDGE_DST, SIGN } from './brain.js';
 import { LEVELS } from './levels.js';
 
 const $ = (id) => document.getElementById(id);
@@ -401,14 +401,13 @@ export class UI {
 
   nodePositions(W, H) {
     const pos = new Array(N_N);
-    for (let i = 0; i < N_SENS; i++) pos[i] = { x: 34, y: 28 + (i * (H - 56)) / (N_SENS - 1) };
-    for (let i = 0; i < N_LOCAL; i++) {
-      const col = i % 4;
-      const row = (i / 4) | 0;
-      pos[N_SENS + i] = { x: 190 + col * 62, y: 24 + (row * (H - 48)) / 7 };
-    }
-    for (let i = 0; i < 8; i++) {
-      pos[N_SENS + N_LOCAL + i] = { x: W - 34, y: 32 + (i * (H - 64)) / 7 };
+    const cx = W / 2;
+    const cy = H / 2;
+    for (let i = 0; i < N_N; i++) {
+      pos[i] = {
+        x: cx + POS[i * 2] * W * 0.44,
+        y: cy + POS[i * 2 + 1] * H * 0.42,
+      };
     }
     return pos;
   }
@@ -430,10 +429,9 @@ export class UI {
       const p = pos[i];
       const rate = Math.min(1, brain.rate[i] * 1.3);
       const spike = brain.spike[i];
-      let base;
-      if (i < N_SENS) base = '#9dbb95';
-      else if (i >= N_SENS + N_LOCAL) base = '#d9bd7f';
-      else base = NEURON_INH[i] ? '#e0705a' : '#6f9fe0';
+      const pal = ['#6f9fe0', '#9dbb95', '#d9bd7f', '#e0705a', '#b79bff', '#7fd6c8', '#e0a35a', '#8fa3b8', '#cf7f9a', '#93b06a'];
+      let base = pal[TYPES[i] % pal.length];
+      if (SIGN[i] < 0) base = '#e0705a';
 
       if (spike) {
         g.beginPath();
@@ -442,7 +440,7 @@ export class UI {
         g.fill();
       }
       g.beginPath();
-      g.arc(p.x, p.y, i < N_SENS || i >= N_SENS + N_LOCAL ? 4.8 : 4.2, 0, Math.PI * 2);
+      g.arc(p.x, p.y, spike ? 3 : 1.7, 0, Math.PI * 2);
       g.fillStyle = hexA(base, 0.2 + rate * 0.8);
       g.fill();
       if (spike) {
@@ -455,11 +453,9 @@ export class UI {
     g.font = `${Math.round(H * 0.052)}px "DM Mono", monospace`;
     g.fillStyle = 'rgba(234,226,204,0.36)';
     g.textAlign = 'left';
-    g.fillText('senses', 12, 16);
-    g.textAlign = 'center';
-    g.fillText('local interneurons', W * 0.42, 16);
+    g.fillText('real MaleCNS wiring', 12, 16);
     g.textAlign = 'right';
-    g.fillText('descending', W - 10, 16);
+    g.fillText(`${N_N} neurons`, W - 10, 16);
   }
 
   toast(html) {

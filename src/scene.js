@@ -769,17 +769,18 @@ export class World {
         const rz = -Math.sin(wk.psi);
         const ey = FLOOR + 0.5;
         const fw2 = fw / 2;
+        const tdx = wk.prey.x - wk.x;
+        const tdz = wk.prey.z - wk.z;
+        const tdl = Math.hypot(tdx, tdz) || 1;
+        const tx0 = a.x + wk.x + (tdx / tdl) * 0.45;
+        const tz0 = a.z + wk.z + (tdz / tdl) * 0.45;
         this.eyeCam.layers.set(0);
         this.eyeCam.layers.enable(k + 1);
         this.eyeCam.aspect = fw2 / fh;
         this.eyeCam.updateProjectionMatrix();
         for (let e = 0; e < 2; e++) {
           const off = e === 0 ? -0.075 : 0.075;
-          this.eyeCam.position.set(
-            a.x + wk.x + pfx * 0.55 + rx * off,
-            ey,
-            a.z + wk.z + pfz * 0.55 + rz * off,
-          );
+          this.eyeCam.position.set(tx0 + rx * off, ey, tz0 + rz * off);
           this.eyeCam.lookAt(a.x + wk.prey.x, FLOOR + 0.18, a.z + wk.prey.z);
           r.setViewport(fx + e * fw2, fy, fw2, fh);
           r.setScissor(fx + e * fw2, fy, fw2, fh);
@@ -822,7 +823,10 @@ export class World {
     this.eyeCam.layers.enable(k + 1);
     this.eyeCam.aspect = Math.max(0.5, (this.eyeCanvas.clientWidth || 340) / (this.eyeCanvas.clientHeight || 170));
     this.eyeCam.updateProjectionMatrix();
-    this.eyeCam.position.set(a.x + walker.x + fx * 0.6, y, a.z + walker.z + fz * 0.6);
+    const dxp = walker.prey.x - walker.x;
+    const dzp = walker.prey.z - walker.z;
+    const dlp = Math.hypot(dxp, dzp) || 1;
+    this.eyeCam.position.set(a.x + walker.x + (dxp / dlp) * 0.45, y, a.z + walker.z + (dzp / dlp) * 0.45);
     this.eyeCam.lookAt(a.x + walker.prey.x, FLOOR + 0.18, a.z + walker.prey.z);
     this.eyeRenderer.render(this.scene, this.eyeCam);
   }

@@ -1,6 +1,6 @@
 import { World, FLY_COLORS } from './scene.js';
 import { Walker } from './walker.js';
-import { FlyBrain } from './brain.js';
+import { FlyBrain, N_N } from './brain.js';
 import { LEVELS } from './levels.js';
 import { UI } from './ui.js';
 
@@ -294,7 +294,7 @@ function simulate(dt) {
       continue;
     }
     f.walker.step(f.brain, lv, dt);
-    f.spikeHz += ((f.brain.spikeCount / 56) * 60 - f.spikeHz) * 0.05;
+    f.spikeHz += ((f.brain.spikeCount / N_N) * 60 - f.spikeHz) * 0.05;
     f.frame++;
 
     if (f.walker.prey.escaped) {
