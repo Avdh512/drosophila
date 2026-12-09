@@ -1,0 +1,11 @@
+{
+  "name": "flycademy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Two cartoon flies race to learn how to walk. Small spiking brains, evolution strategies, Three.js, no backend.",
+  "scripts": {
+    "start": "python -m http.server 4173",
+    "bench": "node tools/bench.mjs"
+  }
+}
