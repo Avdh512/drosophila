@@ -24,6 +24,10 @@ First to three catches takes the match. <strong>Forever.</strong></p>
 
 <img src="assets/hero.jpg" width="760" alt="Four flies racing on four trays">
 
+<br>
+
+<img src="assets/demo.gif" width="760" alt="Live demo: four trays, stereo eye cameras, catches and escapes">
+
 <br><br>
 
 <a href="https://flycademy.surge.sh"><b>Live</b></a> &nbsp;·&nbsp;
@@ -99,6 +103,66 @@ real neuron map, exam countdown, escapes and score.
 
 Same body, same brain, same 266-number readout. Only the search differs — that is the experiment.
 The readout starts with an innate tripod gait and an optomotor reflex; RL refines it from there.
+
+## 🧭 How the whole thing works
+
+```mermaid
+flowchart LR
+  S["🕷️ spider<br/>flees the nearest fly"] -->|"16-ray retina"| V["16 real visual cells<br/>T4 · T5 · L2 · Lp"]
+  V --> C["720-neuron MaleCNS subgraph<br/>19,512 real synapses"]
+  C --> P["8 descending pools"]
+  R["16 retina cells"] --> A["266-number readout<br/>ES / PG / CEM / ARS"]
+  P --> A
+  A --> G["gait + turn<br/>stride · rhythm · splay"]
+  G --> L["6 legs<br/>anchored feet"]
+  L --> S
+  S -.->|"cornered"| X["bolts for the rim<br/>escape counted"]
+  style S fill:#2a1f2a,stroke:#e0705a,color:#eae2cc
+  style V fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
+  style C fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
+  style P fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
+  style A fill:#2a2417,stroke:#d9bd7f,color:#eae2cc
+  style G fill:#1e2a20,stroke:#9dbb95,color:#eae2cc
+  style L fill:#1e2a20,stroke:#9dbb95,color:#eae2cc
+  style X fill:#2a1a1a,stroke:#e0705a,color:#eae2cc
+```
+
+The fly only ever gets **light on 16 retinal cells**. The fixed connectome turns that into
+descending activity; the trained readout turns retina + descending pools into six legs. No target
+bearing, no distance, no state cheating.
+
+## ♾️ How the endless matches work
+
+```mermaid
+flowchart LR
+  A["4 flies train<br/>in a worker"] --> B["catch a spider"]
+  B --> C{"3 catches?"}
+  C -- "not yet" --> A
+  C -- "yes" --> D["winner card<br/>+ Roll of Honour"]
+  D --> E["10s later<br/>new match, same brains"]
+  E --> A
+  style A fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
+  style B fill:#2a2417,stroke:#d9bd7f,color:#eae2cc
+  style C fill:#22282a,stroke:#9aa0a6,color:#eae2cc
+  style D fill:#2a2417,stroke:#d9bd7f,color:#eae2cc
+  style E fill:#1e2a20,stroke:#9dbb95,color:#eae2cc
+```
+
+There is **no final match**. A match ends when one fly reaches **3 catches**, and ten seconds
+later the same four brains start again. Nothing resets the learning.
+
+| Year | Spider rate | Orbit | Episode | To pass |
+|:---|--:|:---|--:|:---|
+| **Freshman** | 0.20 | 1.55 – 2.05 | 5 s | 3 / 3 unseen |
+| **Sophomore** | 0.28 | 1.65 – 2.20 | 7 s | 3 / 3 unseen |
+| **Junior** | 0.36 | 1.75 – 2.40 | 8 s | 3 / 3 unseen |
+| **Senior** | 0.46 | 1.85 – 2.60 | 9 s | 3 / 3 unseen |
+
+- Exams run every 30 generations after generation 90; a pass **graduates** the fly and raises the spider's speed
+- A fly that keeps missing shows as *struggling* instead of looping silently
+- After Senior it becomes **alumni** and keeps training at the hardest level
+- Escapes are counted all match; the **best genome** is saved only when it improves, while scores save every match
+- Training itself never stops — switch tabs, come back, it is still going
 
 ## 🚀 Quick start
 
@@ -187,6 +251,10 @@ flycademy/
 <a href="https://deepseek.com"><img src="https://img.shields.io/badge/Model-DeepSeek_V4.1_Flash_1017_(high)-4D6BFE?style=for-the-badge&logo=openai&logoColor=white" alt="DeepSeek V4.1 Flash 1017"></a>
 
 <br><br>
+
+
+**Algorithms** — ES (Hansen), REINFORCE (Williams), CEM (Rubinstein), ARS (Mania et al.)
+<br><sub>implemented from the papers; no RL library involved</sub>
 
 **Type** — Bricolage Grotesque · **UI** — DM Sans / DM Mono · **3D** — three.js · **License** — [MIT](LICENSE)
 <br><sub>the flies are fictional; the spider had it coming</sub>
