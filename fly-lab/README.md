@@ -81,6 +81,8 @@ and the reward curve is the honest record of it.
 | VIII · Complex numbers | `(a+bi)²` | `a²−b², 2ab` |
 | IX · NCERT | `ax² + bx + c = 0`, a ≠ 1 | both roots, Class 10 style |
 
+**The book:** eight real questions from NCERT Class 10, Chapter 4 (Exercises 4.2 and 4.3). The fly works through them one by one, with a printable worksheet and answer key in `projects/fly-academy/worksheet.pdf`.
+
 A level is passed when the reward holds above threshold for long enough. Then the
 policy resets and the next, harder concept begins. Numbers get larger each
 semester.
