@@ -107,16 +107,16 @@ The readout starts with an innate tripod gait and an optomotor reflex; RL refine
 ## 🧭 How the whole thing works
 
 ```mermaid
-flowchart LR
-  S["spider<br/>flees the nearest fly"] -->|"16-ray retina"| V["16 real visual cells<br/>T4 / T5 / L2 / Lp"]
+flowchart TD
+  S["spider"] -->|"16-ray retina"| V["16 visual cells<br/>T4 / T5 / L2 / Lp"]
   V --> C["720-neuron MaleCNS subgraph<br/>19,512 real synapses"]
   C --> P["8 descending pools"]
   R["16 retina cells"] --> A["266-number readout<br/>ES / PG / CEM / ARS"]
   P --> A
-  A --> G["gait + turn<br/>stride / rhythm / splay"]
-  G --> L["6 legs<br/>anchored feet"]
+  A --> G["gait + turn"]
+  G --> L["6 legs"]
   L --> S
-  S -.->|"cornered"| X["bolts for the rim<br/>escape counted"]
+  S -.->|"cornered"| X["escape"]
   style S fill:#2a1f2a,stroke:#e0705a,color:#eae2cc
   style V fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
   style C fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
