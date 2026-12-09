@@ -3,6 +3,21 @@ import { Walker } from './walker.js';
 import { EPISODE_DT } from './levels.js';
 import { mulberry32, makeGaussian } from './rng.js';
 
+const GAIT_PRIOR = [0, 0.5, 0.5, 0, 0, 0.5];
+// An innate prior, not learning: a tripod gait, a fast stride, and an
+// optomotor reflex that steers toward the lit side of the retina. The RL
+// search refines it from there.
+function seedPrior(mean) {
+  const n = mean.length;
+  for (let k = 0; k < 6; k++) mean[n - 6 + k] = GAIT_PRIOR[k];
+  const RI = 25;
+  const OUT = 10;
+  for (let j = 0; j < 16; j++) mean[8 * RI + j] = (j - 7.5) * 0.55;
+  mean[RI * OUT + 6] = 0.7;
+  mean[RI * OUT + 7] = 0.55;
+  mean[RI * OUT + 8] = 0;
+}
+
 const brain = new FlyBrain();
 const walker = new Walker();
 
@@ -116,6 +131,7 @@ export class Reinforce {
 
   init(scale = 0.45) {
     for (let i = 0; i < this.size; i++) this.mean[i] = this.gauss() * scale;
+    seedPrior(this.mean);
     this.best.set(this.mean);
     return this;
   }
@@ -205,6 +221,7 @@ export class CEM {
   init(scale = 0.45) {
     for (let i = 0; i < this.size; i++) this.mean[i] = this.gauss() * scale;
     this.std.fill(this.sigma);
+    seedPrior(this.mean);
     this.best.set(this.mean);
     return this;
   }
@@ -298,6 +315,7 @@ export class ARS {
 
   init(scale = 0.45) {
     for (let i = 0; i < this.size; i++) this.mean[i] = this.gauss() * scale;
+    seedPrior(this.mean);
     this.best.set(this.mean);
     return this;
   }
@@ -392,6 +410,7 @@ export class ES {
 
   init(scale = 0.45) {
     for (let i = 0; i < this.size; i++) this.mean[i] = this.gauss() * scale;
+    seedPrior(this.mean);
     this.best.set(this.mean);
     return this;
   }
