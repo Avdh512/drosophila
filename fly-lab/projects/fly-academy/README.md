@@ -6,6 +6,8 @@ A fly on a chair at a desk with a pencil and a notebook. She is taught a
 curriculum by trial and error — linear equations, then 2×2 systems, then
 quadratics — and once she is good at all three, you can ask her a question.
 
+![demo](demo.gif)
+
 ![preview](preview.png)
 
 ## Run
@@ -21,6 +23,7 @@ Double-click `index.html`. No build, no server. Internet for three.js + fonts.
 | III · Quadratics | `x² + bx + c = 0` | both roots |
 | IV · Derivatives | `d/dx (a·xⁿ)` | `n·a·xⁿ⁻¹` |
 | V · Integrals | `∫ a·xⁿ dx` | `a/(n+1)·xⁿ⁺¹` |
+| VI · Partial | `f = a·x² + b·y²` | `∂x = 2a, ∂y = 2b` |
 
 Each level is passed when the reward holds above threshold for enough
 generations. Then the policy resets and the next concept begins. Numbers grow
@@ -45,6 +48,7 @@ No labels, no backprop. The reward curve is the only teacher.
 - **Ask her one** — locked until all three are in memory. Then type the numbers
   and press Solve.
 - **Notebook** — the trial log: guess, reward, misses.
+- **Record** — best reward, passes and levels learned, saved to `localStorage` so it survives a refresh.
 
 ## Files
 
@@ -54,6 +58,7 @@ No labels, no backprop. The reward curve is the only teacher.
 | `src.html` | source, `__FLY_B64__` placeholder |
 | `build.js` | `node build.js` regenerates `index.html` |
 | `drosophila.glb` | fly mesh (CC BY 4.0) |
+| `demo.gif` | 8-second recording of the app |
 | `legacy-2d.html` | the first flat 2D version |
 
 Edit `src.html`, then `node build.js`.
