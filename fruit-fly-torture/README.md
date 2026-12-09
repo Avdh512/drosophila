@@ -90,7 +90,7 @@ npx surge . flycademy.surge.sh
 ```
 
 Live at **[flycademy.surge.sh](https://flycademy.surge.sh)** ·
-mirrored at **[avdh512.github.io/flycademy](https://avdh512.github.io/drosophila/flycademy/)** ·
+mirrored at **[avdh512.github.io/drosophila/flycademy](https://avdh512.github.io/drosophila/flycademy/)** ·
 folder preview at **[avdh512.github.io/fruit-fly-torture/flycademy](https://avdh512.github.io/drosophila/flycademy/)**.
 
 ## 📁 Layout

@@ -42,7 +42,7 @@ First to three catches takes the match. <strong>Forever.</strong></p>
 ![Build](https://img.shields.io/badge/build-step%20free-ffb627?style=for-the-badge)
 ![Neurons](https://img.shields.io/badge/MaleCNS-720%20real%20neurons-6f9fe0?style=for-the-badge)
 ![Algorithms](https://img.shields.io/badge/RL-4%20algorithms-e0705a?style=for-the-badge)
-![Stars](https://img.shields.io/github/stars/Avdh512/flycademy?style=for-the-badge&color=e0705a)
+![Stars](https://img.shields.io/github/stars/Avdh512/drosophila?style=for-the-badge&color=e0705a)
 
 </div>
 
