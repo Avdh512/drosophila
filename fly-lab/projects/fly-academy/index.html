@@ -2072,7 +2072,44 @@ window.__dbg = {
     drawPaper();
     renderHUD(true);
     return LEVELS[S.level].key;
-  }, scene, camera, renderer, controls, THREE, S, getMu: () => mu };
+  },
+  getPolicy: () => ({
+    mu: Array.from(mu),
+    sig: Array.from(sig),
+    bestReward,
+    gen,
+    testSet: testSet.map((q) => q.text),
+  }),
+  setPolicy: (p) => {
+    if (Array.isArray(p?.mu) && p.mu.length === NP) mu = Float32Array.from(p.mu);
+    if (Array.isArray(p?.sig) && p.sig.length === NP) sig = Float32Array.from(p.sig);
+    if (Number.isFinite(p?.bestReward)) bestReward = p.bestReward;
+    if (Number.isFinite(p?.gen)) { gen = p.gen; S.iter = gen; }
+  },
+  getRecord: () => RECORD,
+  setRecord: (r) => {
+    if (!r || typeof r !== 'object') return;
+    Object.assign(RECORD, r);
+    saveRecord();
+    renderGenChart();
+  },
+  setRunning: (v) => {
+    S.running = !!v;
+    const b = $('pause');
+    if (b) b.textContent = S.running ? 'Pause' : 'Resume';
+  },
+  reset: () => {
+    S.level = 0; S.memory = []; S.semester = 1; S.passed = 0; S.streak = 0;
+    S.hist = []; S.log = []; S.learned = false; S.acc = 0; S.loss = 0; S.testLoss = 0;
+    S.session = 1; S.cur = makeQuestion();
+    resetPolicy(); newTestSet();
+    S.caption = 'a fresh fly. a fresh page.';
+    drawBoard(); drawPaper(); renderHUD(true); renderMemory(); renderGenChart(); saveRecord();
+  },
+  refresh: () => {
+    drawBoard(); drawPaper(); renderHUD(true); renderMemory(); renderGenChart(); renderRecord();
+  },
+  scene, camera, renderer, controls, THREE, S, getMu: () => mu };
 resize();
 S.cur = makeQuestion();
 const pr0 = predict(S.cur);
@@ -2087,5 +2124,6 @@ drawBoard();
 renderHUD(true);
 requestAnimationFrame(frame);
 </script>
+<script type="module" src="./flypersist-adapter.js"></script>
 </body>
 </html>

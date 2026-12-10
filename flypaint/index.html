@@ -185,6 +185,11 @@
               <div class="confTrack"><i id="confidenceBar"></i></div>
               <b id="confidenceVal">—</b>
             </div>
+            <div class="brainRow">
+              <span>connectome</span>
+              <span id="brainStatus">720 neurons · 19,512 synapses</span>
+            </div>
+            <div class="brainMeter" aria-hidden="true"><i id="brainFill"></i></div>
             <div class="mindMeta" id="mindMeta">grip · contact · pressure</div>
             <div class="mindPrompt" id="mindPrompt">no prompt yet</div>
           </section>
@@ -555,5 +560,6 @@
     </div>
 
     <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./flypersist-adapter.js"></script>
   </body>
 </html>

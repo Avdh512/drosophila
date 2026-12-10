@@ -22,3 +22,13 @@ flymusic/.tmp/
 Thumbs.db
 .DS_Store
 flymusic/checkpoints/*.tmp*
+
+# flypersist runtime data (the layer, tests and registry seed are tracked)
+flypersist/data/
+flypersist/locks/
+flypersist/control/
+flypersist/logs/*.log
+flypersist/logs/*.json
+flypersist/*.tmp-*
+flypersist/**/*.tmp-*
+

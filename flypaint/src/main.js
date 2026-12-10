@@ -9,6 +9,7 @@ import { UI, esc } from './ui.js';
 import { AudioEngine } from './audio.js';
 import { Persist } from './persist.js';
 import { Policy } from './ai/policy.js';
+import { PaintBrain, BrainPolicy } from './ai/flybrain.js';
 import {
   makeSpec,
   targetPlan,
@@ -38,6 +39,7 @@ let policies = {};
 let state = null;
 let target = null;
 let anim = null;
+let paintBrain = null;
 let worker = null;
 let training = false;
 let trainingResolve = null;
@@ -65,6 +67,7 @@ function freshState(seed = (CONFIG.staging.masterSeed + (Date.now() % 90000)) >>
     episode: 0,
     attempt: 0,
     seed,
+    brainSeed: seed,
     rng: { global: (seed ^ 0x9e3779b9) >>> 0, episode: (seed ^ 0x85ebca6b) >>> 0 },
     weights: {},
     optimizer: {},
@@ -106,6 +109,7 @@ function stateFromCheckpoint(d) {
     episode: d.episode ?? 0,
     attempt: d.attempt ?? 0,
     seed: d.seed ?? s.seed,
+    brainSeed: d.brainSeed ?? d.seed ?? s.seed,
     rng: d.rng || s.rng,
     weights: d.weights || {},
     optimizer: d.optimizer || {},
@@ -123,6 +127,12 @@ function stateFromCheckpoint(d) {
     style: d.style || 'oil',
   });
   return s;
+}
+
+function ensureBrain(seed = state?.brainSeed ?? state?.seed ?? 1) {
+  const s = seed >>> 0;
+  if (!paintBrain || paintBrain.seed !== s) paintBrain = new PaintBrain(s);
+  return paintBrain;
 }
 
 function ensurePolicies() {
@@ -629,6 +639,7 @@ async function boot() {
     let loaded = null;
     if (!freshRequested) loaded = await persist.loadLatest();
     state = loaded ? stateFromCheckpoint(loaded.data) : freshState();
+    paintBrain = new PaintBrain(state.brainSeed ?? state.seed);
     const localPrompts = loadPromptMemoryLocal();
     state.promptMemory = mergePromptMemory(state.promptMemory || [], localPrompts);
     state.lastPrompt = state.lastPrompt || state.promptMemory[0]?.prompt || '';
@@ -840,12 +851,23 @@ function watchAttempt(opts = {}) {
   classroom.setTargetCanvas(target.canvas, stage === 1 ? 0.2 : 0.13);
   classroom.setTargetVisible(true);
 
+  const brain = ensureBrain(seed);
+  const attemptNo = state.autoPrompt?.attempt || state.attempt || 0;
+  brain.beginAttempt(seed, attemptNo);
   const policy = policies[stage];
-  const plan = makePlan(stage, policy, built.spec, seed, {
-    styleOverride,
+  const brainPolicy = new BrainPolicy(policy, brain, { stage, seed });
+  // Prompt mode bypasses the policy with an explicit style vector; let the
+  // connectome colour that vector too, so attempts never share one mood.
+  const brainStyle = styleOverride
+    ? brain.modulate(styleOverride, { stage, seed, style: styleOverride, attempt: attemptNo })
+    : null;
+  const plan = makePlan(stage, brainPolicy, built.spec, seed, {
+    styleOverride: brainStyle,
     styleBlend: state.styleBlend,
     prompt: opts.prompt || (opts.autoPrompt ? state.autoPrompt?.prompt : null),
   });
+  plan.meta.brain = brain.metrics();
+  ui.setBrain?.(brain.metrics());
 
   state.attemptContext = { stage, spec: built.spec, target: built, plan, free, reference: !!reference, seed, autoPrompt: !!opts.autoPrompt, autoPromptPrompt: opts.autoPrompt ? (state.autoPrompt?.prompt || null) : null };
   state.mode = free ? 'free' : 'watching';
@@ -855,7 +877,7 @@ function watchAttempt(opts = {}) {
   studioOpen = false;
   ui.setModeChip(free ? 'free painting' : 'watching the fly');
   ui.setTrainState('painting');
-  ui.setTrainNote(`Stage ${stage} · ${plan.strokes.length} planned strokes · seed ${seed}`);
+  ui.setTrainNote(`Stage ${stage} · ${plan.strokes.length} planned strokes · seed ${seed} · connectome ${(brain.metrics().activity * 100).toFixed(1)}% active`);
   if (!free) {
     ui.drawCurve(curveFor(stage), threshold(stage), bestFor(stage) || null);
   }
@@ -1598,6 +1620,7 @@ async function saveNow({ milestone = false, best = false, silent = false } = {})
 function applyCheckpoint(data, name = 'checkpoint') {
   training = false;
   state = stateFromCheckpoint(data);
+  paintBrain = new PaintBrain(state.brainSeed ?? state.seed);
   policies = {};
   ensurePolicies();
   engine.seed = state.seed;
@@ -1642,6 +1665,7 @@ async function resetAll() {
   state = freshState();
   state.galleryCounter = counter;
   state.galleryItems = items;
+  paintBrain = new PaintBrain(state.brainSeed ?? state.seed);
   policies = {};
   ensurePolicies();
   engine.seed = state.seed;
@@ -2947,7 +2971,7 @@ window.__flypaint = {
     return true;
   },
   setTraining: (v) => {
-    if (v) startContinuousTraining(false);
+    if (v) startContinuousTraining(true);
     else stopContinuousTraining();
   },
   trainOnce: () => trainBatch(false),

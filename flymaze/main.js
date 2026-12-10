@@ -1154,6 +1154,46 @@ window.__flymaze = {
   },
   setPaused: (v) => onAction('togglePause'),
   saveNow: () => saveLatestNow('debug'),
+  get lastSavedAt() {
+    return lastSavedAt;
+  },
+  applyState: (state) => {
+    if (!state?.snapshot) return false;
+    try {
+      sim.restore(state.snapshot);
+      paused = false;
+      if (ui?.toast) ui.toast(`Resumed checkpoint · generation ${sim.generation}`, '');
+      if (typeof refreshFiles === 'function') refreshFiles();
+      console.info(`[flymaze] flypersist restore: generation ${sim.generation}, episode ${sim.episodeCounter}`);
+      return true;
+    } catch (err) {
+      console.warn('[flymaze] restore failed', err);
+      return false;
+    }
+  },
+  setPausedFlag: (v) => {
+    paused = !!v;
+    if (ui?.toast) ui.toast(paused ? 'Training paused' : 'Training resumed', '');
+  },
+  metrics: () => {
+    const h = sim.history || [];
+    const best = sim.best?.fitness ?? (h.length ? Math.max(...h.map((x) => x.bestFitness || 0)) : 0);
+    return {
+      score: Number(best) || 0,
+      best: Number(best) || 0,
+      stage: sim.generation,
+      step: sim.episodeCounter,
+      episode: sim.generation,
+      generation: sim.generation,
+      metric: 'fitness',
+      totalSteps: sim.episodeCounter,
+      config: { preset: cfg.preset, mode: sim.mode, seed: maze.seed, flies: cfg.flies?.count ?? 4 },
+      curves: {
+        fitness: h.slice(-120).map((x) => ({ step: x.generation, value: x.bestFitness })),
+        success: h.slice(-120).map((x) => ({ step: x.generation, value: x.successRate })),
+      },
+    };
+  },
   step: (n = 1) => {
     for (let i = 0; i < n; i++) sim.step(cfg.loop.dt);
     drainEvents();

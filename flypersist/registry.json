@@ -1,0 +1,27 @@
+{
+  "updatedAt": "2026-12-10T14:21:08.073Z",
+  "modules": {
+    "flyfootball": {
+      "name": "flyfootball",
+      "schemaVersion": 1,
+      "bestScore": 1.020365198711064,
+      "latestScore": 0,
+      "stage": 3,
+      "step": 0,
+      "episode": 0,
+      "season": 0,
+      "generation": 0,
+      "totalSteps": 6,
+      "totalTrainingMs": 0,
+      "totalSaves": 3,
+      "lastSaved": "2026-12-10T14:21:07.633Z",
+      "lastReason": "attach",
+      "lastSize": 2336153,
+      "metric": "winRate",
+      "status": "idle",
+      "url": "/flyfootball/",
+      "backend": "disk",
+      "updatedAt": "2026-12-10T14:21:08.073Z"
+    }
+  }
+}

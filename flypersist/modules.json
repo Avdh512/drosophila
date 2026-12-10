@@ -1,0 +1,103 @@
+{
+  "updatedAt": "2026-12-10",
+  "modules": [
+    {
+      "name": "flyacademy",
+      "title": "Fly Academy",
+      "url": "../fly-lab/projects/fly-academy/",
+      "stack": "browser",
+      "trained": true,
+      "metric": "reward",
+      "stageLabel": "level",
+      "notes": "Inline ES policy search on a 9-level maths curriculum.",
+      "adapter": "../fly-lab/projects/fly-academy/flypersist-adapter.js"
+    },
+    {
+      "name": "flycademy",
+      "title": "Flycademy",
+      "url": "../flycademy/",
+      "stack": "browser + Web Worker",
+      "trained": true,
+      "metric": "catchRate",
+      "stageLabel": "level",
+      "notes": "ES / REINFORCE / CEM / ARS race in one Worker.",
+      "adapter": "../flycademy/flypersist-adapter.js"
+    },
+    {
+      "name": "flyhunt",
+      "title": "Fly Learn to Fly",
+      "url": "../flyhunt/",
+      "stack": "browser + Web Worker",
+      "trained": true,
+      "metric": "catchRate",
+      "stageLabel": "generation",
+      "notes": "63-parameter shared policy evolved in a Worker.",
+      "adapter": "../flyhunt/flypersist-adapter.js"
+    },
+    {
+      "name": "flymaze",
+      "title": "Flymaze",
+      "url": "../flymaze/",
+      "stack": "browser + IndexedDB/OPFS",
+      "trained": true,
+      "metric": "fitness",
+      "stageLabel": "generation",
+      "notes": "Shared 25-8-4 REINFORCE policy plus evolution switch.",
+      "adapter": "../flymaze/flypersist-adapter.js"
+    },
+    {
+      "name": "flymusic",
+      "title": "Flymusic",
+      "url": "../flymusic/",
+      "stack": "browser + optional Node server",
+      "trained": true,
+      "metric": "score",
+      "stageLabel": "stage",
+      "notes": "Seven-stage ukulele curriculum with per-fly CEM/ES/Q state.",
+      "adapter": "../flymusic/flypersist-adapter.js"
+    },
+    {
+      "name": "flypaint",
+      "title": "Flypaint",
+      "url": "../flypaint/",
+      "stack": "browser + optional Node server",
+      "trained": true,
+      "metric": "score",
+      "stageLabel": "stage",
+      "notes": "Evolution Strategies over a 16-20-10 style policy.",
+      "adapter": "../flypaint/flypersist-adapter.js"
+    },
+    {
+      "name": "flyfootball",
+      "title": "Fly Football",
+      "url": "../flyfootball/",
+      "stack": "Node trainer + browser viewer",
+      "trained": true,
+      "metric": "winRate",
+      "stageLabel": "stage / season",
+      "notes": "MAPPO self-play. Run through flypersist/node/supervisor.mjs.",
+      "adapter": "../flyfootball/flypersist-adapter.mjs"
+    },
+    {
+      "name": "flycolony",
+      "title": "Fly Colony",
+      "url": "../flycolony/",
+      "stack": "Node headless (browser viewer not built yet)",
+      "trained": true,
+      "metric": "score",
+      "stageLabel": "generation",
+      "notes": "PPO colony sim. run.mjs added by flypersist; the viewer is still pending in flycolony.",
+      "adapter": "../flycolony/run.mjs"
+    },
+    {
+      "name": "cage",
+      "title": "Cage notes",
+      "url": "../fruit-fly-torture/",
+      "stack": "docs",
+      "trained": false,
+      "metric": null,
+      "stageLabel": null,
+      "notes": "The experiment index and licence. No training loop to persist."
+    }
+  ]
+}

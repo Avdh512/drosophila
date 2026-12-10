@@ -1,0 +1,13 @@
+{
+  "name": "flypersist",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared persistence and continuous-run layer for the Drosophila lab",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser-resume.test.mjs",
+    "hub": "node server.mjs",
+    "supervise": "node node/supervisor.mjs"
+  }
+}

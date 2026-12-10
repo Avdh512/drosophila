@@ -22,6 +22,7 @@ let seedBase = 1;
 let lastReport = 0;
 let rateMark = { t: 0, n: 0 };
 let gensPerSec = 0;
+let runToken = 0;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -34,6 +35,8 @@ self.onmessage = (e) => {
 };
 
 function boot(m) {
+  running = false;
+  runToken++;
   seedBase = m.seed || 1;
   flies = [];
   const saved = m.saved && Array.isArray(m.saved.flies) ? m.saved.flies : [];
@@ -194,7 +197,9 @@ function graduate(f, e) {
 }
 
 async function loop() {
-  while (running) {
+  const token = ++runToken;
+  running = true;
+  while (running && token === runToken) {
     if (paused) {
       await sleep(160);
       continue;

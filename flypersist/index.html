@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drosophila · Persistence Hub</title>
+<link rel="stylesheet" href="./hub.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark">🪰</span>
+    <div>
+      <h1>Drosophila · Persistence Hub</h1>
+      <p>Every experiment keeps running, saves itself, and picks up where it left off.</p>
+    </div>
+  </div>
+  <div class="global-actions">
+    <button id="btn-save-all" class="primary">Save everything now</button>
+    <button id="btn-pause-all">Pause all</button>
+    <button id="btn-backup">Download backup</button>
+    <button id="btn-folder">Backup folder…</button>
+    <label class="import">Import backup<input id="file-import" type="file" accept="application/json,.json" hidden></label>
+  </div>
+</header>
+
+<main>
+  <section class="strip" id="summary">
+    <div class="stat"><label>Modules wired</label><b id="stat-modules">—</b></div>
+    <div class="stat"><label>Training time (all sessions)</label><b id="stat-time">—</b></div>
+    <div class="stat"><label>Steps</label><b id="stat-steps">—</b></div>
+    <div class="stat"><label>Storage</label><b id="stat-storage">—</b></div>
+    <div class="stat"><label>Last save</label><b id="stat-last">—</b></div>
+  </section>
+  <div id="storage-warning" class="warning hidden"></div>
+
+  <section class="grid" id="modules" aria-live="polite"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Files</h2>
+      <div class="tabs">
+        <button data-view="checkpoints" class="on">Checkpoints</button>
+        <button data-view="artifacts">Artifacts</button>
+        <button data-view="logs">Logs</button>
+      </div>
+    </div>
+    <div id="files" class="files"></div>
+  </section>
+
+  <section class="panel limits">
+    <h2>What survives, honestly</h2>
+    <div class="two">
+      <div>
+        <h3>Survives</h3>
+        <ul>
+          <li>Checkpoints: weights/Q-tables, optimizer state, stage, season/generation, counters, RNG seeds, config, curves, best-ever results.</li>
+          <li>Latest, best, permanent milestones, and the last 5 rolling autosaves.</li>
+          <li>The repo-wide registry, metrics and this dashboard, across sessions and machines (via backup export/import).</li>
+          <li>Node trainers keep running after the browser closes; they save on SIGINT and auto-restart under the supervisor.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Does not survive</h3>
+        <ul>
+          <li>A browser-side training loop after the browser is closed. The tab must stay open.</li>
+          <li>Full-speed training in a hidden tab: browsers throttle timers. The runner adapts and keeps saving, but it is not 24/7 compute.</li>
+          <li>Browser data after the user clears site data. Use <b>Download backup</b>.</li>
+          <li>The few seconds between autosaves. The last good checkpoint is the safety net; a crash mid-save cannot corrupt it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="modal-title">Checkpoints</h3><button id="modal-close">×</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<footer>
+  <span>flypersist v1 · <a href="../README.md">repo README</a> · <a href="./README.md">layer README</a></span>
+  <span id="backend">IndexedDB</span>
+</footer>
+
+<script type="module" src="./hub.js"></script>
+</body>
+</html>

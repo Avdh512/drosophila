@@ -5,6 +5,7 @@
 import {
   checkpointPayload,
   validateCheckpoint,
+  checkpointScore,
   milestoneName,
   galleryBaseName,
   makeRunStamp,
@@ -29,7 +30,10 @@ export class Persist {
       const r = await fetch('/api/health', { cache: 'no-store' });
       if (r.ok) {
         const h = await r.json();
-        if (h && h.ok) {
+        // Only flypaint's own server (it reports a dataDir) may claim the save
+        // API. The repo-wide flypersist server also exposes /api/health; it
+        // must not be mistaken for the paint server.
+        if (h && h.ok && (h.dataDir || h.service === 'flypaint')) {
           this.mode = 'server';
           this.health = h;
         }
@@ -224,7 +228,53 @@ export class Persist {
       await this.saveText('checkpoints', name, json);
       saved.push(name);
     }
+    try {
+      await this.pruneCheckpoints(5);
+    } catch (err) {
+      this.log(`checkpoint cleanup skipped: ${err.message || err}`);
+    }
     return saved;
+  }
+
+  // Keep the five strongest checkpoints. latest.ckpt is always kept so the
+  // fly can resume; best.ckpt is kept while it exists. Everything else is
+  // ranked by its best score, then by save time.
+  async pruneCheckpoints(limit = 5) {
+    const files = (await this.list('checkpoints')).filter((f) => f.name.endsWith('.ckpt'));
+    if (files.length <= limit) return [];
+    const entries = [];
+    for (const f of files) {
+      let data = null;
+      try {
+        data = JSON.parse(await this.loadText('checkpoints', f.name));
+      } catch {
+        data = null;
+      }
+      entries.push({
+        name: f.name,
+        protectedName: f.name === 'latest.ckpt' || f.name === 'best.ckpt',
+        score: checkpointScore(data),
+        savedAt: Date.parse(data?.savedAt) || f.mtime || 0,
+      });
+    }
+    entries.sort((a, b) => {
+      if (a.protectedName !== b.protectedName) return a.protectedName ? -1 : 1;
+      if (b.score !== a.score) return b.score - a.score;
+      return b.savedAt - a.savedAt;
+    });
+    const keep = new Set(entries.slice(0, limit).map((e) => e.name));
+    const removed = [];
+    for (const e of entries) {
+      if (keep.has(e.name)) continue;
+      try {
+        await this.delete('checkpoints', e.name);
+        removed.push(e.name);
+      } catch {
+        // Leave unreadable/locked files alone rather than failing the save.
+      }
+    }
+    if (removed.length) this.log(`kept top ${limit} checkpoints; removed ${removed.join(', ')}`);
+    return removed;
   }
 
   async loadLatest() {

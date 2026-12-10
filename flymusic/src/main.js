@@ -1550,4 +1550,48 @@ window.__flymusic = {
   renderer, scene, studio, cameras, synth, clock, ukulele, stations,
   get band() { return band; },
   get state() { return learningState; },
+  getState: () => buildCheckpointState(),
+  applyState: (s) => {
+    if (!s) return false;
+    learningState = normalizeState(s);
+    applyLoadedConfig(learningState);
+    selectedStage = clamp(learningState.stage || 1, 1, 7);
+    if (curriculum) {
+      curriculum.state = learningState;
+      curriculum.contextSong = null;
+    }
+    if (band) {
+      band.cancelPerformance?.();
+      for (const f of band.flies) {
+        const b = learningState.band.find((x) => x.id === f.id);
+        if (b) f.currentStage = b.currentStage;
+      }
+    }
+    refreshUI();
+    updateChalkboard();
+    console.info(`[flymusic] flypersist resume: stage ${learningState.stage}, episode ${learningState.globalEpisode}`);
+    return true;
+  },
+  saveNow: (reason = 'flypersist') => saveNow(reason),
+  setTraining: (v) => { autoTrain = !!v; },
+  metrics: () => {
+    const s = learningState || {};
+    const history = Array.isArray(s.history) ? s.history : [];
+    const bandStage = Math.max(1, ...(s.band || []).map((b) => b.currentStage || 1));
+    return {
+      score: Number(s.bestScore) || 0,
+      best: Number(s.bestScore) || 0,
+      stage: s.stage || bandStage,
+      step: s.globalEpisode || 0,
+      episode: s.globalEpisode || 0,
+      season: s.season ?? null,
+      generation: s.generation ?? null,
+      metric: 'score',
+      totalSteps: s.globalEpisode || 0,
+      config: s.config || CONFIG,
+      curves: {
+        score: history.slice(-200).map((h) => ({ step: h.episode, value: h.score })),
+      },
+    };
+  },
 };

@@ -87,6 +87,7 @@ world.createEyeView(document.getElementById('eye'));
 world.povWalkers = flies.map((f) => f.walker);
 
 const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+const bootSeed = (Date.now() % 100000) | 0;
 worker.onmessage = (e) => {
   const m = e.data;
   if (!m) return;
@@ -95,7 +96,7 @@ worker.onmessage = (e) => {
 };
 worker.postMessage({
   type: 'init',
-  seed: (Date.now() % 100000) | 0,
+  seed: bootSeed,
   saved: saved ? { flies: saved.flies } : null,
 });
 
@@ -152,6 +153,7 @@ function onProgress(m) {
     f.algo = src.algo;
     f.algoLabel = src.algoLabel;
     f.gen = src.gen;
+    f.cohort = src.cohort || 0;
     f.status = src.status;
     f.ret = src.ret;
     f.catchRate = src.catchRate;
@@ -525,4 +527,81 @@ window.__fc = {
   world,
   ui,
   points: () => flies.map((f) => f.points),
+  saveState: () => ({
+    v: 5,
+    at: Date.now(),
+    savedAt: new Date().toISOString(),
+    seedBase: bootSeed,
+    board,
+    matchNo,
+    wins: flies.map((f) => f.wins),
+    points: flies.map((f) => f.points),
+    escapes: flies.map((f) => f.escapes),
+    flies: flies.map((f) => ({
+      name: f.name,
+      level: f.level,
+      gen: f.gen,
+      cohort: f.cohort || 0,
+      alumni: f.status === 'alumni',
+      best: Number.isFinite(f.bestScore) ? f.bestScore : null,
+      weights: f.weights ? Array.from(f.weights) : null,
+      bestWeights: f.bestWeights ? Array.from(f.bestWeights) : null,
+      curve: (f.curve || []).slice(-220),
+      status: f.status,
+    })),
+  }),
+  applyState: (state) => {
+    if (!state || !Array.isArray(state.flies)) return false;
+    board = Array.isArray(state.board) ? state.board.slice(-100) : board;
+    matchNo = state.matchNo || matchNo;
+    for (let i = 0; i < flies.length; i++) {
+      const s = state.flies[i];
+      if (!s) continue;
+      flies[i].wins = state.wins?.[i] || 0;
+      flies[i].points = state.points?.[i] || 0;
+      flies[i].escapes = state.escapes?.[i] || 0;
+      flies[i].level = s.level | 0;
+      flies[i].gen = s.gen | 0;
+      flies[i].cohort = s.cohort | 0;
+      flies[i].status = s.alumni ? 'alumni' : (s.status || 'learning');
+      flies[i].bestScore = Number.isFinite(s.best) ? s.best : -Infinity;
+      flies[i].curve = Array.isArray(s.curve) ? s.curve.slice() : [];
+    }
+    paused = false;
+    worker.postMessage({ type: 'init', seed: state.seedBase || bootSeed, saved: { flies: state.flies } });
+    ui.setBoard(board);
+    ui.setTop(matchNo, flies.reduce((a, f) => a + f.escapes, 0));
+    console.info(`[flycademy] restored worker state (match ${matchNo})`);
+    return true;
+  },
+  setPaused: (v) => {
+    paused = !!v;
+    worker.postMessage({ type: 'pause', value: paused });
+    const b = document.getElementById('btnPause');
+    if (b) b.textContent = paused ? 'Resume' : 'Pause';
+  },
+  setSpeed: (v) => {
+    const rps = v <= 1 ? 2 : v <= 2 ? 4 : v <= 4 ? 10 : v <= 8 ? 20 : 0;
+    worker.postMessage({ type: 'speed', value: rps });
+  },
+  metrics: () => {
+    const avgCatch = flies.reduce((a, f) => a + (f.catchRate || 0), 0) / flies.length;
+    const totalGen = flies.reduce((a, f) => a + (f.gen || 0), 0);
+    const best = Math.max(...flies.map((f) => (Number.isFinite(f.bestScore) ? f.bestScore : -1)));
+    const curve = flies[0]?.curve || [];
+    return {
+      score: avgCatch,
+      best,
+      stage: Math.max(...flies.map((f) => f.level + 1)),
+      step: totalGen,
+      episode: matchNo,
+      generation: Math.max(...flies.map((f) => f.gen || 0)),
+      metric: 'catchRate',
+      totalSteps: totalGen,
+      config: { algorithms: ['es', 'pg', 'cem', 'ars'], seedBase: bootSeed, winPoints: WIN_POINTS },
+      curves: {
+        catchRate: curve.map((value, i) => ({ step: Math.max(0, totalGen - curve.length + i), value })),
+      },
+    };
+  },
 };

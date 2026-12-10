@@ -1,4 +1,4 @@
-// FLYHUNT — boot, loop, modes, input and wiring.
+// FLY LEARN TO FLY — boot, loop, modes, input and wiring.
 
 import * as THREE from 'three';
 import {
@@ -1037,14 +1037,12 @@ try {
     }
     if (performance.now() - lastTrainSave > 3000) {
       lastTrainSave = performance.now();
+      savedTraining = {
+        training: { gen: m.gen, best: m.best, catchRate: m.catchRate, curve: m.curve, state: m.state },
+        params: m.params,
+      };
       try {
-        localStorage.setItem(
-          TRAIN_KEY,
-          JSON.stringify({
-            training: { gen: m.gen, best: m.best, catchRate: m.catchRate, curve: m.curve, state: m.state },
-            params: m.params,
-          }),
-        );
+        localStorage.setItem(TRAIN_KEY, JSON.stringify(savedTraining));
       } catch (err) {
         /* storage is optional */
       }
@@ -1099,6 +1097,35 @@ window.__flyhunt = {
     return pip;
   },
   cycleCam,
+  getTraining: () => savedTraining,
+  applyTraining: (s) => {
+    if (!s) return false;
+    savedTraining = s;
+    if (s.training) ui.setTraining(s.training);
+    if (Array.isArray(s.params)) pilot.setPolicy(new Float32Array(s.params), 0.45);
+    trainer?.postMessage({ type: 'init', seed: TRAIN.seed, saved: s });
+    return true;
+  },
+  setPaused: (v) => {
+    paused = !!v;
+    trainer?.postMessage({ type: 'pause', value: !!v });
+  },
+  metrics: () => {
+    const t = savedTraining?.training || {};
+    const curve = Array.isArray(t.curve) ? t.curve : [];
+    return {
+      score: Number(t.catchRate) || 0,
+      best: Number(t.best) || 0,
+      stage: Number(t.gen) || 0,
+      step: Number(t.gen) || 0,
+      episode: catches,
+      generation: Number(t.gen) || 0,
+      metric: 'catchRate',
+      totalSteps: Number(t.gen) || 0,
+      config: { seed: TRAIN.seed, params: 63, population: 36 },
+      curves: { catchRate: curve.map((value, i) => ({ step: i, value })) },
+    };
+  },
 };
 
 requestAnimationFrame(frame);

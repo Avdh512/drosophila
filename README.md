@@ -17,7 +17,7 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
   <img src="https://img.shields.io/badge/%F0%9F%8F%81%20FLYCADEMY-Watch%20the%20race-e0705a?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Flycademy">
 </a>
 <a href="https://avdh512.github.io/drosophila/flyhunt/">
-  <img src="https://img.shields.io/badge/%F0%9F%AA%B0%20FLYHUNT-Play-e0b23a?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Flyhunt">
+  <img src="https://img.shields.io/badge/%F0%9F%AA%B0%20FLY%20LEARN%20TO%20FLY-Play-e0b23a?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Fly Learn to Fly">
 </a>
 
 <br>
@@ -42,9 +42,9 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
     </td>
     <td align="center" width="33%">
       <a href="https://avdh512.github.io/drosophila/flyhunt/">
-        <img src="flyhunt/assets/hero.jpg" width="250" alt="Flyhunt: a realistic fly hunting a bug in a kitchen">
+        <img src="flyhunt/assets/hero.jpg" width="250" alt="Fly Learn to Fly: a realistic fly hunting a bug in a kitchen">
       </a><br>
-      <sub><b>🪰 Flyhunt</b></sub>
+      <sub><b>🪰 Fly Learn to Fly</b></sub>
     </td>
   </tr>
   <tr>
@@ -74,10 +74,11 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
 <a href="https://avdh512.github.io/drosophila/"><b>Lab hub</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/"><b>Fly Academy</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/flycademy/"><b>Flycademy</b></a> &nbsp;·&nbsp;
-<a href="https://avdh512.github.io/drosophila/flyhunt/"><b>Flyhunt</b></a> &nbsp;·&nbsp;
+<a href="https://avdh512.github.io/drosophila/flyhunt/"><b>Fly Learn to Fly</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/flymaze/"><b>Flymaze</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/flymusic/"><b>Flymusic</b></a> &nbsp;·&nbsp;
-<a href="https://avdh512.github.io/drosophila/flypaint/"><b>Flypaint</b></a>
+<a href="https://avdh512.github.io/drosophila/flypaint/"><b>Flypaint</b></a> &nbsp;·&nbsp;
+<a href="https://avdh512.github.io/drosophila/flyfootball/"><b>Fly Football</b></a>
 
 <br><br>
 
@@ -106,10 +107,11 @@ One home for the fruit-fly lab: **six playable experiments** plus the cage notes
 
 - 🎓 **Fly Academy** — a fly at a desk, taught linear equations → systems → quadratics by trial and error, then calculus, trigonometry and NCERT problems
 - 🏁 **Flycademy** — four cartoon flies, four RL algorithms, one spider that runs and can escape; first to three catches takes the match
-- 🪰 **Flyhunt** — a realistic Drosophila hunts a spookable bug in a warm kitchen, with two compound eyes and a live 720-neuron brain panel
+- 🪰 **Fly Learn to Fly** — a realistic Drosophila hunts a spookable bug in a warm kitchen, with two compound eyes and a live 720-neuron brain panel
 - 🌀 **Flymaze** — four flies, four sides, one glowing middle: a multi-floor escape tower with a shared REINFORCE policy
 - 🎹 **Flymusic** — five flies learn ukulele, rhythm, chords and songs in a cozy studio, with real connectome brains and every take saved
 - 🎨 **Flypaint** — a cozy painting classroom where a fly learns brushwork, colour, composition and seeded Bob Ross-style landscapes
+- ⚽ **Fly Football** — two teams of hybrid walk+fly Drosophila play 3v3 football, learned by MAPPO self-play with Elo, seasons, replays and a live Reward Lab
 - 🗂️ **Fruit Fly Torture** — the cage notes: the experiment index, assets and licence
 
 Everything runs in the browser. Nothing needs `npm install`, a bundler or a server-side brain.
@@ -121,10 +123,11 @@ Everything runs in the browser. Nothing needs `npm install`, a bundler or a serv
 | 🔬 | **The hub** | The lab front door — pick a specimen | [Open](https://avdh512.github.io/drosophila/) |
 | 🎓 | **Fly Academy** | One fly, one desk, one curriculum. Watch the reward curve climb, then ask her a question. | [Play](https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/) |
 | 🏁 | **Flycademy** | Four containers, four learners, a live spider. First to three catches takes the match. | [Watch](https://avdh512.github.io/drosophila/flycademy/) · [Mirror](https://flycademy.surge.sh) |
-| 🪰 | **Flyhunt** | A real Drosophila hunts a spookable bug in a warm kitchen. Catch it, dodge the fan, learn to sneak. | [Play](https://avdh512.github.io/drosophila/flyhunt/) |
+| 🪰 | **Fly Learn to Fly** | A real Drosophila hunts a spookable bug in a warm kitchen. Catch it, dodge the fan, learn to sneak. | [Play](https://avdh512.github.io/drosophila/flyhunt/) |
 | 🌀 | **Flymaze** | Four flies, four sides, one glowing hub. Climb the tower and save the path out. | [Play](https://avdh512.github.io/drosophila/flymaze/) |
 | 🎹 | **Flymusic** | Five flies learn ukulele, rhythm, chords and songs; real brains, live DAW monitors, saved originals. | [Play](https://avdh512.github.io/drosophila/flymusic/) |
 | 🎨 | **Flypaint** | A fly learns to paint, then auto-paints seeded landscapes from a prompt. | [Play](https://avdh512.github.io/drosophila/flypaint/) |
+| ⚽ | **Fly Football** | Two teams of hybrid walk+fly flies play football: MAPPO, self-play, Elo, seasons and replays. | [Watch](https://avdh512.github.io/drosophila/flyfootball/) |
 | 🗂️ | **Cage notes** | The experiment index, assets and licence | [Read](fruit-fly-torture/) |
 
 ---
@@ -182,11 +185,11 @@ Four cartoon flies on four big trays. Same body, same spiking brain, four differ
 
 ---
 
-## 🪰 Flyhunt
+## 🪰 Fly Learn to Fly
 
 <div align="center">
 
-<img src="assets/previews/flyhunt.gif" width="700" alt="Flyhunt: the fly sneaks through the kitchen while compound eyes and the live brain panel update">
+<img src="assets/previews/flyhunt.gif" width="700" alt="Fly Learn to Fly: the fly sneaks through the kitchen while compound eyes and the live brain panel update">
 
 <br>
 <em>two compound eyes · one spookable bug · a live brain panel</em>
@@ -307,11 +310,14 @@ The newer modules share one small, dependency-free core. No framework, no build 
 | `persistence.js` | atomic checkpoints: IndexedDB, OPFS, Node files |
 | `rng.js` | seeded PRNG and helpers |
 
+`flypersist/` is the repo-wide layer above these: one API, continuous runners,
+the Hub, backups and tests. See [`flypersist/README.md`](flypersist/README.md).
+
 `flycore` is deliberately generic — Flymaze, Flymusic and Flypaint pass their own options and reuse it.
 
 ## 📊 The real data
 
-| | Fly Academy | Flycademy / Flyhunt / Flymusic |
+| | Fly Academy | Flycademy / Fly Learn to Fly / Flymusic |
 |:---|:---|:---|
 | Source | flyem-male-cns v1.0, min confidence 0.5, CC-BY | same release, extracted subgraph |
 | Valid bodies | 166,606 | — |
@@ -328,33 +334,75 @@ No build, no server-side code, no install.
 ```bash
 git clone https://github.com/Avdh512/drosophila.git
 cd drosophila
-python -m http.server 8000
+node flypersist/server.mjs        # the Hub + the lab on http://localhost:8000
 ```
 
 Then open:
 
 | URL | You get |
 |---|---|
+| `http://localhost:8000/flypersist/` | **the persistence Hub / dashboard** |
 | `http://localhost:8000/` | the lab hub |
 | `http://localhost:8000/fly-lab/projects/fly-academy/` | Fly Academy |
 | `http://localhost:8000/flycademy/` | Flycademy |
-| `http://localhost:8000/flyhunt/` | Flyhunt |
+| `http://localhost:8000/flyhunt/` | Fly Learn to Fly |
 | `http://localhost:8000/flymaze/` | Flymaze |
 | `http://localhost:8000/flymusic/` | Flymusic |
 | `http://localhost:8000/flypaint/` | Flypaint |
+| `http://localhost:8000/flyfootball/` | Fly Football — Hive League |
 
-Flymusic and Flypaint also ship optional zero-dependency Node servers for real file saves:
+`python -m http.server 8000` still works for the apps, but use the Node server
+for the Hub, the disk registry and the Node trainers. Flymusic and Flypaint also
+keep their own optional servers:
 
 ```bash
 node flymusic/server.mjs    # http://127.0.0.1:8090/flymusic/
 node flypaint/server.mjs    # http://localhost:4174/flypaint/
 ```
 
+## 🧷 Persistence Hub — one layer, every module
+
+Training no longer stops when a run ends, and progress is no longer trapped in
+one module's `localStorage`. Every module is wired to `flypersist/`:
+
+- **Autosave** every 30 s, every N steps, and after every stage/season/generation.
+- **latest / best / permanent milestones / 5 rolling autosaves**, checksummed
+  and written atomically. Corrupt latest → automatic fallback to rollback/best.
+- **Auto-resume** on open, with a banner: *Resumed flymaze from 19:04, stage 12,
+  step 8,400*. `?fresh=1` or the **Start fresh** button resets a run without
+  deleting history.
+- **Continuous run** (Keep training / Pause / Resume / Stop / speed) using Web
+  Locks for browser modules and a PID lock + supervisor for Node modules.
+- **Repo-wide dashboard** with status, stage, best score, total training time
+  and mini learning curves, plus a Files view and backup export/import.
+
+```bash
+# browser modules: open http://localhost:8000/flypersist/
+node flypersist/server.mjs
+
+# Node trainers, supervised and auto-restarted (one instance):
+node flypersist/node/supervisor.mjs --name flyfootball -- \
+     node flyfootball/train.mjs --continuous
+node flypersist/node/supervisor.mjs --name flycolony -- \
+     node flycolony/run.mjs --continuous
+
+# stop training when the last browser tab closes:
+node flypersist/server.mjs --stop-with-browser --idle-seconds 25
+```
+
+**Honest limits.** Browser-side training stops when the browser closes, and
+hidden tabs are throttled. Node trainers keep running without a browser and
+save on SIGINT. Browser data can be wiped by "clear site data" — use *Download
+backup*. Everything else (weights, optimizer, counters, RNG, curves, registry)
+survives across sessions. Full details:
+[`flypersist/README.md`](flypersist/README.md).
+
 ## 📁 Layout
 
 ```text
 drosophila/
 ├── index.html                 the hub — pick a specimen
+├── flypersist/                shared save/resume + continuous-run layer and dashboard
 ├── assets/previews/           lightweight demos used in this README
 ├── flycore/                   shared fly, flight, vision, brain, persistence
 ├── fly-lab/
@@ -365,6 +413,8 @@ drosophila/
 ├── flymaze/                   multi-floor escape tower
 ├── flymusic/                  ukulele school and fly band studio
 ├── flypaint/                  painting classroom and gallery
+├── flyfootball/               Hive League MAPPO trainer + viewer
+├── flycolony/                 colony simulation (headless trainer)
 └── fruit-fly-torture/         the cage notes
 ```
 
@@ -381,6 +431,8 @@ The original three projects were merged in with `git subtree`, so every commit f
 | `flymaze/` | this repository | added Dec 2026 |
 | `flymusic/` | this repository | added Dec 2026 |
 | `flypaint/` | this repository | added Dec 2026 |
+| `flyfootball/` | this repository | added Dec 2026 |
+| `flyfootball/` | this repository | added Dec 2026 |
 | `flycore/` | this repository | extracted Dec 2026 |
 
 ```bash
@@ -398,7 +450,7 @@ Merged on **2026-12-09**. The standalone repositories were retired after the mer
 
 **Algorithms** — ES (Hansen) · REINFORCE (Williams) · CEM (Rubinstein) · ARS (Mania et al.) · Q-learning — implemented from the papers
 
-**Room props** — Poly Haven CC0 models used by Flyhunt
+**Room props** — Poly Haven CC0 models used by Fly Learn to Fly
 
 **Rendering & type** — [three.js](https://threejs.org) r180 (MIT); Bricolage Grotesque, DM Sans, DM Mono, Fraunces, Nunito (OFL)
 

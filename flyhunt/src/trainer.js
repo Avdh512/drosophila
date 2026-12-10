@@ -1,4 +1,4 @@
-// FLYHUNT — autopilot trainer (Web Worker).
+// FLY LEARN TO FLY — autopilot trainer (Web Worker).
 // Evolves the 63-number shared policy on a headless, geometry-matched pursuit
 // sim. The live fly uses the best weights, blended with its innate stabiliser.
 
@@ -16,6 +16,7 @@ let gen = 0;
 let curve = [];
 let lastCatchRate = 0;
 let initialised = false;
+let runToken = 0;
 
 function clamp(v, a, b) {
   return v < a ? a : v > b ? b : v;
@@ -233,19 +234,26 @@ function stepGeneration() {
 }
 
 function loop() {
-  if (!running) {
-    setTimeout(loop, 140);
-    return;
-  }
-  stepGeneration();
-  // ~2 generations / second: a live curve without competing with the render loop
-  setTimeout(loop, 520);
+  const token = runToken;
+  const step = () => {
+    if (token !== runToken) return;
+    if (!running) {
+      setTimeout(step, 140);
+      return;
+    }
+    stepGeneration();
+    // ~2 generations / second: a live curve without competing with the render loop
+    setTimeout(step, 520);
+  };
+  step();
 }
 
 self.onmessage = (e) => {
   const m = e.data;
   if (!m) return;
   if (m.type === 'init') {
+    runToken++;
+    running = false;
     seed = m.seed || TRAIN.seed;
     rng = mulberry32(seed);
     initialised = false;
@@ -275,6 +283,7 @@ self.onmessage = (e) => {
         state: 'restored',
       });
     }
+    running = true;
     loop();
   } else if (m.type === 'pause') {
     running = !m.value;
