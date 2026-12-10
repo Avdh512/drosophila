@@ -97,6 +97,22 @@ The right panel also exposes the Reward Lab (live reward weights), god mode
 live-learning toggle, snapshot, checkpoint files, the coordinator priorities,
 the tech tree, role counts and the chronicle.
 
+### Performance / low-end machines
+
+- **2D map fallback:** when the browser reports software WebGL (SwiftShader /
+  llvmpipe) or 3D cannot hold ~30 fps, the page switches to a Canvas2D cutaway.
+  The `2D map` button switches manually; any other camera returns to 3D.
+- 3D defaults: **shadows off**, **1.25× max pixel ratio**, 1 detailed hero fly,
+  instanced crowd/fruit/brood/structures, 10 Hz world-object sync, 3 Hz pheromone
+  texture, wall-clock HUD/role updates, and reduced high-speed time steps
+  (`0.1 s` at 20×, `0.2 s` at 50×+).
+- The top-right chip shows **FPS**; `Quality 2/1/0` cycles resolution and hides
+  overlays. Quality drops automatically after sustained <32 fps.
+- The GLB hero loads progressively, so the cutaway appears before the detailed
+  fly; boot is ~2.2 s locally.
+- Checkpoint generation saves are throttled (≥20 s apart) so 100× playback does
+  not write a 1.4 MB file every few seconds.
+
 ---
 
 ## Training and evaluation

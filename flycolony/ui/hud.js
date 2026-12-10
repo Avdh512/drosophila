@@ -23,6 +23,8 @@ export class HUD {
     this.lastFileSig = '';
     this.lastStatsLen = -1;
     this.toastTimer = null;
+    this.lastLists = 0;
+    this.lastSel = 0;
     this.bindStatic();
     this.drawPopulation();
     this.drawRoles();
@@ -166,16 +168,23 @@ export class HUD {
 
     // stage + population graph
     this.setStage(sim.cfg.stage);
+    const now = performance.now();
     if (sim.stats.length !== this.lastStatsLen) {
       this.lastStatsLen = sim.stats.length;
       this.drawPopulation();
     }
-    this.drawRoles();
-    this.drawPriorities();
-    this.drawTech();
-    this.drawHall();
+    if (now - this.lastLists > 500) {
+      this.lastLists = now;
+      this.drawRoles();
+      this.drawPriorities();
+      this.drawTech();
+      this.drawHall();
+    }
     this.refreshTimeline(false);
-    this.updateSelected();
+    if (now - this.lastSel > 250) {
+      this.lastSel = now;
+      this.updateSelected();
+    }
 
     // threat banner
     const banner = $('alertBanner');

@@ -204,6 +204,27 @@ See `README.md` and `runs/sample-run/report.md`. Headline:
 5. `episodeDone` from a training checkpoint froze the browser at the saved tick.
    Play mode clears it and sets infinite episode length.
 
+### Performance pass (post-deploy)
+
+The live page was lagging on weak GPUs. Changes:
+
+- removed every `backdrop-filter` blur over the WebGL canvas (cards/topbar/legend),
+  which forced the compositor to re-blur the animated scene each frame;
+- shadows off by default, max pixel ratio 1.25, at most one detailed GLB hero;
+- fewer draw calls (119 → ~78) and lower-poly props/fruit/compost;
+- world-object instancing synced at 10 Hz instead of every frame;
+- pheromone texture at 3 Hz; heat map only when visible;
+- HUD lists/selected card at 2–4 Hz instead of 8 Hz; stats/roles on wall-clock
+  time (a 100× colony no longer runs k-means 100× more often);
+- high-speed step sizes 0.1 s (20×) / 0.2 s (50×+) and a hard step budget;
+- generation checkpoints throttled to one per 20 s real time;
+- progressive GLB load (scene appears first);
+- automatic **Canvas2D map** when WebGL is software (SwiftShader/llvmpipe) or
+  quality 0 still cannot hold ~30 fps; a manual `2D map` button and FPS chip.
+
+Boot on the dev machine: ~2.2 s; 2D map: 60 fps under software WebGL; 3D: 78
+draw calls / ~130 k triangles at 1.25× DPR.
+
 ### Next steps
 
 - Native MuJoCo/MJX hero sidecar; keep the same observation/action interface.

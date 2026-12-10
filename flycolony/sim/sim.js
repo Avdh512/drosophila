@@ -300,15 +300,19 @@ export class Simulation {
     this._updateColonies(dt);
     this._updatePredators(dt);
     this._updateDisasters(dt);
-    this.statsClock += dt;
-    if (this.statsClock >= 0.5) {
-      this.statsClock = 0;
-      this._snapshot();
+    if (this.autoStats !== false) {
+      this.statsClock += dt;
+      if (this.statsClock >= 0.5) {
+        this.statsClock = 0;
+        this._snapshot();
+      }
     }
-    this.roleClock += dt;
-    if (this.roleClock >= 9) {
-      this.roleClock = 0;
-      this.detectRoles();
+    if (this.autoRoles !== false) {
+      this.roleClock += dt;
+      if (this.roleClock >= 9) {
+        this.roleClock = 0;
+        this.detectRoles();
+      }
     }
     this._checkGeneration();
     this._checkEnd();
@@ -1438,7 +1442,7 @@ export class Simulation {
       temp: this.world.temp,
     };
     this.stats.push(snap);
-    if (this.stats.length > 1400) this.stats.shift();
+    if (this.stats.length > 700) this.stats.shift();
     return snap;
   }
 

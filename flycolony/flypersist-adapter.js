@@ -70,7 +70,7 @@ if (typeof document !== 'undefined') {
     getMetrics,
     mode: 'native',
     metric: 'score',
-    autosaveMs: 30000,
+    autosaveMs: 120000,
     nativeSavedAt: () => {
       const t = window.flycolony?.lastSavedAt;
       return t ? Date.parse(t) : 0;

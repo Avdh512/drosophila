@@ -6,16 +6,20 @@ import { resolveConfig, stageByKey } from './config.js';
 import { Simulation } from './sim/sim.js';
 import { createStore, verifyEnvelope } from './sim/persist.js';
 import { ColonyViewer } from './viewer/scene.js';
+import { FlatViewer } from './viewer/flat.js';
 import { HUD } from './ui/hud.js';
 import { randomSeed } from '../flycore/rng.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const MODE_LABEL = { god: 'god view', zone: 'zone view', follow: 'follow', eye: 'fly eye', ant: 'ant farm' };
+const MODE_LABEL = { god: 'god view', zone: 'zone view', follow: 'follow', eye: 'fly eye', ant: 'ant farm', flat: '2D map' };
 
 let cfg;
 let sim;
 let viewer;
+let flatViewer = null;
+let mapMode = false;
+let autoFlatDone = false;
 let hud;
 let store;
 let storeMode = 'memory';
@@ -28,6 +32,13 @@ let lastUI = 0;
 let lastSave = 0;
 let lastSavedAt = null;
 let lastLod = 0;
+let perfClock = 0;
+let perfFrames = 0;
+let perfAccum = 0;
+let slowChecks = 0;
+let lastMilestoneSave = 0;
+let lastStatsSnap = 0;
+let lastRoleScan = 0;
 let eventSeen = 0;
 let booted = false;
 let keys = new Set();
@@ -91,6 +102,8 @@ async function boot() {
   }
   sim.episodeSeconds = Infinity;
   sim.training = false;
+  sim.autoStats = false;  // UI drives these on a real-time clock, not sim time
+  sim.autoRoles = false;
 
   setLoading('assembling the cutaway…');
   viewer = new ColonyViewer($('stage'), sim, cfg);
@@ -98,14 +111,32 @@ async function boot() {
 
   hud = new HUD(sim, viewer, callbacks());
   setLoading('lighting the orchard…');
+  // Software WebGL (SwiftShader / llvmpipe) cannot hold 60 fps at 3D quality;
+  // switch to the Canvas2D cutaway automatically. Real GPUs stay in 3D.
+  try {
+    const gl = viewer.renderer.getContext();
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const gpu = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+    if (!params.get('force3d') && /swiftshader|llvmpipe|software/i.test(gpu)) {
+      setTimeout(() => {
+        hud.toast('Software WebGL detected — using the 2D map', 'info');
+        switchCamera('flat');
+      }, 800);
+    }
+  } catch { /* ignore */ }
 
   // pick a first fly to follow
   const first = sim.agents.find((a) => a.alive);
   if (first) selectFly(first.id, true);
 
   sim.onGeneration = ({ generation }) => {
-    saveNow(`gen_${String(generation).padStart(4, '0')}`, { silent: true, milestone: true });
-    hud.toast(`Generation ${generation} crowned — champion saved`, 'info');
+    // At 100× a generation can pass every few real seconds: never write a
+    // 1.4 MB checkpoint that often.
+    if (performance.now() - lastMilestoneSave > 20000) {
+      lastMilestoneSave = performance.now();
+      saveNow(`gen_${String(generation).padStart(4, '0')}`, { silent: true, milestone: true });
+      hud.toast(`Generation ${generation} crowned — champion saved`, 'info');
+    }
   };
   sim.onExtinction = () => {
     saveNow('extinct', { silent: true });
@@ -143,6 +174,8 @@ async function boot() {
   viewer.keys = keys;
   window.flycolony = {
     sim, viewer, hud, cfg, saveNow, selectFly, switchCamera, setSpeed, snap,
+    bootMs: Math.round(performance.now()),
+    fps: 0,
     setPaused: (v) => {
       paused = !!v;
       hud.setSpeed(paused ? 0 : speed);
@@ -177,6 +210,7 @@ function callbacks() {
     onCamera: (m) => switchCamera(m),
     onOverlay: (k, on) => {
       viewer.setOverlay(k, on);
+      flatViewer?.setOverlay(k, on);
       if (k === 'pheromone') hud.toast(on ? 'Pheromone overlay on' : 'Pheromone overlay off', 'info');
     },
     onSave: () => saveNow('latest'),
@@ -203,6 +237,12 @@ function bindMain() {
   });
   $('stageSelect')?.addEventListener('change', (e) => changeStage(Number(e.target.value)));
   $('btnSnap')?.addEventListener('click', () => snap());
+  $('btnQuality')?.addEventListener('click', () => {
+    const next = (viewer.quality + 2) % 3; // 2 -> 1 -> 0 -> 2
+    viewer.setQuality(next);
+    $('btnQuality').textContent = `Quality ${next}`;
+    hud.toast(next === 2 ? 'Full quality' : next === 1 ? 'Performance: 1× pixels' : 'Performance: 0.75× pixels, overlays off', 'info');
+  });
   $('btnLearn')?.addEventListener('click', (e) => {
     cfg.rl.liveTraining = !cfg.rl.liveTraining;
     e.currentTarget.classList.toggle('on', cfg.rl.liveTraining);
@@ -213,45 +253,47 @@ function bindMain() {
   });
   $('btnFresh')?.addEventListener('click', () => newWorld());
 
-  const canvas = $('stage');
+  const canvases = [$('stage'), $('map2d')];
   let down = null;
-  canvas.addEventListener('pointerdown', (e) => {
-    down = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, t: performance.now(), moved: 0 };
-    canvas.setPointerCapture?.(e.pointerId);
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    if (!down) return;
-    const dx = e.clientX - down.lastX;
-    const dy = e.clientY - down.lastY;
-    down.lastX = e.clientX;
-    down.lastY = e.clientY;
-    down.moved += Math.abs(dx) + Math.abs(dy);
-    if (Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 4) {
-      viewer.orbit(dx, dy);
-    }
-  });
-  canvas.addEventListener('pointerup', (e) => {
-    if (!down) return;
-    const moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y);
-    down = null;
-    if (moved > 6) return;
-    if (activeTool && (viewer.mode === 'god' || viewer.mode === 'zone')) {
-      applyTool(e.clientX, e.clientY);
-      return;
-    }
-    const id = viewer.pick(e.clientX, e.clientY);
-    if (id != null) selectFly(id);
-  });
-  canvas.addEventListener('pointerleave', () => { down = null; });
-  canvas.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    viewer.zoom(Math.sign(e.deltaY) * 0.08);
-  }, { passive: false });
+  for (const canvas of canvases) {
+    canvas.addEventListener('pointerdown', (e) => {
+      down = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, t: performance.now(), moved: 0 };
+      canvas.setPointerCapture?.(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - down.lastX;
+      const dy = e.clientY - down.lastY;
+      down.lastX = e.clientX;
+      down.lastY = e.clientY;
+      down.moved += Math.abs(dx) + Math.abs(dy);
+      if (Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 4) {
+        if (!mapMode) viewer.orbit(dx, dy);
+      }
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      if (!down) return;
+      const moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y);
+      down = null;
+      if (moved > 6) return;
+      if (activeTool) {
+        applyTool(e.clientX, e.clientY);
+        return;
+      }
+      const id = (mapMode ? flatViewer : viewer).pick(e.clientX, e.clientY);
+      if (id != null) selectFly(id);
+    });
+    canvas.addEventListener('pointerleave', () => { down = null; });
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (!mapMode) viewer.zoom(Math.sign(e.deltaY) * 0.08);
+    }, { passive: false });
+  }
 
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', (e) => keys.delete(e.code));
-  window.addEventListener('resize', () => viewer.resize());
-  new ResizeObserver(() => viewer.resize()).observe($('stage'));
+  window.addEventListener('resize', () => { viewer.resize(); flatViewer?.resize(); });
+  new ResizeObserver(() => { viewer.resize(); flatViewer?.resize(); }).observe($('stage'));
 }
 
 function onKeyDown(e) {
@@ -299,14 +341,38 @@ function togglePause() {
   $('speedLabel').textContent = paused ? 'paused' : `${speed}×`;
 }
 function cycleCamera() {
-  const order = ['god', 'zone', 'follow', 'eye', 'ant'];
+  const order = ['god', 'zone', 'follow', 'eye', 'ant', 'flat'];
   switchCamera(order[(order.indexOf(viewer.mode) + 1) % order.length]);
 }
 function switchCamera(m) {
+  if (m === 'flat') {
+    enableMap(true);
+    $('modeLabel').textContent = MODE_LABEL.flat;
+    hud.setCamera('flat');
+    return;
+  }
+  if (mapMode) enableMap(false);
   viewer.setCameraMode(m);
   if ((m === 'follow' || m === 'eye') && selectedAgent()) viewer.snapFollow(selectedAgent());
   $('modeLabel').textContent = MODE_LABEL[m] || m;
   hud.setCamera(m);
+}
+
+function enableMap(on) {
+  const stage = $('stage');
+  const map = $('map2d');
+  if (on) {
+    if (!flatViewer) flatViewer = new FlatViewer(map, sim, cfg);
+    map.classList.remove('hidden');
+    stage.style.visibility = 'hidden';
+    mapMode = true;
+    flatViewer.resize();
+  } else {
+    map.classList.add('hidden');
+    stage.style.visibility = '';
+    mapMode = false;
+    viewer.resize();
+  }
 }
 function toggleOverlay(k) {
   const btn = document.querySelector(`[data-overlay="${k}"]`);
@@ -322,7 +388,7 @@ function selectFly(id, quiet = false) {
   const a = sim.agents.find((x) => x.id === id && x.alive);
   if (!a) { selectedId = null; viewer.selectedId = null; return; }
   sim.heroIds = sim.heroIds || new Set();
-  if (sim.heroIds.size >= 3) {
+  if (sim.heroIds.size >= (sim.cfg.viewer.maxDetailedFlies || 2)) {
     const first = sim.heroIds.values().next().value;
     sim.heroIds.delete(first);
   }
@@ -406,6 +472,8 @@ async function loadCheckpoint(name) {
   cfg = sim.cfg;
   sim.episodeSeconds = Infinity;
   sim.training = false;
+  sim.autoStats = false;  // UI drives these on a real-time clock, not sim time
+  sim.autoRoles = false;
   sim.episodeDone = false;
   sim.extinct = false;
   sim.useBasePolicy = cfg.rl.liveTraining;
@@ -479,7 +547,7 @@ function applyTool(cx, cy, direct = null) {
   const tool = direct || activeTool;
   if (!tool) return;
   let point = null;
-  if (cx != null) point = viewer.groundPoint(cx, cy);
+  if (cx != null) point = (mapMode ? flatViewer : viewer).groundPoint(cx, cy);
   if (direct === 'rain') {
     sim.world.humidity = 0.95;
     for (const f of sim.world.fruit) f.mold = Math.min(1, f.mold + 0.2);
@@ -569,8 +637,12 @@ function stepManual(dt) {
 
 async function snap() {
   try {
-    viewer.update(0.016, selectedAgent());
-    const url = viewer.renderer.domElement.toDataURL('image/png');
+    if (mapMode) {
+      flatViewer.update(0.016, selectedAgent());
+    } else {
+      viewer.update(0.016, selectedAgent());
+    }
+    const url = (mapMode ? $('map2d') : viewer.renderer.domElement).toDataURL('image/png');
     const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
     if (storeMode === 'server') {
       const r = await fetch('/api/output', {
@@ -601,9 +673,11 @@ function frame(now) {
 
   if (!paused) {
     if (manualActive) stepManual(real);
+    // Large time steps at high speed halve the per-frame step count while the
+    // 4 Hz decision clock keeps behaviour identical.
+    const step = speed >= 50 ? 0.2 : speed >= 20 ? 0.1 : 0.05;
     let acc = real * speed;
-    const step = 0.05;
-    const maxSteps = speed >= 20 ? 140 : 40;
+    const maxSteps = speed >= 20 ? 60 : 30;
     let n = 0;
     while (acc >= step && n < maxSteps) {
       sim.step(step);
@@ -615,7 +689,19 @@ function frame(now) {
     stepManual(real);
   }
 
-  viewer.update(real, selectedAgent());
+  if (mapMode) flatViewer.update(real, selectedAgent());
+  else viewer.update(real, selectedAgent());
+
+  // UI/role clocks are wall-clock, not sim-time: a 100× colony must not run
+  // k-means or push a stats sample 100× more often.
+  if (now - lastStatsSnap > 1000) {
+    lastStatsSnap = now;
+    sim._snapshot();
+  }
+  if (now - lastRoleScan > 5000) {
+    lastRoleScan = now;
+    sim.detectRoles();
+  }
 
   if (sim.cfg.rl.liveTraining && !paused && sim.rollout.length >= sim.cfg.rl.updateEveryDecisions) {
     const info = sim.trainUpdate();
@@ -625,7 +711,7 @@ function frame(now) {
     }
   }
 
-  if (now - lastUI > 120) {
+  if (now - lastUI > 200) {
     lastUI = now;
     hud.update(sim);
     $('speedLabel').textContent = paused ? 'paused' : `${speed}×`;
@@ -644,7 +730,32 @@ function frame(now) {
     let i = 0;
     for (const a of sim.agents) {
       const hero = (sim.heroIds && sim.heroIds.has(a.id)) || a.id === selectedId;
-      a.lite = !hero && i++ > 150;
+      a.lite = !hero && i++ > (speed >= 20 ? 24 : 80);
+    }
+  }
+
+  // adaptive quality: if the GPU cannot hold ~32 fps, drop resolution/overlays
+  perfAccum += real;
+  perfFrames++;
+  if (now - perfClock > 2500) {
+    const fps = perfFrames / Math.max(0.001, perfAccum);
+    if (window.flycolony) window.flycolony.fps = Math.round(fps);
+    const el = $('fpsLabel');
+    if (el) el.textContent = `${Math.round(fps)} fps`;
+    perfClock = now;
+    perfFrames = 0;
+    perfAccum = 0;
+    if (fps < 32) slowChecks++; else slowChecks = 0;
+    if (slowChecks >= 2 && viewer.quality > 0) {
+      viewer.setQuality(viewer.quality - 1);
+      slowChecks = 0;
+      const b = $('btnQuality');
+      if (b) b.textContent = `Quality ${viewer.quality}`;
+      hud.toast(`Performance mode ${viewer.quality}/2 for this GPU`, 'info');
+    } else if (slowChecks >= 2 && viewer.quality === 0 && !mapMode && !autoFlatDone) {
+      autoFlatDone = true;
+      switchCamera('flat');
+      hud.toast('Switched to the 2D map to keep 60 fps', 'info');
     }
   }
 

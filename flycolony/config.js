@@ -276,8 +276,9 @@ export const CONFIG = {
   // --------------------------------------------------------------- viewer ----
   viewer: {
     fog: 34,
-    shadow: true,
-    maxDetailedFlies: 3,
+    shadow: false,
+    pixelRatioMax: 1.25,
+    maxDetailedFlies: 1,
     crowdMax: 1200,
     pheromoneOpacity: 0.55,
     roleColors: ['#e0a34a', '#7fc8a9', '#8fa8e0', '#e0705a', '#c58fe0', '#8fd6e0', '#d7c25a', '#b0b0b0'],
@@ -294,7 +295,7 @@ export const CONFIG = {
   persistence: {
     enabled: true,
     autoResume: true,
-    autosaveSeconds: 45,
+    autosaveSeconds: 90,
     keepMilestones: 60,
     prefix: '',
     outputRoot: 'flycolony',

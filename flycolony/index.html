@@ -8,6 +8,9 @@
   <meta name="theme-color" content="#0c0a08" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='20' rx='6' ry='8' fill='%23c48345'/%3E%3Ccircle cx='16' cy='11' r='4' fill='%23c48345'/%3E%3Cellipse cx='7' cy='16' rx='6' ry='3.4' transform='rotate(-28 7 16)' fill='%23e8f4f8' opacity='.5'/%3E%3Cellipse cx='25' cy='16' rx='6' ry='3.4' transform='rotate(28 25 16)' fill='%23e8f4f8' opacity='.5'/%3E%3Ccircle cx='14.4' cy='10.2' r='1.5' fill='%23a51620'/%3E%3Ccircle cx='17.6' cy='10.2' r='1.5' fill='%23a51620'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="modulepreload" href="./main.js" />
+  <link rel="preload" href="../flycore/assets/drosophila.glb" as="fetch" crossorigin />
+  <link rel="preload" href="./checkpoints/sample-colony.json" as="fetch" crossorigin />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -56,12 +59,13 @@
   <main class="layout">
     <section class="stageWrap" aria-label="3D colony viewer">
       <canvas id="stage"></canvas>
+      <canvas id="map2d" class="map2d hidden" aria-label="Flat colony map"></canvas>
       <div class="stageShade" aria-hidden="true"></div>
 
       <div class="stageTop">
         <div class="banner" id="alertBanner"></div>
         <div class="hint" id="stageHint">click a fly · drag to orbit · scroll to zoom</div>
-        <div class="camTag"><span id="modeLabel">god view</span><span class="camSep">/</span><span id="speedLabel">1×</span></div>
+        <div class="camTag"><span id="modeLabel">god view</span><span class="camSep">/</span><span id="speedLabel">1×</span><span class="camSep">/</span><span id="fpsLabel">– fps</span></div>
       </div>
 
       <div class="stageBottom">
@@ -155,6 +159,7 @@
           <button data-camera="follow">Follow</button>
           <button data-camera="eye">Fly eye</button>
           <button data-camera="ant">Ant farm</button>
+          <button data-camera="flat">2D map</button>
         </div>
         <label class="selectRow"><span>zone</span>
           <select id="zoneSelect">
@@ -170,6 +175,7 @@
           <button data-overlay="roles">Roles</button>
           <button data-overlay="heat">Traffic</button>
           <button data-overlay="labels" class="on">Labels</button>
+          <button id="btnQuality">Quality 2</button>
         </div>
       </section>
 
@@ -272,6 +278,7 @@
           <h4>Where things are saved</h4>
           <p><code>flycolony/checkpoints/</code> (latest, best, per-generation milestones) and <code>flycolony/runs/&lt;timestamp&gt;/</code> (config, metrics, PNG/SVG curves, report, hall). Static hosting falls back to IndexedDB.</p>
           <p class="note">Movement is ported from <a href="https://github.com/TuragaLab/flybody" target="_blank" rel="noreferrer">TuragaLab/flybody</a> (Apache-2.0): body/leg dimensions, tripod gait, 218 Hz wingbeat and 47.5° flight pitch. MuJoCo itself is not available in this no-build browser repo; see PLAN.md.</p>
+          <p class="note">Slow machine? The page auto-switches to a 60 fps Canvas2D map on software WebGL, or click <b>2D map</b>. The FPS chip is top right; <b>Quality</b> cycles resolution.</p>
         </div>
       </div>
     </div>

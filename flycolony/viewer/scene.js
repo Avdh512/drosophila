@@ -34,9 +34,12 @@ export class ColonyViewer {
     this.canvas = canvas;
     this.sim = sim;
     this.cfg = cfg;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    this.renderer.shadowMap.enabled = !!cfg.viewer.shadow;
+    this.renderer = new THREE.WebGLRenderer({
+      canvas, alpha: false, powerPreference: 'high-performance',
+      antialias: (window.devicePixelRatio || 1) < 1.5,
+    });
+    this.renderer.setPixelRatio(Math.min(this.cfg.viewer.pixelRatioMax || 1.25, window.devicePixelRatio || 1));
+    this.renderer.shadowMap.enabled = !!this.cfg.viewer.shadow;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.18;
@@ -65,9 +68,11 @@ export class ColonyViewer {
     this.heatDecay = 0.995;
     this.selectedId = null;
     this.heroIds = new Set();
+    this.quality = 2;
     this.heroes = new Map();
     this.heroTemplate = null;
     this.heroFallback = false;
+    this.heroReady = false;
     this.time = 0;
     this.flyOrder = [];
     this.flap = 0;
@@ -101,16 +106,24 @@ export class ColonyViewer {
     this._buildPheromone();
     this._buildLabels();
     this._buildSelection();
+    this.resize();
+    this.setCameraMode('god');
+    // Start rendering immediately; the detailed GLB is a progressive upgrade.
+    this._loadHeroes();
+    return this;
+  }
 
+  async _loadHeroes() {
     try {
       this.heroTemplate = await loadFlyTemplate();
       for (let i = 0; i < this.cfg.viewer.maxDetailedFlies; i++) {
-        const f = cloneFlyModel(this.heroTemplate, { scale: 0.44, eyeFacets: 90, color: 0xb5763a });
+        const f = cloneFlyModel(this.heroTemplate, { scale: 0.44, eyeFacets: 60, color: 0xb5763a });
         if (f.setColor) f.setColor(0xb5763a);
         f.root.visible = false;
         this.scene.add(f.root);
         this.heroes.set(i, f);
       }
+      this.heroReady = true;
     } catch (err) {
       console.warn('[viewer] GLB unavailable, using fallback flies', err);
       this.heroFallback = true;
@@ -120,10 +133,8 @@ export class ColonyViewer {
         this.scene.add(root);
         this.heroes.set(i, { root, setTransform: (p, yaw) => { root.position.copy(p); root.rotation.y = yaw; }, setColor: () => {} });
       }
+      this.heroReady = true;
     }
-    this.resize();
-    this.setCameraMode('god');
-    return this;
   }
 
   // --------------------------------------------------------------- build -----
@@ -156,7 +167,7 @@ export class ColonyViewer {
   _buildGround() {
     const size = this.sim.world.size;
     const cell = this.sim.world.cell;
-    const tex = canvasTexture(1024, 1024, (g, w, h) => {
+    const tex = canvasTexture(768, 768, (g, w, h) => {
       g.fillStyle = '#2c2319';
       g.fillRect(0, 0, w, h);
       for (const z of this.sim.world.zoneRects) {
@@ -178,11 +189,11 @@ export class ColonyViewer {
           g.stroke();
         }
         g.fillStyle = 'rgba(255,240,210,0.55)';
-        g.font = '600 20px "DM Sans", sans-serif';
-        g.fillText(z.label, x0 + 14, y0 + 28);
+        g.font = '600 16px "DM Sans", sans-serif';
+        g.fillText(z.label, x0 + 12, y0 + 24);
       }
       // random stones / leaf litter
-      for (let i = 0; i < 2600; i++) {
+      for (let i = 0; i < 900; i++) {
         const x = Math.random() * w;
         const y = Math.random() * h;
         g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.12)' : 'rgba(255,220,170,0.06)';
@@ -212,11 +223,10 @@ export class ColonyViewer {
     // scatter: rocks, dry grass and a few mushrooms in the open ground
     const open = this.sim.world.zoneRects.find((z) => z.id === 'open');
     if (open) {
-      for (let i = 0; i < 26; i++) {
+      for (let i = 0; i < 10; i++) {
         const x = open.wx0 + 1 + Math.random() * (open.wx1 - open.wx0 - 2);
         const z = open.wz0 + 1 + Math.random() * (open.wz1 - open.wz0 - 2);
-        if (i % 3 === 0) {
-          const s = 0.12 + Math.random() * 0.3;
+        if (i % 3 === 0) {          const s = 0.12 + Math.random() * 0.3;
           const rock = new THREE.Mesh(
             new THREE.IcosahedronGeometry(s, 0),
             new THREE.MeshStandardMaterial({ color: i % 2 ? 0x584d3f : 0x6a5d4a, roughness: 1, flatShading: true }),
@@ -244,7 +254,7 @@ export class ColonyViewer {
     const cx = cfg.cx * cell;
     const cz = cfg.cz * cell;
     const r = cfg.radius * cell;
-    const geo = new THREE.SphereGeometry(r, 32, 18, 0, Math.PI * 2, 0, Math.PI / 2);
+    const geo = new THREE.SphereGeometry(r, 22, 14, 0, Math.PI * 2, 0, Math.PI / 2);
     const mat = new THREE.MeshStandardMaterial({ color: 0x4b3521, roughness: 1, flatShading: true });
     const dome = new THREE.Mesh(geo, mat);
     dome.scale.y = cfg.peak / r;
@@ -253,7 +263,7 @@ export class ColonyViewer {
     dome.receiveShadow = true;
     this.scene.add(dome);
     // dark inner rings and debris
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 8; i++) {
       const a = Math.random() * Math.PI * 2;
       const d = Math.random() * r * 0.9;
       const s = 0.08 + Math.random() * 0.22;
@@ -292,7 +302,7 @@ export class ColonyViewer {
     top.receiveShadow = true;
     this.scene.add(top);
     // jam jars
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
       const jar = new THREE.Mesh(
         new THREE.CylinderGeometry(0.55, 0.6, 1.4, 16, 1, true),
         new THREE.MeshStandardMaterial({ color: 0x9fc4c0, transparent: true, opacity: 0.24, roughness: 0.05, metalness: 0.2, side: THREE.DoubleSide }),
@@ -322,7 +332,7 @@ export class ColonyViewer {
     wall.castShadow = true;
     wall.receiveShadow = true;
     this.scene.add(wall);
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 6; i++) {
       const ivy = new THREE.Mesh(
         new THREE.IcosahedronGeometry(0.4 + Math.random() * 0.3, 0),
         new THREE.MeshStandardMaterial({ color: i % 2 ? 0x3f5a35 : 0x4f6b3a, roughness: 1, flatShading: true }),
@@ -344,7 +354,7 @@ export class ColonyViewer {
     branch.position.set(x0 + len / 2, b.y, z);
     branch.castShadow = true;
     this.scene.add(branch);
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 7; i++) {
       const leaf = new THREE.Mesh(
         new THREE.IcosahedronGeometry(0.24 + Math.random() * 0.16, 0),
         new THREE.MeshStandardMaterial({ color: 0x4e6a37, roughness: 1, flatShading: true }),
@@ -378,7 +388,7 @@ export class ColonyViewer {
 
   _buildFruit() {
     const max = 220;
-    const geo = new THREE.SphereGeometry(0.24, 12, 9);
+    const geo = new THREE.SphereGeometry(0.24, 9, 7);
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.02 });
     this.fruitMesh = new THREE.InstancedMesh(geo, mat, max);
     this.fruitMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -405,7 +415,7 @@ export class ColonyViewer {
   _buildBrood() {
     const max = 500;
     this.broodMesh = new THREE.InstancedMesh(
-      new THREE.SphereGeometry(0.09, 7, 6),
+      new THREE.SphereGeometry(0.09, 6, 5),
       new THREE.MeshStandardMaterial({ roughness: 0.7 }),
       max,
     );
@@ -417,12 +427,12 @@ export class ColonyViewer {
 
   _buildFlies() {
     // body: merged ellipsoid + head
-    const body = new THREE.SphereGeometry(0.5, 9, 7);
+    const body = new THREE.SphereGeometry(0.5, 8, 6);
     body.scale(0.34, 0.28, 0.56);
-    const head = new THREE.SphereGeometry(0.5, 8, 6);
+    const head = new THREE.SphereGeometry(0.5, 6, 5);
     head.scale(0.24, 0.24, 0.24);
     head.translate(0, 0.03, 0.44);
-    const abdomen = new THREE.SphereGeometry(0.5, 8, 6);
+    const abdomen = new THREE.SphereGeometry(0.5, 6, 5);
     abdomen.scale(0.3, 0.24, 0.4);
     abdomen.translate(0, 0, -0.34);
     const geo = mergeGeometries([body, head, abdomen], false);
@@ -777,7 +787,7 @@ export class ColonyViewer {
         dn++;
       }
       if (n >= this.cfg.viewer.crowdMax) continue;
-      if (h.has(a.id)) { this.flyOrder.push(a.id); continue; }
+      if (this.heroReady && h.has(a.id)) { this.flyOrder.push(a.id); continue; }
       this._euler.set(-(a.pitch || 0), a.yaw, a.mode === 'fly' ? 0.18 : 0, 'YXZ');
       q.setFromEuler(this._euler);
       const sc = a.mode === 'fly' ? 1.8 : 1.6;
@@ -808,18 +818,20 @@ export class ColonyViewer {
     wingMesh.instanceMatrix.needsUpdate = true;
     if (bodyMesh.instanceColor) bodyMesh.instanceColor.needsUpdate = true;
 
-    // hero GLBs
+    // hero GLBs (loaded progressively; crowd stands in until ready)
     let hi = 0;
-    for (const f of this.heroes.values()) f.root.visible = false;
-    for (const id of h) {
-      const a = sim.agents.find((x) => x.id === id && x.alive);
-      if (!a) continue;
-      const hero = this.heroes.get(hi++);
-      if (!hero) break;
-      hero.root.visible = true;
-      const pos = this._v.set(a.x, a.y + 0.05 + (a.bob || 0), a.z);
-      const heroT = (a.wingPhase || 0) / (Math.PI * 2 * 18);
-      hero.setTransform(pos, a.yaw, a.pitch || 0, 0, a.mode === 'fly' ? 3 : 0.2, dt, heroT, a.mode !== 'fly');
+    if (this.heroReady) {
+      for (const f of this.heroes.values()) f.root.visible = false;
+      for (const id of h) {
+        const a = sim.agents.find((x) => x.id === id && x.alive);
+        if (!a) continue;
+        const hero = this.heroes.get(hi++);
+        if (!hero) break;
+        hero.root.visible = true;
+        const pos = this._v.set(a.x, a.y + 0.05 + (a.bob || 0), a.z);
+        const heroT = (a.wingPhase || 0) / (Math.PI * 2 * 18);
+        hero.setTransform(pos, a.yaw, a.pitch || 0, 0, a.mode === 'fly' ? 3 : 0.2, dt, heroT, a.mode !== 'fly');
+      }
     }
 
     // selection ring
@@ -832,15 +844,22 @@ export class ColonyViewer {
       this.ring.visible = false;
     }
 
-    this._syncFruit();
-    this._syncStructures();
-    this._syncBrood();
-    this._syncPredators();
-
-    // pheromones at 5 Hz
-    if (t - this.lastPhero > 0.2) {
+    // world objects change slowly; 10 Hz is plenty and saves matrix work
+    this.syncClock = (this.syncClock || 0) + dt;
+    if (this.syncClock >= 0.1) {
+      this.syncClock = 0;
+      this._syncFruit();
+      this._syncStructures();
+      this._syncBrood();
+      this._syncPredators();
+    }
+    // pheromones only when visible, at ~3 Hz
+    if (this.overlays.pheromone && t - this.lastPhero > 0.33) {
       this.lastPhero = t;
       this._updatePheromone();
+    }
+    if (this.overlays.heat && t - this.lastHeat > 0.5) {
+      this.lastHeat = t;
       this._updateHeat();
     }
 
@@ -1024,6 +1043,19 @@ export class ColonyViewer {
       d[i * 4 + 3] = Math.min(170, v * 190);
     }
     this.heatTex.needsUpdate = true;
+  }
+
+  /** Adaptive quality: 2 = full, 1 = 1× pixels, 0 = 0.75× and no overlays. */
+  setQuality(level) {
+    this.quality = Math.max(0, Math.min(2, level));
+    const pr = this.quality >= 2 ? (this.cfg.viewer.pixelRatioMax || 1.25) : this.quality === 1 ? 1 : 0.75;
+    this.renderer.setPixelRatio(Math.min(pr, window.devicePixelRatio || 1));
+    this.resize();
+    if (this.quality === 0) {
+      this.setOverlay('pheromone', false);
+      this.setOverlay('labels', false);
+    }
+    for (const l of this.labels) l.visible = this.overlays.labels;
   }
 
   setOverlay(key, on) {

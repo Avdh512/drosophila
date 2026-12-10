@@ -8,7 +8,7 @@
 :root {
   --bg: #0c0a08;
   --bg2: #14100c;
-  --card: rgba(25, 20, 14, 0.78);
+  --card: rgba(24, 19, 13, 0.94);
   --card2: rgba(34, 27, 19, 0.85);
   --line: rgba(224, 163, 74, 0.14);
   --line2: rgba(242, 227, 200, 0.08);
@@ -83,8 +83,7 @@ kbd { background: rgba(224, 163, 74, 0.12); border: 1px solid var(--line); borde
   align-items: center;
   gap: 16px;
   padding: 10px 16px;
-  background: rgba(12, 10, 8, 0.82);
-  backdrop-filter: blur(14px);
+  background: rgba(12, 10, 8, 0.96);
   border-bottom: 1px solid var(--line2);
 }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); flex-shrink: 0; }
@@ -165,6 +164,8 @@ kbd { background: rgba(224, 163, 74, 0.12); border: 1px solid var(--line); borde
   box-shadow: var(--shadow), inset 0 0 60px rgba(0, 0, 0, 0.55);
 }
 #stage { display: block; width: 100%; height: 100%; }
+.map2d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.map2d.hidden { display: none; }
 .stageShade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6, 5, 3, 0.35), transparent 22%, transparent 74%, rgba(6, 5, 3, 0.55)); }
 
 .stageTop { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; align-items: flex-start; gap: 10px; pointer-events: none; }
@@ -179,7 +180,7 @@ kbd { background: rgba(224, 163, 74, 0.12); border: 1px solid var(--line); borde
 .camSep { margin: 0 6px; color: var(--muted); }
 
 .stageBottom { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
-.stageLegend { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 9.5px; color: rgba(242, 227, 200, 0.6); letter-spacing: 0.04em; text-transform: uppercase; background: rgba(10, 8, 6, 0.55); border: 1px solid var(--line2); border-radius: 999px; padding: 5px 10px; backdrop-filter: blur(6px); }
+.stageLegend { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 9.5px; color: rgba(242, 227, 200, 0.6); letter-spacing: 0.04em; text-transform: uppercase; background: rgba(10, 8, 6, 0.82); border: 1px solid var(--line2); border-radius: 999px; padding: 5px 10px; }
 .stageLegend .sw { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
 .stageLegend .dim { color: rgba(242, 227, 200, 0.35); }
 
@@ -190,7 +191,6 @@ kbd { background: rgba(224, 163, 74, 0.12); border: 1px solid var(--line); borde
   border: 1px solid var(--line);
   border-radius: var(--r);
   padding: 12px 13px;
-  backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
 }
 .cardHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
