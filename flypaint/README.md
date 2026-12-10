@@ -65,6 +65,13 @@ the rest of the lab — with a brush, grip, expression and POV rig layered on to
 
 <div align="center">
 
+<img src="assets/demo.gif" width="760" alt="Fly Bob Ross in motion: the classroom, fly POV, easel, painting tools and live report card">
+
+<br>
+<em>the classroom in motion — fly POV, easel, tools and the live report card</em>
+
+<br><br>
+
 <img src="gallery/samples/stage6_0040_2705423050.png" width="720" alt="A finished fly painting: snowy mountains, clouds, a lake, pine trees and a cabin at dusk">
 
 <br>
@@ -122,6 +129,15 @@ stroke policy; stage 6 learns 10 style knobs (warmth, horizon, mountain, snow,
 lake, trees, clouds, cabin…) over the planner. Prompt mode searches that style
 vector against a reference while keeping the planner. It is a painterly stroke
 engine, **not** a diffusion model.
+
+<div align="center">
+
+<img src="gallery/samples/stage6_0040_2705423050_beforeafter.png" width="760" alt="Before and after: a blank canvas next to the finished snowy mountain painting, scored 90 out of 100">
+
+<br>
+<em>before → after, stage 6 — a blank canvas and the 90/100 result</em>
+
+</div>
 
 > **The one thing to try:** type *“snowy mountain with a cabin”*, press
 > **Auto-paint**, then open **Gallery** and replay the timelapse.

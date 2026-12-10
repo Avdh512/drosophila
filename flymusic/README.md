@@ -123,6 +123,22 @@ drawer. Brain state is saved with checkpoints.
 > the band wrote by itself — then load `stage_1.ckpt` and compare the first
 > pluck with stage 7.
 
+<div align="center">
+
+<img src="assets/demo.gif" width="760" alt="Flymusic in motion: five flies at the instruments, notes and particles, live learning graph and studio HUD updating">
+
+<br>
+<em>the band at work — ukulele, notes, particles and the live graph</em>
+
+<br><br>
+
+<img src="assets/panels.jpg" width="300" alt="Studio status, learning graph, files and Hall of Songs panels">
+
+<br>
+<em>stage progress, learning curve and the Hall of Songs, side by side</em>
+
+</div>
+
 ## ✨ Features
 
 - 🎸 **A real ukulele** — GCEA, 4 strings × 12 frets, every string/fret is a note

@@ -107,6 +107,15 @@ flowchart TD
 > **The one thing to try:** hold **Shift** once, watch the bug bolt, then approach
 > the next perch at walking pace — the spook meter is about speed, not distance.
 
+<div align="center">
+
+<img src="assets/demo.gif" width="760" alt="Flyhunt in motion: the fly sneaks across the kitchen while the compound eyes, retina and live brain panel update">
+
+<br>
+<em>live from the app — the hunt, both eyes and the 720-neuron panel in one shot</em>
+
+</div>
+
 ## 👁️ Two compound eyes, one honest retina
 
 <div align="center">

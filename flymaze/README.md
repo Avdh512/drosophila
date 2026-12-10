@@ -124,6 +124,22 @@ flowchart LR
 > **The one thing to try:** select a fly, press `T` for the top view, then `R` to
 > replay its best escape — the saved path map draws the whole climb.
 
+<div align="center">
+
+<img src="assets/demo.gif" width="760" alt="Flymaze in motion: four flies climbing the tower, shared policy running, floors and escapes updating">
+
+<br>
+<em>four flies, one shared policy, and the tower learning itself — live</em>
+
+<br><br>
+
+<img src="assets/learning.jpg" width="300" alt="Today's run panel: alive, crashes, generation time, escapees, best and average times">
+
+<br>
+<em>today's run — alive, crashes, gen time, escapes, best and average</em>
+
+</div>
+
 ## ✨ Features
 
 - **Multi-floor tower** — 6 / 10 / 12 / 14 floors by preset, generated up front
