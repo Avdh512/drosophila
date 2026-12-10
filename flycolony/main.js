@@ -132,7 +132,12 @@ async function boot() {
   viewer.keys = keys;
   window.flycolony = {
     sim, viewer, hud, cfg, saveNow, selectFly, switchCamera, setSpeed, snap,
-    setPaused: (v) => { paused = !!v; },
+    setPaused: (v) => {
+      paused = !!v;
+      hud.setSpeed(paused ? 0 : speed);
+      const el = $('speedLabel');
+      if (el) el.textContent = paused ? 'paused' : `${speed}×`;
+    },
     get paused() { return paused; },
     get lastSavedAt() { return lastSavedAt; },
   };
