@@ -353,13 +353,13 @@ body {
 .autoStatus.live { color: var(--peach); }
 
 /* camera bar */
-.stageBottom { bottom: 10px; align-items: center; }
+.stageBottom { bottom: 10px; align-items: flex-end; flex-wrap: nowrap; }
 .cameraBar {
-  display: flex; align-items: center; gap: 3px;
+  display: flex; align-items: center; gap: 3px; flex-wrap: wrap;
   background: rgba(248,241,228,.94);
   border: 1px solid rgba(23,19,15,.26);
   border-radius: 8px; padding: 3px 5px;
-  max-width: 72%; overflow-x: auto; scrollbar-width: none;
+  flex: 1 1 auto; min-width: 0; max-width: none; overflow: visible;
   box-shadow: 0 6px 18px rgba(23,19,15,.16);
 }
 .cameraBar::-webkit-scrollbar { display: none; }
@@ -370,9 +370,28 @@ body {
 }
 .camChip:hover { background: #fffaf0; }
 .camChip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.cameraSelect {
+  appearance: none; -webkit-appearance: none;
+  pointer-events: auto; cursor: pointer;
+  padding-right: 22px;
+  background-image: linear-gradient(45deg, transparent 50%, #6b5843 50%), linear-gradient(135deg, #6b5843 50%, transparent 50%);
+  background-position: calc(100% - 12px) 50%, calc(100% - 8px) 50%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+}
+.cameraSelect:focus-visible { outline: 2px solid #c9973f; outline-offset: 1px; }
+.promptIdeas { display: flex; flex-wrap: wrap; gap: 4px; margin: 7px 0 8px; }
+.ideaChip {
+  border: 1px solid rgba(23,19,15,.18); background: #fbf7ed; border-radius: 999px;
+  padding: 3px 8px; font-family: var(--mono); font-size: 8px; color: var(--ink-2); cursor: pointer;
+}
+.ideaChip:hover { background: #fffaf0; border-color: #c9973f; }
+#scene, #studioCanvas {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 29l4-7 15-15c1.6-1.6 4.2-1.6 5.8 0s1.6 4.2 0 5.8L12 28l-9 1z' fill='%233b2b28' stroke='%23f8f1e4' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 29l4-7 4 4-8 3z' fill='%23c9973f'/%3E%3C/svg%3E") 3 29, crosshair;
+}
 .stageHint {
   background: rgba(248,241,228,.86); border: 1px solid rgba(23,19,15,.22);
-  color: var(--ink-2); box-shadow: none;
+  color: var(--ink-2); box-shadow: none; flex: 0 0 auto;
 }
 .stageTape { background: rgba(209,169,63,.55); border-color: rgba(23,19,15,.2); }
 
@@ -516,9 +535,9 @@ body {
   .flyCamLabel { font-size: 6.5px; }
   .stageMind { max-width: 260px; bottom: 104px; }
   .stageMind p { font-size: 9.5px; }
-  .promptDock { bottom: 54px; }
+  .promptDock { bottom: 66px; }
   .autoStatus { display: none; }
-  .cameraBar { max-width: 62%; }
+  .cameraBar { max-width: calc(100% - 100px); }
   .stageHint { display: none; }
   .topbar { gap: 10px; }
   .brand { min-width: 165px; }
@@ -530,7 +549,11 @@ body {
   .leftRail { display: none; }
   .flyCam { width: 128px; height: 80px; }
   .stageMind { display: none; }
-  .promptDock { left: 8px; right: 8px; bottom: 52px; }
-  .cameraBar { max-width: 56%; }
+  .promptDock { left: 8px; right: 8px; bottom: 66px; }
+  .cameraBar { max-width: 100%; }
   .stageBottom .chip { display: none; }
+}
+@media (max-width: 460px) {
+  .promptDock { bottom: 92px; }
+  .camLabel { display: none; }
 }

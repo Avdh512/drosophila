@@ -151,8 +151,10 @@ engine, **not** a diffusion model.
 - 📚 **Six-stage curriculum** — targets, pass marks and a report card per stage
 - 🤖 **Learned policy** — a 16 → 20 → 10 MLP trained by Evolution Strategies in
   a worker
-- ✨ **Prompt auto-paint** — type a scene once; the fly keeps painting, saving,
-  scoring and mutating its style until it improves
+- ✨ **Prompt auto-paint** — type a scene once; the fly chooses a matching
+  scene archetype (mountain, forest, desert, coast, meadow, town) with snow /
+  night / sunset modifiers, then keeps painting, scoring and mutating its style
+  until you press Stop. The loop survives a reload and resumes where it left off.
 - 👁️ **Fly POV + thoughts** — a live fly-eye camera and a thought panel showing
   what the fly is attempting and how confident it is
 - 🎥 **Named classroom cameras** — wide, easel, canvas, top, follow, fly POV,
@@ -171,12 +173,12 @@ engine, **not** a diffusion model.
 | Palette / brush buttons | Pick paint / tool |
 | `D` | Re-dip the brush |
 | `C` | Cycle camera angles |
-| Camera chips | Pick a named angle |
+| Camera menu / chips | Pick any named angle (all nine always reachable) |
 | `Ctrl`/`Cmd` + `S` | Save now |
 | `Ctrl`/`Cmd` + `Z` / `Shift` + `Z` | Undo / redo |
 | `Tab` | Enter/leave Studio view |
 | `Esc` | Close a modal / Studio |
-| **Auto-paint** | Type a prompt, then keep drawing until it improves |
+| **Auto-paint** | Start painting the prompt (empty box uses the default scene) |
 | **Stop** | Stop prompt auto-paint or auto-improve |
 | **Auto improve** | Train + attempt the current lesson until it passes |
 

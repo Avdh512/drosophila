@@ -574,6 +574,7 @@ export class UI {
     ];
     $('viewerStats').innerHTML = stats.map(([k, v]) => `<div class="statLine"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
     $('btnViewerTimelapse').onclick = () => handlers.onTimelapse?.(item);
+    $('btnViewerDownload').onclick = () => handlers.onDownload?.(item);
     $('btnViewerLoad').onclick = () => handlers.onLoad?.(item);
     $('btnViewerDelete').onclick = () => handlers.onDelete?.(item);
   }

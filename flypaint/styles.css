@@ -393,7 +393,7 @@ code {
   border-radius: 8px; padding: 5px 8px; backdrop-filter: blur(6px);
 }
 .stageHint kbd { font-size: 8px; padding: 0 3px; }
-.stageBottom .chip { pointer-events: auto; }
+.stageBottom .chip { pointer-events: auto; flex: 0 0 auto; }
 
 .teacherBubble {
   left: 16px; top: 58px; max-width: 330px;

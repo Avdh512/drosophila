@@ -13,6 +13,7 @@ import { renderPlanToCanvas, makeCanvas } from '../paint/fastpaint.js';
 
 export { renderPlanToCanvas };
 import { landscapePlan, MASTER_STYLE } from './planner.js';
+import { promptScenePlan } from './prompt-scenes.js';
 
 export const STAGE_LESSONS = {
   1: 'Pick up the brush. Find the canvas. Gentle grip, gentle pressure. A clean little mark is the whole first lesson.',
@@ -450,10 +451,13 @@ export function makePlan(stage, policy, spec, seed = spec.seed, opts = {}) {
     const { style, t = 0.35 } = opts.styleBlend;
     if (Array.isArray(style)) st = st.map((v, i) => v * (1 - t) + (style[i] ?? v) * t);
   }
-  const plan = landscapePlan(st, spec, seed, { stage });
+  const plan = opts.prompt
+    ? promptScenePlan(opts.prompt, st, spec, seed, { stage })
+    : landscapePlan(st, spec, seed, { stage });
   plan.meta.style = st;
   if (opts.styleOverride) plan.meta.styleSource = 'override';
   else if (opts.styleBlend) plan.meta.styleSource = 'classmate';
+  if (opts.prompt) plan.meta.prompt = opts.prompt;
   return plan;
 }
 

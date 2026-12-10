@@ -106,7 +106,17 @@
 
           <div class="stageTop">
             <span class="chip live"><i></i> live classroom</span>
-            <span class="chip quiet" id="cameraChip">wide shot</span>
+            <select class="chip quiet cameraSelect" id="cameraSelect" aria-label="Camera angle" title="Change the camera angle">
+              <option value="wide">wide classroom</option>
+              <option value="easel">easel close-up</option>
+              <option value="canvas">canvas</option>
+              <option value="top">canvas top-down</option>
+              <option value="follow">follow-cam</option>
+              <option value="eye">fly POV</option>
+              <option value="gallery">gallery wall</option>
+              <option value="teacher">teacher desk</option>
+              <option value="window">window light</option>
+            </select>
             <span class="chip quiet" id="modeChip">watching</span>
           </div>
 
@@ -401,6 +411,7 @@
           <div id="viewerStats"></div>
           <div class="viewerActions">
             <button class="btn small primary" id="btnViewerTimelapse">Timelapse</button>
+            <button class="btn small ghost" id="btnViewerDownload">Download PNG</button>
             <button class="btn small ghost" id="btnViewerLoad">Load this milestone</button>
             <button class="btn small ghost" id="btnViewerDelete">Delete</button>
           </div>
@@ -468,6 +479,15 @@
             <h3>Prompt mode</h3>
             <p>Type a scene; the planner picks it out.</p>
             <input id="promptInput" class="textInput" placeholder="snowy mountain with a cabin" />
+            <div class="promptIdeas" id="promptIdeas">
+              <button class="ideaChip" data-prompt="snowy mountain with a cabin, warm window">snowy mountain</button>
+              <button class="ideaChip" data-prompt="quiet forest with mist and tall pines">misty forest</button>
+              <button class="ideaChip" data-prompt="desert canyon at sunset with cacti">desert canyon</button>
+              <button class="ideaChip" data-prompt="ocean beach at dawn with a sailboat">beach at dawn</button>
+              <button class="ideaChip" data-prompt="flower meadow in spring with a big tree">flower meadow</button>
+              <button class="ideaChip" data-prompt="night city skyline with warm windows">night city</button>
+              <button class="ideaChip" data-prompt="autumn woods by a quiet lake">autumn lake</button>
+            </div>
             <button class="btn small primary" id="btnPromptPaint">Paint it</button>
           </article>
           <article class="moreCard">
@@ -509,15 +529,17 @@
       </header>
       <div class="modalBody helpBody">
         <h3>Controls</h3>
-        <p><kbd>1–5</kbd> cameras · <kbd>drag</kbd> the canvas to paint · <kbd>D</kbd> re-dip · <kbd>Ctrl</kbd>+<kbd>S</kbd> save · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo · <kbd>Tab</kbd> studio · <kbd>Esc</kbd> close.</p>
+        <p><kbd>C</kbd> cycles cameras · pick any angle from the camera menu or the chips · <kbd>drag</kbd> the canvas to paint · <kbd>D</kbd> re-dip · <kbd>Ctrl</kbd>+<kbd>S</kbd> save · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo · <kbd>Tab</kbd> studio · <kbd>Esc</kbd> close.</p>
         <h3>Where things are saved</h3>
         <p><code>flypaint/checkpoints/latest.ckpt</code>, <code>best.ckpt</code>, <code>stage_N.ckpt</code>. Paintings and metadata in <code>flypaint/gallery/</code>. Run config/environment in <code>flypaint/runs/&lt;timestamp&gt;/</code>.</p>
         <h3>Resume / reset / milestones</h3>
         <p>Startup resumes <code>latest.ckpt</code> automatically. Use <code>?fresh=1</code> or <b>Reset to beginner</b> for a clean fly. Open <b>Files</b> to load any milestone and replay its saved strokes.</p>
+        <h3>Auto-paint</h3>
+        <p>Type a scene (or leave the box empty for the snowy mountain) and press <b>Auto-paint</b>. Different prompts build different scenes — mountain, forest, desert, coast, meadow or town, with snow/night/sunset modifiers. The fly keeps painting until you press <b>Stop</b>; the best attempt is saved to the gallery and remembered, and closing the tab then reopening it picks the loop back up.</p>
         <h3>Learning</h3>
         <p>Each stage has a tiny 16→20→10 policy trained by Evolution Strategies on 64×48 renders. Stage 6 is a learned style-knob policy over a rule-guided layered stroke planner. The live exam is scored from the real 1024×768 canvas.</p>
         <h3>Honest limits</h3>
-        <p>This is a painterly stroke engine, not a diffusion model. TTS is the browser's generic voice (off by default). Timelapse exports WebM where MediaRecorder exists.</p>
+        <p>This is a painterly stroke engine, not a diffusion model. TTS is the browser's generic voice (off by default). Timelapse exports WebM where MediaRecorder exists. On GitHub Pages the gallery lives in the browser's IndexedDB — the page cannot commit to GitHub by itself; use <b>Download PNG</b> in the gallery viewer to keep a copy, or run <code>node server.mjs</code> locally and paintings are written under <code>flypaint/gallery/</code> where you can commit them.</p>
       </div>
     </section>
 
@@ -533,5 +555,6 @@
     </div>
 
     <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./flypersist-adapter.js"></script>
   </body>
 </html>

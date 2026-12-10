@@ -19,7 +19,8 @@ import {
   stageThreshold,
 } from './curriculum/targets.js';
 import { MASTER_STYLE, landscapePlan } from './curriculum/planner.js';
-import { makeRunStamp } from './persist-core.js';
+import { promptScenePlan, promptSceneName } from './curriculum/prompt-scenes.js';
+import { makeRunStamp, checkpointPayload } from './persist-core.js';
 import { clamp, mulberry32 } from '../../flycore/rng.js';
 import { mixHexes } from './paint/color.js';
 
@@ -48,6 +49,7 @@ let timelapse = null;
 let env = null;
 let booted = false;
 let busyFinishing = false;
+let busySince = 0;
 let celebrateTimer = null;
 let audioStarted = false;
 
@@ -282,15 +284,89 @@ function updateThoughtForStage(stage = state.stage, extra = {}) {
 
 // -----------------------------------------------------------------------------
 // Prompt auto-paint loop
+//
+// This loop is deliberately designed to keep going until the artist presses
+// Stop: it never auto-stops on an attempt cap, and the prompt, best style and
+// attempt count are mirrored to localStorage so reopening the page picks the
+// brush back up where it left off.
 // -----------------------------------------------------------------------------
+const DEFAULT_PROMPT = 'snowy mountain with a cabin, warm window';
+const AUTO_PROMPT_KEY = 'flypaint.autoPrompt.v1';
+
+function saveAutoPromptLocal(active = true) {
+  try {
+    const ap = state?.autoPrompt;
+    if (!ap) {
+      const prev = loadAutoPromptLocal();
+      if (prev) localStorage.setItem(AUTO_PROMPT_KEY, JSON.stringify({ ...prev, active: false }));
+      return;
+    }
+    localStorage.setItem(AUTO_PROMPT_KEY, JSON.stringify({
+      active: !!active,
+      prompt: ap.prompt,
+      targetStyle: ap.targetStyle,
+      style: ap.style,
+      best: ap.best,
+      seed: ap.seed,
+      attempt: ap.attempt,
+      initialScore: ap.initialScore ?? null,
+      noImprove: ap.noImprove || 0,
+      sigma: ap.sigma || 0.16,
+      startedAt: ap.startedAt,
+      bestGalleryId: ap.bestGalleryId || null,
+    }));
+  } catch {}
+}
+
+function loadAutoPromptLocal() {
+  try {
+    const raw = localStorage.getItem(AUTO_PROMPT_KEY);
+    if (!raw) return null;
+    const it = JSON.parse(raw);
+    return it && it.prompt ? it : null;
+  } catch {
+    return null;
+  }
+}
+
+function buildPromptTarget(prompt, targetStyle, seed) {
+  const spec = makeSpec(6, seed >>> 0);
+  const tplan = promptScenePlan(prompt, targetStyle, spec, seed >>> 0, { stage: 6, master: true });
+  return {
+    spec,
+    tplan,
+    canvas: renderPlanToCanvas(tplan, W, H, { background: false }),
+  };
+}
+
+// A fresh composition for every attempt. The base seed is kept for resuming,
+// but each try gets its own layout (sun, peaks, trees, cabin, waves…) so the
+// fly does not repaint the same picture forever.
+function promptAttemptSeed(base, attempt) {
+  let x = (base >>> 0) ^ Math.imul((attempt + 1) >>> 0, 0x9e3779b1);
+  x ^= x >>> 16;
+  x = Math.imul(x, 0x85ebca6b);
+  x ^= x >>> 13;
+  x = Math.imul(x, 0xc2b2ae35);
+  x ^= x >>> 16;
+  return x >>> 0;
+}
+
 function startPromptLoop(promptRaw) {
   startAudio();
-  const prompt = String(promptRaw || '').trim();
-  if (!prompt) {
-    ui.toast('Type a little scene first — "snowy mountain with a cabin".', 'warn');
-    return;
+  const typed = String(promptRaw || '').trim();
+  const prompt = typed || DEFAULT_PROMPT;
+  if (!typed) {
+    if ($('promptInline')) $('promptInline').value = prompt;
+    if ($('promptInput')) $('promptInput').value = prompt;
   }
   if (state.autoPrompt?.active) stopAuto('restarting with a new prompt');
+  // A new prompt should take the brush immediately, not wait for the previous
+  // attempt to finish painting a different scene.
+  if (anim?.active) {
+    anim = null;
+    state.mode = 'idle';
+  }
   if (training) {
     worker?.postMessage({ type: 'cancel' });
     training = false;
@@ -298,9 +374,7 @@ function startPromptLoop(promptRaw) {
   }
   const targetStyle = promptStyle(prompt);
   const seed = (hashPrompt(prompt) ^ (Date.now() & 0xffffff)) >>> 0;
-  const spec = makeSpec(6, seed);
-  const tplan = landscapePlan(targetStyle, spec, seed, { stage: 6, master: true });
-  const canvas = renderPlanToCanvas(tplan, W, H, { background: false });
+  const { spec, tplan, canvas } = buildPromptTarget(prompt, targetStyle, seed);
   const startStyle = MASTER_STYLE.map((v, i) =>
     clamp(v * 0.55 + (targetStyle[i] ?? v) * 0.25 + (Math.random() - 0.5) * 0.3, 0, 1),
   );
@@ -324,22 +398,27 @@ function startPromptLoop(promptRaw) {
   state.lastPrompt = prompt;
   state.promptMemory = mergePromptMemory(state.promptMemory, [{ prompt, bestScore: 0, attempts: 0, updatedAt: new Date().toISOString() }]);
   savePromptMemoryLocal(state.promptMemory);
+  saveAutoPromptLocal(true);
   updatePromptHistory();
   syncPromptInputs();
   $('btnStopAuto').hidden = false;
+  const sceneName = promptSceneName(prompt);
   ui.setAutoStatus('auto · planning', true);
-  ui.setThought(`The prompt says “${prompt}”. I am planning the sky, the peaks and a warm little window.`, {
+  ui.setThought(`The prompt says “${prompt}”. I am planning a ${sceneName} — sky first, then the land, then one happy detail.`, {
     stage: 6,
-    meta: `prompt mode · style search · seed ${seed}`,
+    meta: `prompt mode · ${sceneName} · seed ${seed}`,
     confidence: 0.3,
     prompt,
   });
-  ui.teacher(`“${prompt}” — a lovely idea. I will keep painting and learning until it feels a little better.`);
+  ui.teacher(`“${prompt}” — a lovely idea. I will keep painting this ${sceneName} until you tell me to stop.`);
   ui.setTab('classroom');
   ui.closeModals();
   setCamera('follow');
+  lastAutoTick = performance.now();
   setTimeout(() => runPromptAttempt(), 350);
 }
+
+let lastAutoTick = 0;
 
 function runPromptAttempt() {
   const ap = state.autoPrompt;
@@ -348,12 +427,20 @@ function runPromptAttempt() {
     setTimeout(runPromptAttempt, 650);
     return;
   }
+  lastAutoTick = performance.now();
   ap.attempt++;
+  const seed = promptAttemptSeed(ap.seed, ap.attempt);
+  const built = buildPromptTarget(ap.prompt, ap.targetStyle, seed);
+  ap.currentSeed = seed;
+  ap.spec = built.spec;
+  ap.targetCanvas = built.canvas;
+  ap.targetMeta = built.tplan.meta;
   const best = ap.best?.score >= 0 ? Math.round(ap.best.score * 100) : '—';
   ui.setAutoStatus(`auto · attempt ${ap.attempt} · best ${best}`, true);
-  ui.setThought(`Attempt ${ap.attempt}. I am mixing the prompt into my brush — snow, stone, water, one warm window.`, {
+  const sceneName = promptSceneName(ap.prompt);
+  ui.setThought(`Attempt ${ap.attempt}. Painting a ${sceneName} — sky, land, light, one happy little detail.`, {
     stage: 6,
-    meta: `prompt mode · attempt ${ap.attempt} · sigma ${ap.sigma.toFixed(3)}`,
+    meta: `prompt mode · attempt ${ap.attempt} · layout ${seed.toString(16).slice(-6)} · sigma ${ap.sigma.toFixed(3)}`,
     confidence: ap.best?.score >= 0 ? ap.best.score : 0.28,
     prompt: ap.prompt,
   });
@@ -362,10 +449,10 @@ function runPromptAttempt() {
     stageOverride: 6,
     styleOverride: ap.style.slice(),
     targetOverride: {
-      seed: ap.seed,
-      spec: ap.spec,
-      canvas: ap.targetCanvas,
-      meta: ap.targetMeta,
+      seed,
+      spec: built.spec,
+      canvas: built.canvas,
+      meta: built.tplan.meta,
     },
     autoPrompt: true,
     auto: true,
@@ -375,6 +462,7 @@ function runPromptAttempt() {
 function handlePromptAttemptResult(ctx, result) {
   const ap = state.autoPrompt;
   if (!ap?.active) return;
+  lastAutoTick = performance.now();
   if (ap.initialScore == null) ap.initialScore = result.score;
   const improved = ap.best.score < 0 || result.score > ap.best.score + 1e-4;
   if (improved) {
@@ -387,7 +475,7 @@ function handlePromptAttemptResult(ctx, result) {
     state.lastPrompt = ap.prompt;
   } else {
     ap.noImprove++;
-    ap.sigma = Math.min(0.24, ap.sigma * 1.12);
+    ap.sigma = Math.min(0.3, ap.sigma * 1.12);
   }
   const gain = ap.best.score - (ap.initialScore ?? ap.best.score);
   ui.setAutoStatus(`auto · attempt ${ap.attempt} · best ${Math.round(ap.best.score * 100)} · +${Math.max(0, Math.round(gain * 100))}`, true);
@@ -402,20 +490,82 @@ function handlePromptAttemptResult(ctx, result) {
       prompt: ap.prompt,
     },
   );
+  saveAutoPromptLocal(true);
+  // Never stop on a cap: the artist presses Stop. After a long plateau, kick
+  // the search harder so it keeps producing visibly different attempts.
+  if (ap.noImprove > 0 && ap.noImprove % 8 === 0) {
+    ap.sigma = 0.26;
+    ap.style = ap.best.style.map((v) => clamp(v + (Math.random() - 0.5) * 0.4, 0, 1));
+  } else {
+    // Hill-climb toward the best style, with a gentle pull toward the prompt.
+    ap.style = ap.best.style.map((v, i) =>
+      clamp(v * 0.86 + (ap.targetStyle[i] ?? v) * 0.14 + (Math.random() - 0.5) * ap.sigma, 0, 1),
+    );
+  }
+  saveAutoPromptLocal(true);
+  lastAutoTick = performance.now();
+  setTimeout(() => runPromptAttempt(), 700);
+}
 
-  const shouldStop =
-    ap.best.score >= 0.9 ||
-    ap.attempt >= 18 ||
-    (ap.attempt >= 8 && ap.noImprove >= 6);
-  if (shouldStop) {
-    stopAuto(ap.best.score >= 0.9 ? 'The painting found its happy place.' : 'That is a good place to rest the brush.');
+// If a scoring error or a lost callback ever ends an attempt without reaching
+// handlePromptAttemptResult, nudge the loop back to life instead of silently
+// letting the canvas go quiet.
+function autoPromptWatchdog(now) {
+  const ap = state.autoPrompt;
+  if (busyFinishing && now - busySince > 20000) {
+    // A save/scoring promise never settled; unstick the loop rather than
+    // letting the canvas go quiet forever.
+    busyFinishing = false;
+  }
+  if (!ap?.active) return;
+  if (anim?.active || busyFinishing || training) {
+    lastAutoTick = now;
     return;
   }
-  // Hill-climb toward the best style, with a gentle pull toward the prompt.
-  ap.style = ap.best.style.map((v, i) =>
-    clamp(v * 0.86 + (ap.targetStyle[i] ?? v) * 0.14 + (Math.random() - 0.5) * ap.sigma, 0, 1),
-  );
-  setTimeout(() => runPromptAttempt(), 800);
+  if (!lastAutoTick) lastAutoTick = now;
+  if (now - lastAutoTick > 7000) {
+    lastAutoTick = now;
+    runPromptAttempt();
+  }
+}
+
+function resumeAutoPrompt() {
+  if (freshRequested) return false;
+  const saved = loadAutoPromptLocal();
+  if (!saved?.active || !saved.prompt) return false;
+  const prompt = saved.prompt;
+  const targetStyle = Array.isArray(saved.targetStyle) && saved.targetStyle.length ? saved.targetStyle : promptStyle(prompt);
+  const seed = Number(saved.seed) >>> 0;
+  const { spec, tplan, canvas } = buildPromptTarget(prompt, targetStyle, seed);
+  const best = saved.best && Number.isFinite(saved.best.score) ? saved.best : { score: -1, style: targetStyle.slice() };
+  state.autoPrompt = {
+    active: true,
+    prompt,
+    targetStyle,
+    style: Array.isArray(saved.style) && saved.style.length ? saved.style : targetStyle.slice(),
+    best,
+    spec,
+    seed,
+    targetCanvas: canvas,
+    targetMeta: tplan.meta,
+    attempt: saved.attempt || 0,
+    initialScore: Number.isFinite(saved.initialScore) ? saved.initialScore : null,
+    noImprove: saved.noImprove || 0,
+    sigma: saved.sigma || 0.16,
+    startedAt: saved.startedAt || new Date().toISOString(),
+    bestGalleryId: saved.bestGalleryId || null,
+  };
+  state.lastPrompt = prompt;
+  syncPromptInputs();
+  $('btnStopAuto').hidden = false;
+  const bestText = best.score >= 0 ? `${Math.round(best.score * 100)}/100` : 'warming up';
+  ui.setAutoStatus(`resumed · best ${bestText}`, true);
+  ui.teacher('Picking the brush back up where we left it. I will keep painting until you press Stop.');
+  ui.globalToast(`<b>Auto-painting resumed</b> — ${esc(prompt)} · best ${bestText}. It keeps going until you press <b>Stop</b>.`, 'good');
+  setCamera('follow');
+  lastAutoTick = performance.now();
+  setTimeout(() => runPromptAttempt(), 1500);
+  return true;
 }
 
 function stopAuto(reason = 'Paused by the artist.') {
@@ -424,7 +574,9 @@ function stopAuto(reason = 'Paused by the artist.') {
     const ap = state.autoPrompt;
     recordPromptMemory(ap, ap.bestGalleryId);
     state.lastPrompt = ap.prompt;
+    saveAutoPromptLocal(true);
     state.autoPrompt = null;
+    saveAutoPromptLocal(false);
     $('btnStopAuto').hidden = true;
     ui.setAutoStatus(`stopped · ${reason}`, false);
     ui.teacher(reason);
@@ -454,6 +606,9 @@ function nextSeed() {
 // -----------------------------------------------------------------------------
 async function boot() {
   try {
+    if (freshRequested) {
+      try { localStorage.removeItem(AUTO_PROMPT_KEY); } catch {}
+    }
     ui.setBoot(6, 'opening the paint box');
     await persist.init();
     ui.setSaveMode(persist.isServer ? 'disk' : 'browser storage');
@@ -514,6 +669,7 @@ async function boot() {
     bindEvents();
     ui.setTTS(false);
     classroom.attachEyeView($('flyEye'));
+    if (!state.lastPrompt) state.lastPrompt = DEFAULT_PROMPT;
     syncPromptInputs();
     updatePromptHistory();
     ui.setBoot(62, 'hanging the gallery frames');
@@ -544,6 +700,10 @@ async function boot() {
     setCamera('wide');
     updateThoughtForStage(state.stage);
     startLoop();
+    // If auto-paint was running when the tab closed, pick the brush back up.
+    if (!resumeAutoPrompt()) {
+      // otherwise leave the classroom calm and ready
+    }
   } catch (err) {
     console.error(err);
     ui.setBoot(100, 'the easel wobbled — check the console');
@@ -684,9 +844,10 @@ function watchAttempt(opts = {}) {
   const plan = makePlan(stage, policy, built.spec, seed, {
     styleOverride,
     styleBlend: state.styleBlend,
+    prompt: opts.prompt || (opts.autoPrompt ? state.autoPrompt?.prompt : null),
   });
 
-  state.attemptContext = { stage, spec: built.spec, target: built, plan, free, reference: !!reference, seed, autoPrompt: !!opts.autoPrompt };
+  state.attemptContext = { stage, spec: built.spec, target: built, plan, free, reference: !!reference, seed, autoPrompt: !!opts.autoPrompt, autoPromptPrompt: opts.autoPrompt ? (state.autoPrompt?.prompt || null) : null };
   state.mode = free ? 'free' : 'watching';
   state.lastExamStage = stage;
   ui.closeModals();
@@ -992,6 +1153,7 @@ function manualMeta() {
 async function finalizeAttempt(ctx, result) {
   if (busyFinishing) return;
   busyFinishing = true;
+  busySince = performance.now();
   const stage = ctx.stage;
   const free = !!ctx.free;
   const th = stageThreshold(stage);
@@ -1033,16 +1195,28 @@ async function finalizeAttempt(ctx, result) {
     }
   }
 
-  const saved = await savePainting({
-    score: result.score,
-    pass,
-    context: ctx,
-    beforeURL: state.beforeURL,
-    afterURL: rawURL,
-    styledURL,
-    signed: true,
-    free,
-  });
+  // Continuous auto-paint would otherwise flood the gallery with a PNG +
+  // stroke file for every single attempt. Keep every improving attempt (and
+  // the first couple) so the best work is always on disk and in memory.
+  const apNow = state.autoPrompt;
+  const autoRun = !!ctx.autoPrompt && !!apNow?.active;
+  const previousBest = autoRun ? (apNow.best?.score ?? -1) : -1;
+  const improving = !autoRun || previousBest < 0 || result.score > previousBest + 1e-4;
+  const keepSaved = !autoRun || improving || (apNow?.attempt || 0) <= 2;
+  const saved = keepSaved
+    ? await savePainting({
+        score: result.score,
+        pass,
+        context: ctx,
+        beforeURL: state.beforeURL,
+        afterURL: rawURL,
+        styledURL,
+        signed: true,
+        free,
+      })
+    : null;
+  if (autoRun && improving && saved?.base) apNow.bestGalleryId = saved.base;
+  if (autoRun) saveAutoPromptLocal(true);
 
   ui.showBeforeAfter(state.beforeURL, rawURL);
   ui.setScore(result.score, result, { stage });
@@ -1124,7 +1298,8 @@ async function finalizeAttempt(ctx, result) {
   busyFinishing = false;
 
   if (ctx.autoPrompt && state.autoPrompt?.active) {
-    handlePromptAttemptResult(ctx, result);
+    const samePrompt = !ctx.autoPromptPrompt || ctx.autoPromptPrompt === state.autoPrompt.prompt;
+    if (samePrompt) handlePromptAttemptResult(ctx, result);
   }
 
   if (state.untilPass) {
@@ -1157,6 +1332,7 @@ async function savePainting({ score, pass, context, beforeURL, afterURL, styledU
   const entry = {
     stage,
     stageName: CONFIG.stages[stage - 1]?.name,
+    title: context?.autoPromptPrompt || undefined,
     seed: context?.seed ?? state.seed,
     counter,
     dataURL: styledURL,
@@ -1522,6 +1698,9 @@ async function openViewer(item) {
     onTimelapse: (it) => openTimelapseForItem(it),
     onLoad: (it) => loadMilestoneForGallery(it),
     onDelete: (it) => deleteGalleryItem(it),
+    onDownload: (it) => {
+      if (it.url) downloadURL(it.url, `${it.id || 'flypaint'}.png`);
+    },
   });
 }
 
@@ -1614,6 +1793,9 @@ async function openOutputFile(name) {
   if (!url) return ui.toast('Could not open that file.', 'warn');
   ui.showViewer({ title: name, stage: '—', url, id: base, files: { png: name } }, {
     onTimelapse: () => ui.toast('No stroke list found for this output.', 'warn'),
+    onDownload: (it) => {
+      if (it.url) downloadURL(it.url, name);
+    },
     onLoad: () => {},
     onDelete: () => {},
   });
@@ -2233,6 +2415,7 @@ function bindEvents() {
   document.querySelectorAll('.camChip').forEach((b) =>
     b.addEventListener('click', () => setCamera(b.dataset.cam)),
   );
+  $('cameraSelect')?.addEventListener('change', (e) => setCamera(e.target.value));
   $('flyCam')?.addEventListener('click', () => setCamera('eye'));
   $('btnReport')?.addEventListener('click', openReport);
   $('btnSaveReport')?.addEventListener('click', saveReportCard);
@@ -2345,16 +2528,24 @@ function bindEvents() {
   });
   $('btnPromptPaint')?.addEventListener('click', () => {
     const text = $('promptInput').value.trim() || $('promptInline').value.trim();
-    if (!text) return ui.toast('Type a little scene first.', 'warn');
     ui.closeModals();
     startPromptLoop(text);
   });
   $('btnPromptAuto')?.addEventListener('click', () => {
     const text = $('promptInline').value.trim() || $('promptInput').value.trim();
-    if (!text) return ui.toast('Type a little scene first — "snowy mountain with a cabin".', 'warn');
     startPromptLoop(text);
   });
   $('btnStopAuto')?.addEventListener('click', () => stopAuto('Paused by the artist. The best painting is still saved.'));
+  document.querySelectorAll('.ideaChip').forEach((b) => {
+    b.addEventListener('click', () => {
+      const p = b.dataset.prompt || '';
+      if (!p) return;
+      state.lastPrompt = p;
+      if ($('promptInline')) $('promptInline').value = p;
+      if ($('promptInput')) $('promptInput').value = p;
+      ui.toast(`Prompt ready: <b>${esc(p)}</b>. Press <b>Auto-paint</b>.`, 'good');
+    });
+  });
   const syncPromptFields = (e) => {
     state.lastPrompt = e.target.value;
     const other = e.target.id === 'promptInline' ? $('promptInput') : $('promptInline');
@@ -2499,10 +2690,14 @@ function bindEvents() {
 
   window.addEventListener('resize', () => classroom?.resize());
   window.addEventListener('pagehide', () => {
+    if (state?.autoPrompt?.active) saveAutoPromptLocal(true);
     saveNow({ silent: true }).catch(() => {});
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') saveNow({ silent: true }).catch(() => {});
+    if (document.visibilityState === 'hidden') {
+      if (state?.autoPrompt?.active) saveAutoPromptLocal(true);
+      saveNow({ silent: true }).catch(() => {});
+    }
   });
   setInterval(() => {
     if (booted) saveNow({ silent: true }).catch(() => {});
@@ -2517,6 +2712,13 @@ function bindEvents() {
 
   // engine callbacks
   engine.onPaintOut = () => {
+    if (anim?.active) {
+      // The fly is mid-attempt: quietly load the brush instead of interrupting
+      // the painting with a warning toast.
+      engine.dip();
+      ui.setLoad(engine.load);
+      return;
+    }
     ui.toast('Paint ran out — a dry brush! Re-dip in the palette (D).', 'warn');
     ui.setLoad(engine.load);
   };
@@ -2542,6 +2744,8 @@ function startAudio() {
 function setCamera(mode) {
   classroom?.setMode(mode);
   ui.setCameraButtons(mode);
+  const sel = $('cameraSelect');
+  if (sel && sel.value !== mode) sel.value = mode;
   const labels = {
     wide: 'wide classroom',
     easel: 'easel close-up',
@@ -2643,6 +2847,7 @@ function frame(now) {
     if (studioOpen) drawStudio();
     if (timelapse?.playing) timelapse.tick(dt);
     updateLoadUi();
+    autoPromptWatchdog(now);
   } catch (err) {
     console.error(err);
   }
@@ -2677,6 +2882,27 @@ function updateLoadUi() {
 boot();
 
 // A small debug surface for manual testing and for the sample-gallery seed.
+let persistTrainingLoop = false;
+async function startContinuousTraining(untilPass = false) {
+  if (persistTrainingLoop) return;
+  persistTrainingLoop = true;
+  try {
+    while (persistTrainingLoop) {
+      await trainBatch(untilPass);
+      await new Promise((r) => setTimeout(r, 160));
+    }
+  } finally {
+    persistTrainingLoop = false;
+    training = false;
+  }
+}
+function stopContinuousTraining() {
+  persistTrainingLoop = false;
+  training = false;
+  trainingResolve?.(null);
+  trainingResolve = null;
+}
+
 window.__flypaint = {
   get state() { return state; },
   get target() { return target; },
@@ -2697,4 +2923,48 @@ window.__flypaint = {
   targetPlan,
   renderPlanToCanvas,
   makePlan,
+  snapshot: () => {
+    ensurePolicies();
+    for (let stage = 1; stage <= 6; stage++) {
+      if (policies[stage]) state.weights[stage] = Array.from(policies[stage].weights);
+      const opt = state.optimizer[stage];
+      if (opt && policies[stage] && !opt.mean) opt.mean = Array.from(policies[stage].weights);
+    }
+    state.config = cloneConfig();
+    state.env = env;
+    state.stats.lastSave = new Date().toISOString();
+    state.stats.totalAttempts = Object.values(state.rewards).reduce((a, b) => a + b.length, 0);
+    state.stats.passed = state.passed.length;
+    return checkpointPayload(state);
+  },
+  applyState: (data) => {
+    if (!data) return false;
+    applyCheckpoint(data, 'flypersist');
+    return true;
+  },
+  setTraining: (v) => {
+    if (v) startContinuousTraining(false);
+    else stopContinuousTraining();
+  },
+  trainOnce: () => trainBatch(false),
+  metrics: () => {
+    const stage = state?.stage || 1;
+    const rewards = state?.rewards || {};
+    const total = Object.values(rewards).reduce((a, b) => a + (b?.length || 0), 0);
+    const all = Object.values(rewards).flat();
+    return {
+      score: Number(bestFor(stage)) || 0,
+      best: all.length ? Math.max(...all) : 0,
+      stage,
+      step: total,
+      episode: state?.episode || 0,
+      generation: state?.optimizer?.[stage]?.generation || 0,
+      metric: 'score',
+      totalSteps: total,
+      config: state?.config || null,
+      curves: {
+        score: (rewards[stage] || []).slice(-120).map((value, i) => ({ step: Math.max(0, total - (rewards[stage].length - i)), value })),
+      },
+    };
+  },
 };

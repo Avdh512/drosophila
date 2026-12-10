@@ -1019,7 +1019,7 @@ export class Classroom {
     if (this.flyMode) {
       const flyPos = this.fly.group.position;
       if (this.mode === 'follow') {
-        this.targetPos.set(flyPos.x * 0.3 + 0.01, flyPos.y + 0.5, flyPos.z + 1.9);
+        this.targetPos.set(flyPos.x * 0.35, flyPos.y + 0.72, flyPos.z + 3.05);
         this.targetLook.set(0, 2.25, -3.75);
       } else if (this.mode === 'eye') {
         const head = this.fly.head.getWorldPosition(_v);
