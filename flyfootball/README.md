@@ -66,6 +66,19 @@ node flyfootball/server.mjs
 # http://127.0.0.1:4175/flyfootball/
 ```
 
+### Live mirrors
+
+- **GitHub Pages:** https://avdh512.github.io/drosophila/flyfootball/
+- **Surge:** https://flyfootball.surge.sh/ (root redirects to `/flyfootball/`)
+
+The Surge mirror is deployed from a small folder containing `flyfootball/` and
+the shared `flycore/` assets:
+
+```bash
+# from a folder with flyfootball/ and flycore/ at the root
+npx --yes surge . flyfootball.surge.sh
+```
+
 ### Train
 
 ```bash
