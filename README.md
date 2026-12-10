@@ -111,7 +111,7 @@ One home for the fruit-fly lab: **six playable experiments** plus the cage notes
 - 🌀 **Flymaze** — four flies, four sides, one glowing middle: a multi-floor escape tower with a shared REINFORCE policy
 - 🎹 **Flymusic** — five flies learn ukulele, rhythm, chords and songs in a cozy studio, with real connectome brains and every take saved
 - 🎨 **Flypaint** — a cozy painting classroom where a fly learns brushwork, colour, composition and seeded Bob Ross-style landscapes
-- ⚽ **Fly Football** — two teams of hybrid walk+fly Drosophila play 3v3 football, learned by MAPPO self-play with Elo, seasons, replays and a live Reward Lab
+- ⚽ **Fly Football** — twelve six-leg Drosophila per side play 12v12 football, learned by MAPPO self-play with Elo, seasons, replays, a real 1.5-lakh-neuron connectome map and six shoes per fly
 - 🗂️ **Fruit Fly Torture** — the cage notes: the experiment index, assets and licence
 
 Everything runs in the browser. Nothing needs `npm install`, a bundler or a server-side brain.
@@ -127,7 +127,7 @@ Everything runs in the browser. Nothing needs `npm install`, a bundler or a serv
 | 🌀 | **Flymaze** | Four flies, four sides, one glowing hub. Climb the tower and save the path out. | [Play](https://avdh512.github.io/drosophila/flymaze/) |
 | 🎹 | **Flymusic** | Five flies learn ukulele, rhythm, chords and songs; real brains, live DAW monitors, saved originals. | [Play](https://avdh512.github.io/drosophila/flymusic/) |
 | 🎨 | **Flypaint** | A fly learns to paint, then auto-paints seeded landscapes from a prompt. | [Play](https://avdh512.github.io/drosophila/flypaint/) |
-| ⚽ | **Fly Football** | Two teams of hybrid walk+fly flies play football: MAPPO, self-play, Elo, seasons and replays. | [Watch](https://avdh512.github.io/drosophila/flyfootball/) |
+| ⚽ | **Fly Football** | Twelve six-leg flies per team: MAPPO, self-play, Elo, seasons, replays and a real connectome map. | [Watch](https://avdh512.github.io/drosophila/flyfootball/) |
 | 🗂️ | **Cage notes** | The experiment index, assets and licence | [Read](fruit-fly-torture/) |
 
 ---
@@ -310,6 +310,11 @@ The newer modules share one small, dependency-free core. No framework, no build 
 | `persistence.js` | atomic checkpoints: IndexedDB, OPFS, Node files |
 | `rng.js` | seeded PRNG and helpers |
 
+`flycore/flybody/` holds the moving-logic core: a six-leg tripod gait derived
+from [TuragaLab/flybody](https://github.com/TuragaLab/flybody)'s actuation
+contract, plus a trace player/bridge for the real MuJoCo model. See
+[`flycore/flybody/README.md`](flycore/flybody/README.md).
+
 `flypersist/` is the repo-wide layer above these: one API, continuous runners,
 the Hub, backups and tests. See [`flypersist/README.md`](flypersist/README.md).
 
@@ -431,7 +436,6 @@ The original three projects were merged in with `git subtree`, so every commit f
 | `flymaze/` | this repository | added Dec 2026 |
 | `flymusic/` | this repository | added Dec 2026 |
 | `flypaint/` | this repository | added Dec 2026 |
-| `flyfootball/` | this repository | added Dec 2026 |
 | `flyfootball/` | this repository | added Dec 2026 |
 | `flycore/` | this repository | extracted Dec 2026 |
 
