@@ -1,0 +1,324 @@
+{
+  "replays": [
+    {
+      "name": "autosave-2026-12-10T14-46-52",
+      "file": "autosave-2026-12-10T14-46-52.json",
+      "savedAt": "2026-12-10T14:46:52.385Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 1315,
+      "note": "viewer save"
+    },
+    {
+      "name": "autosave-2026-12-10T14-46-22",
+      "file": "autosave-2026-12-10T14-46-22.json",
+      "savedAt": "2026-12-10T14:46:22.104Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 580,
+      "note": "viewer save"
+    },
+    {
+      "name": "autosave-2026-12-10T14-45-26",
+      "file": "autosave-2026-12-10T14-45-26.json",
+      "savedAt": "2026-12-10T14:45:26.901Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 1067,
+      "note": "viewer save"
+    },
+    {
+      "name": "eval-stage3-iter60",
+      "file": "eval-stage3-iter60.json",
+      "savedAt": "2026-12-10T14:44:07.290Z",
+      "score": [
+        0,
+        1
+      ],
+      "frames": 1201,
+      "stage": 3,
+      "note": "stage 3, iter 60, 0W-0D-2L"
+    },
+    {
+      "name": "eval-stage3-iter40",
+      "file": "eval-stage3-iter40.json",
+      "savedAt": "2026-12-10T14:40:00.442Z",
+      "score": [
+        0,
+        1
+      ],
+      "frames": 1201,
+      "stage": 3,
+      "note": "stage 3, iter 40, 0W-0D-2L"
+    },
+    {
+      "name": "eval-stage3-iter20",
+      "file": "eval-stage3-iter20.json",
+      "savedAt": "2026-12-10T14:36:44.113Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 1201,
+      "stage": 3,
+      "note": "stage 3, iter 20, 0W-1D-1L"
+    },
+    {
+      "name": "sample-12v12",
+      "file": "sample-12v12.json",
+      "savedAt": "2026-12-10T14:25:30.660Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 1201,
+      "stage": 3,
+      "note": "12v12 sample replay"
+    },
+    {
+      "name": "eval-stage3-iter6",
+      "file": "eval-stage3-iter6.json",
+      "savedAt": "2026-12-10T14:16:36.699Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 1201,
+      "stage": 3,
+      "note": "stage 3, iter 6, 0W-1D-0L"
+    },
+    {
+      "name": "eval-stage3-iter3",
+      "file": "eval-stage3-iter3.json",
+      "savedAt": "2026-12-10T14:16:05.515Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 1201,
+      "stage": 3,
+      "note": "stage 3, iter 3, 0W-1D-0L"
+    },
+    {
+      "name": "live-2026-12-10T14-06-11",
+      "file": "live-2026-12-10T14-06-11.json",
+      "savedAt": "2026-12-10T14:06:11.649Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 3601,
+      "note": "viewer save"
+    },
+    {
+      "name": "eval-stage2-iter150",
+      "file": "eval-stage2-iter150.json",
+      "savedAt": "2026-12-10T14:05:02.248Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 901,
+      "stage": 2,
+      "note": "stage 2, iter 150, 0W-6D-0L"
+    },
+    {
+      "name": "manual-2026-12-10T14-00-45",
+      "file": "manual-2026-12-10T14-00-45.json",
+      "savedAt": "2026-12-10T14:00:45.699Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 613,
+      "note": "viewer save"
+    },
+    {
+      "name": "eval-stage2-iter160",
+      "file": "eval-stage2-iter160.json",
+      "savedAt": "2026-12-10T13:57:25.680Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 901,
+      "stage": 2,
+      "note": "stage 2, iter 160, 0W-6D-0L"
+    },
+    {
+      "name": "eval-stage2-iter180",
+      "file": "eval-stage2-iter180.json",
+      "savedAt": "2026-12-10T13:53:22.008Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 901,
+      "stage": 2,
+      "note": "stage 2, iter 180, 0W-4D-0L"
+    },
+    {
+      "name": "eval-stage2-iter240",
+      "file": "eval-stage2-iter240.json",
+      "savedAt": "2026-12-10T13:46:42.304Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 901,
+      "stage": 2,
+      "note": "stage 2, iter 240, 0W-4D-0L"
+    },
+    {
+      "name": "eval-stage2-iter220",
+      "file": "eval-stage2-iter220.json",
+      "savedAt": "2026-12-10T13:43:09.843Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 901,
+      "stage": 2,
+      "note": "stage 2, iter 220, 0W-4D-0L"
+    },
+    {
+      "name": "eval-stage2-iter200",
+      "file": "eval-stage2-iter200.json",
+      "savedAt": "2026-12-10T13:41:50.890Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 901,
+      "stage": 2,
+      "note": "stage 2, iter 200, 0W-4D-0L"
+    },
+    {
+      "name": "eval-stage1-iter140",
+      "file": "eval-stage1-iter140.json",
+      "savedAt": "2026-12-10T13:25:30.211Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 451,
+      "stage": 1,
+      "note": "stage 1, iter 140, 0W-4D-0L"
+    },
+    {
+      "name": "eval-stage1-iter120",
+      "file": "eval-stage1-iter120.json",
+      "savedAt": "2026-12-10T13:24:41.880Z",
+      "score": [
+        1,
+        0
+      ],
+      "frames": 451,
+      "stage": 1,
+      "note": "stage 1, iter 120, 4W-0D-0L"
+    },
+    {
+      "name": "eval-stage1-iter100",
+      "file": "eval-stage1-iter100.json",
+      "savedAt": "2026-12-10T13:23:57.365Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 451,
+      "stage": 1,
+      "note": "stage 1, iter 100, 0W-4D-0L"
+    },
+    {
+      "name": "eval-stage1-iter80",
+      "file": "eval-stage1-iter80.json",
+      "savedAt": "2026-12-10T13:23:07.862Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 451,
+      "stage": 1,
+      "note": "stage 1, iter 80, 0W-4D-0L"
+    },
+    {
+      "name": "eval-stage1-iter60",
+      "file": "eval-stage1-iter60.json",
+      "savedAt": "2026-12-10T13:22:15.346Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 451,
+      "stage": 1,
+      "note": "stage 1, iter 60, 0W-4D-0L"
+    },
+    {
+      "name": "eval-stage1-iter40",
+      "file": "eval-stage1-iter40.json",
+      "savedAt": "2026-12-10T13:21:30.633Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 451,
+      "stage": 1,
+      "note": "stage 1, iter 40, 0W-4D-0L"
+    },
+    {
+      "name": "eval-stage1-iter20",
+      "file": "eval-stage1-iter20.json",
+      "savedAt": "2026-12-10T13:20:42.915Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 451,
+      "stage": 1,
+      "note": "stage 1, iter 20, 0W-4D-0L"
+    },
+    {
+      "name": "eval-stage3-iter2",
+      "file": "eval-stage3-iter2.json",
+      "savedAt": "2026-12-10T13:19:32.951Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 1201,
+      "stage": 3,
+      "note": "stage 3, iter 2, 0W-1D-0L"
+    },
+    {
+      "name": "eval-stage1-iter4",
+      "file": "eval-stage1-iter4.json",
+      "savedAt": "2026-12-10T13:19:06.011Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 451,
+      "stage": 1,
+      "note": "stage 1, iter 4, 0W-1D-0L"
+    },
+    {
+      "name": "eval-stage1-iter2",
+      "file": "eval-stage1-iter2.json",
+      "savedAt": "2026-12-10T13:19:05.083Z",
+      "score": [
+        0,
+        0
+      ],
+      "frames": 451,
+      "stage": 1,
+      "note": "stage 1, iter 2, 0W-1D-0L"
+    }
+  ],
+  "updatedAt": "2026-12-10T14:46:52.385Z"
+}

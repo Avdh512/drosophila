@@ -75,7 +75,7 @@ export class Stadium {
 
   _buildShoes(count) {
     // six small shoes per fly, one per leg (visible in follow camera)
-    const geo = new THREE.BoxGeometry(0.10, 0.05, 0.16);
+    const geo = new THREE.BoxGeometry(0.14, 0.06, 0.20);
     const mat = new THREE.MeshStandardMaterial({ color: 0xfffdf4, roughness: 0.32, metalness: 0.03 });
     this.shoes = new THREE.InstancedMesh(geo, mat, count * 6);
     this.shoes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -83,7 +83,7 @@ export class Stadium {
     this.shoes.castShadow = true;
     this.scene.add(this.shoes);
 
-    const soleGeo = new THREE.BoxGeometry(0.11, 0.025, 0.17);
+    const soleGeo = new THREE.BoxGeometry(0.15, 0.025, 0.21);
     const soleMat = new THREE.MeshStandardMaterial({ color: 0x1a1f1c, roughness: 0.7 });
     this.soles = new THREE.InstancedMesh(soleGeo, soleMat, count * 6);
     this.soles.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -92,8 +92,8 @@ export class Stadium {
 
     this._shoeDummy = new THREE.Object3D();
     this._shoeOffsets = [];
-    for (const zx of [-0.34, 0, 0.34]) {
-      for (const xx of [-0.22, 0.22]) this._shoeOffsets.push([xx, -0.17, zx]);
+    for (const zx of [-0.78, 0, 0.78]) {
+      for (const xx of [-0.50, 0.50]) this._shoeOffsets.push([xx, -0.19, zx]);
     }
     // tripod gait: L1, R2, L3 swing together; R1, L2, R3 together
     this._tripod = [0, Math.PI, Math.PI, 0, 0, Math.PI];

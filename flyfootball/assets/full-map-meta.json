@@ -1,0 +1,63 @@
+{
+  "dataset": "MaleCNS v1.0",
+  "license": "CC BY 4.0 — FlyEM / HHMI Janelia, University of Cambridge, MRC LMB, Google Research",
+  "neurons": 166700,
+  "withSoma": 139662,
+  "edges": 25582938,
+  "synapses": 124177617,
+  "superclasses": [
+    "descending_neuron",
+    "visual_projection",
+    "visual_centrifugal",
+    "cb_intrinsic",
+    "ol_intrinsic",
+    "cb_motor",
+    "ascending_neuron",
+    "cb_endocrine",
+    "cb_sensory",
+    "vnc_intrinsic",
+    "sensory_descending",
+    "ol_sensory",
+    "efferent_descending",
+    "sensory_ascending",
+    "vnc_efferent",
+    "cb_efferent",
+    "ENS",
+    "efferent_ascending",
+    "cb_sensory_tbc",
+    "visual_projection_tbc",
+    "vnc_motor",
+    "sensory_ascending_tbc",
+    "vnc_sensory",
+    "vnc_endocrine",
+    "vnc_tbc",
+    "vnc_sensory_tbc",
+    "descending_neuron_tbc"
+  ],
+  "neurotransmitters": [
+    "acetylcholine",
+    "gaba",
+    "unclear",
+    "glutamate",
+    "octopamine",
+    "serotonin",
+    "dopamine",
+    "histamine",
+    "nan"
+  ],
+  "bounds": {
+    "min": [
+      2468,
+      4758,
+      10154
+    ],
+    "max": [
+      93668,
+      68996,
+      134531
+    ]
+  },
+  "normalized": "coordinates are 0..65534 mapped into bounds; 65535 = no soma",
+  "source": "C:\\Users\\avdh\\flycns\\neurons.json.gz",
+  "note": "Positions are the real soma coordinates. The full 25.58M-edge table is ~92 MB packed and is not bundled; the live circuit is the real 720-neuron subgraph."
+}

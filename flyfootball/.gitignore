@@ -1,0 +1,22 @@
+# Fly Football live outputs (tracked samples are kept)
+checkpoints/*.json
+!checkpoints/sample-*.json
+!checkpoints/sample.json
+!checkpoints/index.json
+checkpoints/*.tmp*
+runs/*
+!runs/sample-run/
+!runs/sample-run/**
+replays/*.json
+!replays/sample-*.json
+!replays/index.json
+league/*
+!league/sample-*
+!league/index.json
+*.webm
+**/*.webm
+.tmp/
+
+# OS noise
+Thumbs.db
+.DS_Store
