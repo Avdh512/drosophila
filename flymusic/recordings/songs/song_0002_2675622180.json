@@ -1,0 +1,314 @@
+{
+  "title": "Warm Antenna Lullaby",
+  "stage": 7,
+  "seed": 2675622180,
+  "tempo": 92,
+  "key": "C",
+  "scale": "majorPentatonic",
+  "notes": 42,
+  "durationSeconds": 25.356190476190477,
+  "timeTakenSeconds": 23,
+  "score": 0.778,
+  "createdAt": "2026-12-10T10:01:59.164Z",
+  "base": "song_0002_2675622180",
+  "audio": "recordings/songs/song_0002_2675622180.wav",
+  "midi": "recordings/songs/song_0002_2675622180.mid",
+  "sheet": [
+    {
+      "beat": 0,
+      "dur": 0.75,
+      "midi": 76,
+      "note": "E5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 0.5,
+      "dur": 0.75,
+      "midi": 81,
+      "note": "A5",
+      "velocity": 0.63
+    },
+    {
+      "beat": 1,
+      "dur": 1,
+      "midi": 79,
+      "note": "G5",
+      "velocity": 0.5800000000000001
+    },
+    {
+      "beat": 2.25,
+      "dur": 0.75,
+      "midi": 84,
+      "note": "C6",
+      "velocity": 0.68
+    },
+    {
+      "beat": 3,
+      "dur": 0.5,
+      "midi": 76,
+      "note": "E5",
+      "velocity": 0.63
+    },
+    {
+      "beat": 4,
+      "dur": 0.5,
+      "midi": 81,
+      "note": "A5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 5.25,
+      "dur": 0.75,
+      "midi": 79,
+      "note": "G5",
+      "velocity": 0.63
+    },
+    {
+      "beat": 6,
+      "dur": 0.75,
+      "midi": 84,
+      "note": "C6",
+      "velocity": 0.5800000000000001
+    },
+    {
+      "beat": 7,
+      "dur": 0.5,
+      "midi": 76,
+      "note": "E5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 8.25,
+      "dur": 1,
+      "midi": 79,
+      "note": "G5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 9,
+      "dur": 1,
+      "midi": 84,
+      "note": "C6",
+      "velocity": 0.63
+    },
+    {
+      "beat": 10,
+      "dur": 0.75,
+      "midi": 76,
+      "note": "E5",
+      "velocity": 0.5800000000000001
+    },
+    {
+      "beat": 11,
+      "dur": 0.75,
+      "midi": 81,
+      "note": "A5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 12,
+      "dur": 0.5,
+      "midi": 84,
+      "note": "C6",
+      "velocity": 0.68
+    },
+    {
+      "beat": 12.5,
+      "dur": 0.75,
+      "midi": 76,
+      "note": "E5",
+      "velocity": 0.63
+    },
+    {
+      "beat": 13,
+      "dur": 0.75,
+      "midi": 81,
+      "note": "A5",
+      "velocity": 0.5800000000000001
+    },
+    {
+      "beat": 14,
+      "dur": 0.75,
+      "midi": 79,
+      "note": "G5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 15,
+      "dur": 0.5,
+      "midi": 84,
+      "note": "C6",
+      "velocity": 0.63
+    },
+    {
+      "beat": 15.5,
+      "dur": 0.75,
+      "midi": 65,
+      "note": "F4",
+      "velocity": 0.5800000000000001
+    },
+    {
+      "beat": 16,
+      "dur": 1,
+      "midi": 76,
+      "note": "E5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 17,
+      "dur": 1,
+      "midi": 72,
+      "note": "C5",
+      "velocity": 0.63
+    },
+    {
+      "beat": 17.5,
+      "dur": 1,
+      "midi": 69,
+      "note": "A4",
+      "velocity": 0.5800000000000001
+    },
+    {
+      "beat": 18.25,
+      "dur": 0.5,
+      "midi": 74,
+      "note": "D5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 18.5,
+      "dur": 0.5,
+      "midi": 76,
+      "note": "E5",
+      "velocity": 0.63
+    },
+    {
+      "beat": 19,
+      "dur": 0.75,
+      "midi": 72,
+      "note": "C5",
+      "velocity": 0.5800000000000001
+    },
+    {
+      "beat": 19.5,
+      "dur": 0.75,
+      "midi": 69,
+      "note": "A4",
+      "velocity": 0.68
+    },
+    {
+      "beat": 20,
+      "dur": 0.5,
+      "midi": 72,
+      "note": "C5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 21,
+      "dur": 0.75,
+      "midi": 69,
+      "note": "A4",
+      "velocity": 0.63
+    },
+    {
+      "beat": 22,
+      "dur": 0.5,
+      "midi": 74,
+      "note": "D5",
+      "velocity": 0.5800000000000001
+    },
+    {
+      "beat": 23,
+      "dur": 0.5,
+      "midi": 76,
+      "note": "E5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 23.5,
+      "dur": 0.5,
+      "midi": 72,
+      "note": "C5",
+      "velocity": 0.63
+    },
+    {
+      "beat": 24,
+      "dur": 0.5,
+      "midi": 69,
+      "note": "A4",
+      "velocity": 0.68
+    },
+    {
+      "beat": 24.5,
+      "dur": 0.75,
+      "midi": 74,
+      "note": "D5",
+      "velocity": 0.63
+    },
+    {
+      "beat": 25,
+      "dur": 0.75,
+      "midi": 76,
+      "note": "E5",
+      "velocity": 0.5800000000000001
+    },
+    {
+      "beat": 26.25,
+      "dur": 0.5,
+      "midi": 72,
+      "note": "C5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 27,
+      "dur": 0.75,
+      "midi": 69,
+      "note": "A4",
+      "velocity": 0.63
+    },
+    {
+      "beat": 28,
+      "dur": 0.5,
+      "midi": 74,
+      "note": "D5",
+      "velocity": 0.68
+    },
+    {
+      "beat": 28.75,
+      "dur": 0.75,
+      "midi": 76,
+      "note": "E5",
+      "velocity": 0.63
+    },
+    {
+      "beat": 29.25,
+      "dur": 0.5,
+      "midi": 72,
+      "note": "C5",
+      "velocity": 0.5800000000000001
+    },
+    {
+      "beat": 30.25,
+      "dur": 0.75,
+      "midi": 69,
+      "note": "A4",
+      "velocity": 0.68
+    },
+    {
+      "beat": 31,
+      "dur": 0.5,
+      "midi": 65,
+      "note": "F4",
+      "velocity": 0.63
+    },
+    {
+      "beat": 32,
+      "dur": 3.5,
+      "midi": 60,
+      "note": "C4",
+      "velocity": 0.544
+    }
+  ],
+  "savedAt": "2026-12-10T10:02:26.368Z",
+  "backend": "server"
+}

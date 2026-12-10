@@ -1,0 +1,24 @@
+# Flymusic live state — samples are kept, live sessions are not.
+flymusic/node_modules/
+flymusic/checkpoints/*.ckpt
+!flymusic/checkpoints/sample-*.ckpt
+flymusic/recordings/**/*.wav
+flymusic/recordings/**/*.mid
+flymusic/recordings/**/*.json
+flymusic/recordings/**/*.mp3
+!flymusic/recordings/samples/**
+!flymusic/recordings/songs/song_0002_2675622180.wav
+!flymusic/recordings/songs/song_0002_2675622180.mid
+!flymusic/recordings/songs/song_0002_2675622180.json
+flymusic/logs/*.png
+flymusic/logs/*.json
+!flymusic/logs/sample-learning.png
+flymusic/runs/*/
+!flymusic/runs/sample-run/
+!flymusic/runs/sample-run/**
+flymusic/.tmp/
+
+# OS noise
+Thumbs.db
+.DS_Store
+flymusic/checkpoints/*.tmp*

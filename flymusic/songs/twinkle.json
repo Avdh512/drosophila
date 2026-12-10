@@ -1,0 +1,1264 @@
+{
+  "id": "twinkle",
+  "title": "Twinkle Twinkle",
+  "subtitle": "a very small fly looks at the sky",
+  "bpm": 92,
+  "key": "C",
+  "scale": "major",
+  "beatsPerBar": 4,
+  "level": 5,
+  "source": "public domain melody, arranged for the fly band",
+  "sections": [
+    {
+      "name": "verse",
+      "startBeat": 0,
+      "beats": 48
+    }
+  ],
+  "chords": [
+    {
+      "beat": 0,
+      "shape": "C",
+      "dur": 8
+    },
+    {
+      "beat": 8,
+      "shape": "F",
+      "dur": 8
+    },
+    {
+      "beat": 16,
+      "shape": "C",
+      "dur": 8
+    },
+    {
+      "beat": 24,
+      "shape": "G",
+      "dur": 8
+    },
+    {
+      "beat": 32,
+      "shape": "C",
+      "dur": 8
+    },
+    {
+      "beat": 40,
+      "shape": "F",
+      "dur": 4
+    },
+    {
+      "beat": 44,
+      "shape": "C",
+      "dur": 4
+    }
+  ],
+  "sheet": [
+    {
+      "beat": 0,
+      "dur": 1,
+      "note": "C4"
+    },
+    {
+      "beat": 1,
+      "dur": 1,
+      "note": "C4"
+    },
+    {
+      "beat": 2,
+      "dur": 1,
+      "note": "G4"
+    },
+    {
+      "beat": 3,
+      "dur": 1,
+      "note": "G4"
+    },
+    {
+      "beat": 4,
+      "dur": 1,
+      "note": "A4"
+    },
+    {
+      "beat": 5,
+      "dur": 1,
+      "note": "A4"
+    },
+    {
+      "beat": 6,
+      "dur": 2,
+      "note": "G4"
+    },
+    {
+      "beat": 8,
+      "dur": 1,
+      "note": "F4"
+    },
+    {
+      "beat": 9,
+      "dur": 1,
+      "note": "F4"
+    },
+    {
+      "beat": 10,
+      "dur": 1,
+      "note": "E4"
+    },
+    {
+      "beat": 11,
+      "dur": 1,
+      "note": "E4"
+    },
+    {
+      "beat": 12,
+      "dur": 1,
+      "note": "D4"
+    },
+    {
+      "beat": 13,
+      "dur": 1,
+      "note": "D4"
+    },
+    {
+      "beat": 14,
+      "dur": 2,
+      "note": "C4"
+    },
+    {
+      "beat": 16,
+      "dur": 1,
+      "note": "G4"
+    },
+    {
+      "beat": 17,
+      "dur": 1,
+      "note": "G4"
+    },
+    {
+      "beat": 18,
+      "dur": 1,
+      "note": "F4"
+    },
+    {
+      "beat": 19,
+      "dur": 1,
+      "note": "F4"
+    },
+    {
+      "beat": 20,
+      "dur": 1,
+      "note": "E4"
+    },
+    {
+      "beat": 21,
+      "dur": 1,
+      "note": "E4"
+    },
+    {
+      "beat": 22,
+      "dur": 2,
+      "note": "D4"
+    },
+    {
+      "beat": 24,
+      "dur": 1,
+      "note": "G4"
+    },
+    {
+      "beat": 25,
+      "dur": 1,
+      "note": "G4"
+    },
+    {
+      "beat": 26,
+      "dur": 1,
+      "note": "F4"
+    },
+    {
+      "beat": 27,
+      "dur": 1,
+      "note": "F4"
+    },
+    {
+      "beat": 28,
+      "dur": 1,
+      "note": "E4"
+    },
+    {
+      "beat": 29,
+      "dur": 1,
+      "note": "E4"
+    },
+    {
+      "beat": 30,
+      "dur": 2,
+      "note": "D4"
+    },
+    {
+      "beat": 32,
+      "dur": 1,
+      "note": "C4"
+    },
+    {
+      "beat": 33,
+      "dur": 1,
+      "note": "C4"
+    },
+    {
+      "beat": 34,
+      "dur": 1,
+      "note": "G4"
+    },
+    {
+      "beat": 35,
+      "dur": 1,
+      "note": "G4"
+    },
+    {
+      "beat": 36,
+      "dur": 1,
+      "note": "A4"
+    },
+    {
+      "beat": 37,
+      "dur": 1,
+      "note": "A4"
+    },
+    {
+      "beat": 38,
+      "dur": 2,
+      "note": "G4"
+    },
+    {
+      "beat": 40,
+      "dur": 1,
+      "note": "F4"
+    },
+    {
+      "beat": 41,
+      "dur": 1,
+      "note": "F4"
+    },
+    {
+      "beat": 42,
+      "dur": 1,
+      "note": "E4"
+    },
+    {
+      "beat": 43,
+      "dur": 1,
+      "note": "E4"
+    },
+    {
+      "beat": 44,
+      "dur": 1,
+      "note": "D4"
+    },
+    {
+      "beat": 45,
+      "dur": 1,
+      "note": "D4"
+    },
+    {
+      "beat": 46,
+      "dur": 2,
+      "note": "C4"
+    }
+  ],
+  "tracks": {
+    "lead": [
+      {
+        "beat": 0,
+        "dur": 1,
+        "midi": 60,
+        "velocity": 0.82
+      },
+      {
+        "beat": 1,
+        "dur": 1,
+        "midi": 60,
+        "velocity": 0.82
+      },
+      {
+        "beat": 2,
+        "dur": 1,
+        "midi": 67,
+        "velocity": 0.82
+      },
+      {
+        "beat": 3,
+        "dur": 1,
+        "midi": 67,
+        "velocity": 0.82
+      },
+      {
+        "beat": 4,
+        "dur": 1,
+        "midi": 69,
+        "velocity": 0.82
+      },
+      {
+        "beat": 5,
+        "dur": 1,
+        "midi": 69,
+        "velocity": 0.82
+      },
+      {
+        "beat": 6,
+        "dur": 2,
+        "midi": 67,
+        "velocity": 0.82
+      },
+      {
+        "beat": 8,
+        "dur": 1,
+        "midi": 65,
+        "velocity": 0.82
+      },
+      {
+        "beat": 9,
+        "dur": 1,
+        "midi": 65,
+        "velocity": 0.82
+      },
+      {
+        "beat": 10,
+        "dur": 1,
+        "midi": 64,
+        "velocity": 0.82
+      },
+      {
+        "beat": 11,
+        "dur": 1,
+        "midi": 64,
+        "velocity": 0.82
+      },
+      {
+        "beat": 12,
+        "dur": 1,
+        "midi": 62,
+        "velocity": 0.82
+      },
+      {
+        "beat": 13,
+        "dur": 1,
+        "midi": 62,
+        "velocity": 0.82
+      },
+      {
+        "beat": 14,
+        "dur": 2,
+        "midi": 60,
+        "velocity": 0.82
+      },
+      {
+        "beat": 16,
+        "dur": 1,
+        "midi": 67,
+        "velocity": 0.82
+      },
+      {
+        "beat": 17,
+        "dur": 1,
+        "midi": 67,
+        "velocity": 0.82
+      },
+      {
+        "beat": 18,
+        "dur": 1,
+        "midi": 65,
+        "velocity": 0.82
+      },
+      {
+        "beat": 19,
+        "dur": 1,
+        "midi": 65,
+        "velocity": 0.82
+      },
+      {
+        "beat": 20,
+        "dur": 1,
+        "midi": 64,
+        "velocity": 0.82
+      },
+      {
+        "beat": 21,
+        "dur": 1,
+        "midi": 64,
+        "velocity": 0.82
+      },
+      {
+        "beat": 22,
+        "dur": 2,
+        "midi": 62,
+        "velocity": 0.82
+      },
+      {
+        "beat": 24,
+        "dur": 1,
+        "midi": 67,
+        "velocity": 0.82
+      },
+      {
+        "beat": 25,
+        "dur": 1,
+        "midi": 67,
+        "velocity": 0.82
+      },
+      {
+        "beat": 26,
+        "dur": 1,
+        "midi": 65,
+        "velocity": 0.82
+      },
+      {
+        "beat": 27,
+        "dur": 1,
+        "midi": 65,
+        "velocity": 0.82
+      },
+      {
+        "beat": 28,
+        "dur": 1,
+        "midi": 64,
+        "velocity": 0.82
+      },
+      {
+        "beat": 29,
+        "dur": 1,
+        "midi": 64,
+        "velocity": 0.82
+      },
+      {
+        "beat": 30,
+        "dur": 2,
+        "midi": 62,
+        "velocity": 0.82
+      },
+      {
+        "beat": 32,
+        "dur": 1,
+        "midi": 60,
+        "velocity": 0.82
+      },
+      {
+        "beat": 33,
+        "dur": 1,
+        "midi": 60,
+        "velocity": 0.82
+      },
+      {
+        "beat": 34,
+        "dur": 1,
+        "midi": 67,
+        "velocity": 0.82
+      },
+      {
+        "beat": 35,
+        "dur": 1,
+        "midi": 67,
+        "velocity": 0.82
+      },
+      {
+        "beat": 36,
+        "dur": 1,
+        "midi": 69,
+        "velocity": 0.82
+      },
+      {
+        "beat": 37,
+        "dur": 1,
+        "midi": 69,
+        "velocity": 0.82
+      },
+      {
+        "beat": 38,
+        "dur": 2,
+        "midi": 67,
+        "velocity": 0.82
+      },
+      {
+        "beat": 40,
+        "dur": 1,
+        "midi": 65,
+        "velocity": 0.82
+      },
+      {
+        "beat": 41,
+        "dur": 1,
+        "midi": 65,
+        "velocity": 0.82
+      },
+      {
+        "beat": 42,
+        "dur": 1,
+        "midi": 64,
+        "velocity": 0.82
+      },
+      {
+        "beat": 43,
+        "dur": 1,
+        "midi": 64,
+        "velocity": 0.82
+      },
+      {
+        "beat": 44,
+        "dur": 1,
+        "midi": 62,
+        "velocity": 0.82
+      },
+      {
+        "beat": 45,
+        "dur": 1,
+        "midi": 62,
+        "velocity": 0.82
+      },
+      {
+        "beat": 46,
+        "dur": 2,
+        "midi": 60,
+        "velocity": 0.82
+      }
+    ],
+    "bass": [
+      {
+        "beat": 0,
+        "dur": 1.8,
+        "midi": 48,
+        "velocity": 0.7
+      },
+      {
+        "beat": 2,
+        "dur": 1.8,
+        "midi": 48,
+        "velocity": 0.62
+      },
+      {
+        "beat": 8,
+        "dur": 1.8,
+        "midi": 41,
+        "velocity": 0.7
+      },
+      {
+        "beat": 10,
+        "dur": 1.8,
+        "midi": 41,
+        "velocity": 0.62
+      },
+      {
+        "beat": 16,
+        "dur": 1.8,
+        "midi": 48,
+        "velocity": 0.7
+      },
+      {
+        "beat": 18,
+        "dur": 1.8,
+        "midi": 48,
+        "velocity": 0.62
+      },
+      {
+        "beat": 24,
+        "dur": 1.8,
+        "midi": 43,
+        "velocity": 0.7
+      },
+      {
+        "beat": 26,
+        "dur": 1.8,
+        "midi": 43,
+        "velocity": 0.62
+      },
+      {
+        "beat": 32,
+        "dur": 1.8,
+        "midi": 48,
+        "velocity": 0.7
+      },
+      {
+        "beat": 34,
+        "dur": 1.8,
+        "midi": 48,
+        "velocity": 0.62
+      },
+      {
+        "beat": 40,
+        "dur": 1.8,
+        "midi": 41,
+        "velocity": 0.7
+      },
+      {
+        "beat": 42,
+        "dur": 1.8,
+        "midi": 41,
+        "velocity": 0.62
+      },
+      {
+        "beat": 44,
+        "dur": 1.8,
+        "midi": 48,
+        "velocity": 0.7
+      },
+      {
+        "beat": 46,
+        "dur": 1.8,
+        "midi": 48,
+        "velocity": 0.62
+      }
+    ],
+    "drums": [
+      {
+        "beat": 0,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 0,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 1,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 1,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 2,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 2,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 3,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 3,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 4,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 4,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 4,
+        "kind": "openhat",
+        "velocity": 0.32
+      },
+      {
+        "beat": 5,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 5,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 6,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 6,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 7,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 7,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 8,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 8,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 9,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 9,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 10,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 10,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 11,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 11,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 12,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 12,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 12,
+        "kind": "openhat",
+        "velocity": 0.32
+      },
+      {
+        "beat": 13,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 13,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 14,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 14,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 15,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 15,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 15.5,
+        "kind": "snare",
+        "velocity": 0.45
+      },
+      {
+        "beat": 16,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 16,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 17,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 17,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 18,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 18,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 19,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 19,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 20,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 20,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 20,
+        "kind": "openhat",
+        "velocity": 0.32
+      },
+      {
+        "beat": 21,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 21,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 22,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 22,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 23,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 23,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 24,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 24,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 25,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 25,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 26,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 26,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 27,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 27,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 28,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 28,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 28,
+        "kind": "openhat",
+        "velocity": 0.32
+      },
+      {
+        "beat": 29,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 29,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 30,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 30,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 31,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 31,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 31.5,
+        "kind": "snare",
+        "velocity": 0.45
+      },
+      {
+        "beat": 32,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 32,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 33,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 33,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 34,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 34,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 35,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 35,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 36,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 36,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 36,
+        "kind": "openhat",
+        "velocity": 0.32
+      },
+      {
+        "beat": 37,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 37,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 38,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 38,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 39,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 39,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 40,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 40,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 41,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 41,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 42,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 42,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 43,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 43,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 44,
+        "kind": "kick",
+        "velocity": 0.95
+      },
+      {
+        "beat": 44,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 44,
+        "kind": "openhat",
+        "velocity": 0.32
+      },
+      {
+        "beat": 45,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 45,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 46,
+        "kind": "kick",
+        "velocity": 0.72
+      },
+      {
+        "beat": 46,
+        "kind": "hat",
+        "velocity": 0.5
+      },
+      {
+        "beat": 47,
+        "kind": "snare",
+        "velocity": 0.8
+      },
+      {
+        "beat": 47,
+        "kind": "hat",
+        "velocity": 0.35
+      },
+      {
+        "beat": 47.5,
+        "kind": "snare",
+        "velocity": 0.45
+      }
+    ],
+    "hum": [
+      {
+        "beat": 0,
+        "dur": 4,
+        "midi": 60,
+        "velocity": 0.28
+      },
+      {
+        "beat": 0,
+        "dur": 4,
+        "midi": 67,
+        "velocity": 0.28
+      },
+      {
+        "beat": 0,
+        "dur": 4,
+        "midi": 64,
+        "velocity": 0.28
+      },
+      {
+        "beat": 8,
+        "dur": 4,
+        "midi": 53,
+        "velocity": 0.28
+      },
+      {
+        "beat": 8,
+        "dur": 4,
+        "midi": 60,
+        "velocity": 0.28
+      },
+      {
+        "beat": 8,
+        "dur": 4,
+        "midi": 57,
+        "velocity": 0.28
+      },
+      {
+        "beat": 16,
+        "dur": 4,
+        "midi": 60,
+        "velocity": 0.28
+      },
+      {
+        "beat": 16,
+        "dur": 4,
+        "midi": 67,
+        "velocity": 0.28
+      },
+      {
+        "beat": 16,
+        "dur": 4,
+        "midi": 64,
+        "velocity": 0.28
+      },
+      {
+        "beat": 24,
+        "dur": 4,
+        "midi": 55,
+        "velocity": 0.28
+      },
+      {
+        "beat": 24,
+        "dur": 4,
+        "midi": 62,
+        "velocity": 0.28
+      },
+      {
+        "beat": 24,
+        "dur": 4,
+        "midi": 59,
+        "velocity": 0.28
+      },
+      {
+        "beat": 32,
+        "dur": 4,
+        "midi": 60,
+        "velocity": 0.28
+      },
+      {
+        "beat": 32,
+        "dur": 4,
+        "midi": 67,
+        "velocity": 0.28
+      },
+      {
+        "beat": 32,
+        "dur": 4,
+        "midi": 64,
+        "velocity": 0.28
+      },
+      {
+        "beat": 40,
+        "dur": 4,
+        "midi": 53,
+        "velocity": 0.28
+      },
+      {
+        "beat": 40,
+        "dur": 4,
+        "midi": 60,
+        "velocity": 0.28
+      },
+      {
+        "beat": 40,
+        "dur": 4,
+        "midi": 57,
+        "velocity": 0.28
+      },
+      {
+        "beat": 44,
+        "dur": 4,
+        "midi": 60,
+        "velocity": 0.28
+      },
+      {
+        "beat": 44,
+        "dur": 4,
+        "midi": 67,
+        "velocity": 0.28
+      },
+      {
+        "beat": 44,
+        "dur": 4,
+        "midi": 64,
+        "velocity": 0.28
+      }
+    ]
+  }
+}

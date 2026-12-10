@@ -57,11 +57,12 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
 
 ## 🪰 What this is
 
-One home for the fruit-fly lab. Five projects, each a self-contained folder with its own `index.html`, all merged here with their original git histories intact.
+One home for the fruit-fly lab. Six projects, each a self-contained folder with its own `index.html`, all merged here with their original git histories intact.
 
 - 🎓 **Fly Academy** — a fly at a desk, taught linear equations → systems → quadratics by trial and error
 - 🏁 **Flycademy** — four cartoon flies, four RL algorithms, one spider that runs and can escape
 - 🪰 **Flyhunt** — a real Drosophila hunts a spookable bug in a warm kitchen, with two compound eyes, live hazards, stamina, rescues and a 720-neuron brain panel
+- 🌀 **Flymaze** — four flies, four sides, one glowing middle: a multi-floor escape tower with a shared REINFORCE policy, compound eyes and saved path maps
 - 🗂️ **Fruit Fly Torture** — the cage notes: experiment index, assets and licence
 - 🎹 **Flymusic** — a cozy 3D studio where five flies learn ukulele, rhythm, chords and songs from zero, with real 720-neuron MaleCNS brains and every take saved
 

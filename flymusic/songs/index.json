@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "songs": [
+    { "id": "twinkle", "file": "twinkle.json", "title": "Twinkle Twinkle", "level": 5, "blurb": "The first tune every fly learns." },
+    { "id": "four-chord", "file": "four-chord.json", "title": "Four-Chord Loop", "level": 4, "blurb": "C · Am · F · G, forever." },
+    { "id": "lofi", "file": "lofi.json", "title": "Rainy Window Lo-fi", "level": 6, "blurb": "Soft chords, brushed drums, one small lamp." }
+  ]
+}
