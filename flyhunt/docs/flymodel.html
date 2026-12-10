@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>FlyModel check</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#101418}canvas{display:block}#hud{position:fixed;left:12px;top:12px;color:#eee;font:12px monospace;background:#000a;padding:10px;border-radius:8px;white-space:pre}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas><div id="hud">loading…</div>
+<script type="module">
+import * as THREE from 'three';
+import { FlyModel } from '../src/fly.js';
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.2;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x101418);
+scene.add(new THREE.HemisphereLight(0xffffff,0x223344,2.2));
+const key=new THREE.DirectionalLight(0xffe0b0,3); key.position.set(4,6,7); scene.add(key);
+const rim=new THREE.DirectionalLight(0x88aaff,2); rim.position.set(-5,3,-6); scene.add(rim);
+const grid=new THREE.GridHelper(4,20,0x335544,0x223333); scene.add(grid);
+const axes=new THREE.AxesHelper(2); scene.add(axes);
+const cam=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,0.01,100);
+cam.layers.enable(1);
+const view=new URLSearchParams(location.search).get('view')||'iso';
+const f=await FlyModel.load(scene);
+f.setVisible(scene,true);
+f.root.position.set(0,0.6,0);
+f.setTransform(new THREE.Vector3(0,0.6,0),0,0,0,5,0,0);
+const box=new THREE.Box3().setFromObject(f.root); const c=box.getCenter(new THREE.Vector3()); const s=box.getSize(new THREE.Vector3());
+document.getElementById('hud').textContent=`FlyModel ${view}\nsize ${s.x.toFixed(2)} ${s.y.toFixed(2)} ${s.z.toFixed(2)}\ncenter ${c.x.toFixed(2)} ${c.y.toFixed(2)} ${c.z.toFixed(2)}\nforward +Z after -90° yaw`;
+const dist=2.2;
+if(view==='front'){cam.position.set(c.x,c.y+0.15,c.z+dist);cam.lookAt(c);}
+if(view==='back'){cam.position.set(c.x,c.y+0.15,c.z-dist);cam.lookAt(c);}
+if(view==='side'){cam.position.set(c.x+dist,c.y+0.15,c.z);cam.lookAt(c);}
+if(view==='top'){cam.position.set(c.x,c.y+dist,c.z+0.001);cam.lookAt(c);}
+if(view==='iso'){cam.position.set(c.x+1.6,c.y+1.1,c.z+1.6);cam.lookAt(c);}
+window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();});
+window.__viewer = { scene, f, renderer, cam };
+renderer.setAnimationLoop(()=>renderer.render(scene,cam));
+</script>
+</body></html>
+

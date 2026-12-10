@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Flyhunt — Kitchen Hunter</title>
+    <meta
+      name="description"
+      content="A realistic Drosophila hunts a spookable bug in a warm 3D kitchen. Compound-eye vision, real MaleCNS neurons, live autopilot training."
+    />
+    <meta name="theme-color" content="#f7f0e2" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <canvas id="stage" aria-label="Flyhunt 3D room"></canvas>
+
+    <div class="hud" id="hud">
+      <header class="topbar">
+        <a class="brand" href="../index.html" title="Back to the lab">
+          <span class="brandMark" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <ellipse cx="20" cy="25" rx="6" ry="8.5" />
+              <circle cx="20" cy="12.5" r="4.4" />
+              <ellipse cx="10.8" cy="20" rx="5.2" ry="2.2" transform="rotate(-25 10.8 20)" opacity=".55" />
+              <ellipse cx="29.2" cy="20" rx="5.2" ry="2.2" transform="rotate(25 29.2 20)" opacity=".55" />
+              <circle cx="18.4" cy="11.9" r="1.15" class="eye" />
+              <circle cx="21.6" cy="11.9" r="1.15" class="eye" />
+            </svg>
+          </span>
+          <span class="brandText">
+            <b>Flyhunt</b>
+            <i>kitchen hunter</i>
+          </span>
+        </a>
+
+        <div class="topStats">
+          <div class="stat"><span>score</span><b id="statScore">0</b></div>
+          <div class="stat"><span>combo</span><b id="statCombo">×1</b></div>
+          <div class="stat"><span>catches</span><b id="statLevel">0</b></div>
+          <div class="stat"><span>escapes</span><b id="statLap">0</b></div>
+        </div>
+
+        <div class="topActions">
+          <button class="pill modePill" id="btnMode" title="Toggle auto / player (Tab)">
+            <i class="dot"></i><span>AUTO</span>
+          </button>
+          <button class="pill iconPill" id="btnCam" title="Camera mode (C)">CAM</button>
+          <button class="pill iconPill" id="btnPip" title="Picture-in-picture (V)">PiP</button>
+          <span class="pill timePill" id="timePill" title="Day / night cycle (N)">☀ day</span>
+          <button class="pill iconPill" id="btnPause" title="Pause (P)">❚❚</button>
+          <button class="pill iconPill" id="btnUnstuck" title="Unstick / rescue fly (U)">↺</button>
+          <button class="pill iconPill" id="btnHelp" title="Help & experiments (H)">?</button>
+          <button class="pill iconPill" id="btnFull" title="Fullscreen (F)">⛶</button>
+        </div>
+      </header>
+
+      <aside class="rail left">
+        <section class="panel mission">
+          <div class="kicker"><span class="liveDot"></span> hunt status</div>
+          <div class="nextPortal">
+            <span class="portalNo" id="nextNo">00</span>
+            <div>
+              <h2 id="nextName">no escapes yet</h2>
+              <p id="nextSub">the bug is settling in · 0 u</p>
+            </div>
+          </div>
+          <div class="route" id="routeChips" hidden></div>
+          <div class="progress" hidden><i id="routeFill"></i></div>
+          <div class="missionFoot">
+            <span>catches <b id="lapNo">0</b></span>
+            <span>escapes <b id="gateNo">0</b></span>
+            <span id="routeState">hunt live</span>
+          </div>
+        </section>
+
+        <section class="panel preyPanel">
+          <div class="panelHead">
+            <div class="kicker"><span class="liveDot coral"></span> prey</div>
+            <span class="tag" id="bugVariant">fat bug</span>
+          </div>
+          <div class="preyName">
+            <span class="bugDot" id="bugDot"></span>
+            <div>
+              <h3 id="bugState">land and sit</h3>
+              <p id="bugPerch">on the fruit bowl</p>
+            </div>
+          </div>
+          <div class="meters">
+            <div class="meterRow"><span>distance</span><b id="bugDist">—</b></div>
+            <div class="meterRow"><span>spook</span><div class="meter"><i id="spookFill"></i></div></div>
+            <div class="meterRow"><span>looming</span><div class="meter loom"><i id="loomFill"></i></div></div>
+          </div>
+          <p class="hint" id="bugHint">a slow sneak gets closer than a fast dash.</p>
+        </section>
+
+        <section class="panel vitals">
+          <div class="panelHead">
+            <div class="kicker"><span class="liveDot amber"></span> fly vitals</div>
+            <span class="tag" id="flightState">cruise</span>
+          </div>
+          <div class="stamina">
+            <div class="staminaHead"><span>stamina</span><b id="staminaNo">100</b></div>
+            <div class="meter big"><i id="staminaFill"></i></div>
+          </div>
+          <div class="vitalGrid">
+            <div><b id="vSpeed">0.0</b><span>u/s</span></div>
+            <div><b id="vAlt">0.0</b><span>altitude</span></div>
+            <div><b id="vWing">0</b><span>wing Hz</span></div>
+            <div><b id="vTurn">0.0</b><span>turn rad/s</span></div>
+          </div>
+          <div class="windRow">
+            <span>wind</span>
+            <div class="windBar"><i id="windFill"></i></div>
+            <b id="windNo">0.7</b>
+          </div>
+        </section>
+      </aside>
+
+      <aside class="rail right">
+        <section class="visionCard" id="visionCard">
+          <div class="visionHead">
+            <div>
+              <span class="kicker"><span class="liveDot teal"></span> compound eyes</span>
+              <h3>two eyes · <b id="lensNo">700</b> lenses each</h3>
+            </div>
+            <button class="miniBtn" id="btnFlow" title="Toggle optical flow (O)">flow on</button>
+          </div>
+          <div class="eyeRow">
+            <div class="eyeBox" id="eyeL">
+              <canvas class="flowCanvas" id="flowL"></canvas>
+              <span class="eyeTag">L</span>
+              <span class="eyeCaption">LEFT EYE · 118°</span>
+            </div>
+            <div class="eyeBox" id="eyeR">
+              <canvas class="flowCanvas" id="flowR"></canvas>
+              <span class="eyeTag">R</span>
+              <span class="eyeCaption">RIGHT EYE · 118°</span>
+            </div>
+          </div>
+          <div class="retinaWrap">
+            <canvas id="retina" width="160" height="160"></canvas>
+            <div class="retinaMeta">
+              <b>4 × 4 retina</b>
+              <span>the 16 cells that feed the brain</span>
+              <em id="retinaNote">no target in view</em>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel brainCard">
+          <div class="panelHead">
+            <div class="kicker"><span class="liveDot blue"></span> live brain</div>
+            <span class="tag" id="brainHz">0 Hz</span>
+          </div>
+          <canvas id="brain" width="360" height="200"></canvas>
+          <div class="brainFoot"><span>720 real neurons</span><span>19,512 synapses</span></div>
+        </section>
+
+        <section class="panel trainCard">
+          <div class="panelHead">
+            <div class="kicker"><span class="liveDot purple"></span> autopilot training</div>
+            <span class="tag" id="trainGen">gen 0</span>
+          </div>
+          <canvas id="curve" width="360" height="110"></canvas>
+          <div class="trainFoot">
+            <span>ES · <b id="trainCatch">0%</b> catch</span>
+            <span>best <b id="trainBest">0</b></span>
+            <span id="trainState">warming up</span>
+            <span><button class="miniBtn" id="btnSaveGraph" title="Download the learning curve">save graph</button></span>
+          </div>
+        </section>
+      </aside>
+
+      <section class="mapCard">
+        <div class="mapHead"><span>map</span><b>the kitchen</b><em id="mapZone">fruit bowl</em></div>
+        <canvas id="map" width="260" height="210"></canvas>
+        <div class="mapLegend">
+          <span><i class="dot teal"></i>hiding spot</span>
+          <span><i class="dot green"></i>bug</span>
+          <span><i class="dot amber"></i>fly</span>
+        </div>
+      </section>
+
+      <section class="panel dashCard">
+        <div class="dashHead">
+          <div class="kicker"><span class="liveDot amber"></span> flight recorder</div>
+          <span class="tag" id="autoTag">auto</span>
+        </div>
+        <div class="dashGrid">
+          <div><span>speed</span><b id="dSpeed">0.0</b></div>
+          <div><span>max</span><b id="dMax">0.0</b></div>
+          <div><span>dist</span><b id="dDist">0</b></div>
+          <div><span>hits</span><b id="dHits">0</b></div>
+        </div>
+        <div class="decisions">
+          <div class="decision" id="decisionMain">auto-pilot · launch</div>
+          <div class="decision dim" id="decisionSub">retina 0/16 · smell —</div>
+        </div>
+        <div class="log" id="log"></div>
+      </section>
+
+      <footer class="bottomBar">
+        <div class="controlsHint">
+          <span><kbd>W</kbd><kbd>S</kbd> forward / back</span>
+          <span><kbd>A</kbd><kbd>D</kbd> strafe</span>
+          <span><kbd>mouse</kbd> look</span>
+          <span><kbd>Shift</kbd> boost</span>
+          <span><kbd>Tab</kbd> auto/player</span>
+          <span><kbd>C</kbd> camera</span>
+          <span><kbd>V</kbd> eyes</span>
+          <span><kbd>U</kbd> unstuck</span>
+          <span><kbd>H</kbd> help</span>
+        </div>
+        <div class="modeSwitch">
+          <button class="miniBtn" id="btnPlayer" data-mode="player">play</button>
+          <button class="miniBtn active" id="btnAuto" data-mode="auto">auto</button>
+        </div>
+      </footer>
+
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+
+      <div class="boot" id="boot">
+        <div class="bootInner">
+          <div class="bootMark" aria-hidden="true">
+            <svg viewBox="0 0 80 80">
+              <ellipse cx="40" cy="50" rx="11" ry="17" />
+              <circle cx="40" cy="25" r="8.5" />
+              <ellipse cx="21" cy="39" rx="11" ry="4.2" transform="rotate(-25 21 39)" opacity=".5" />
+              <ellipse cx="59" cy="39" rx="11" ry="4.2" transform="rotate(25 59 39)" opacity=".5" />
+              <circle cx="36.5" cy="23.5" r="2.1" class="eye" />
+              <circle cx="43.5" cy="23.5" r="2.1" class="eye" />
+            </svg>
+          </div>
+          <p class="bootKicker">drosophila · compound vision · 720 real neurons</p>
+          <h1>Flyhunt<br /><em>Kitchen Hunter</em></h1>
+          <p class="bootLede">
+            A real fruit-fly model hunts a spooky little bug around a warm kitchen.
+            It sees the room through two 700-lens compound eyes, follows the smell of
+            the bug, remembers its favourite hiding spots, and learns to sneak close
+            without startling it.
+          </p>
+          <div class="bootRow">
+            <button class="btn solid" id="btnStart">Start the hunt <span>→</span></button>
+            <button class="btn ghost" id="btnWatch">Watch the fly <span>▶</span></button>
+          </div>
+          <div class="bootStats">
+            <div><b>2</b><span>eye renders</span></div>
+            <div><b>720</b><span>real neurons</span></div>
+            <div><b>3</b><span>bug variants</span></div>
+            <div><b>8</b><span>hiding spots</span></div>
+          </div>
+          <p class="bootFine">No build step · three.js r180 · MaleCNS v1.0 · CC-BY data</p>
+          <div class="bootLoader" id="bootLoader"><i></i><span>loading the fly</span></div>
+        </div>
+      </div>
+
+      <div class="modal" id="modal" hidden>
+        <div class="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <button class="modalClose" id="btnModalClose" aria-label="Close">×</button>
+          <p class="kicker">flight manual</p>
+          <h2 id="modalTitle">FLYHUNT</h2>
+          <div class="modalGrid">
+            <div>
+              <h3>the loop</h3>
+              <p>The bug hops between hiding spots, sits for a while, then moves on. It bolts when you get too close too fast — slow down and come in low to grab it. Every clean getaway adds to the escape counter.</p>
+              <h3>controls</h3>
+              <ul>
+                <li><kbd>W</kbd> forward · <kbd>S</kbd> back · <kbd>A</kbd> left · <kbd>D</kbd> right</li>
+                <li><kbd>mouse</kbd> / arrows look · <kbd>Q</kbd><kbd>E</kbd> roll</li>
+                <li><kbd>Shift</kbd> boost · <kbd>U</kbd> rescue · <kbd>N</kbd> day/night</li>
+                <li><kbd>Tab</kbd> auto / player · <kbd>C</kbd> camera · <kbd>V</kbd> eye PiP</li>
+                <li><kbd>O</kbd> flow overlay · <kbd>H</kbd> this panel · <kbd>P</kbd> pause</li>
+              </ul>
+            </div>
+            <div>
+              <h3>experiments</h3>
+              <label class="check"><input type="checkbox" id="expBlindL" /> blind left eye</label>
+              <label class="check"><input type="checkbox" id="expBlindR" /> blind right eye</label>
+              <label class="check"><input type="checkbox" id="expWing" /> wing damage (−35% thrust)</label>
+              <label class="check"><input type="checkbox" id="expWind" checked /> wind gusts</label>
+              <label class="check"><input type="checkbox" id="expSmell" checked /> odour trail visible</label>
+              <label class="check"><input type="checkbox" id="expClips" /> record catch clips (can stutter)</label>
+              <h3>modes</h3>
+              <div class="modalBtns">
+                <button class="miniBtn" id="btnSaveGraph2">save learning graph</button>
+                <button class="miniBtn" id="btnReset">reset run</button>
+              </div>
+              <p class="fine">One fly, two rear wings. The fly and bug collide physically: a slow touch is a catch, a fast touch is a bump and a spook. If the fly wedges itself anywhere, press U or use the ↺ button.</p>
+            </div>
+          </div>
+          <div class="clips" id="clips"></div>
+        </div>
+      </div>
+
+      <div class="pauseCard" id="pauseCard" hidden>
+        <p class="kicker">paused</p>
+        <h2>the room is holding its breath</h2>
+        <button class="btn solid" id="btnResume">Resume <span>→</span></button>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

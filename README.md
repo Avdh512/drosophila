@@ -57,11 +57,13 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
 
 ## 🪰 What this is
 
-One home for the fruit-fly lab. Three projects, each a self-contained folder with its own `index.html`, all merged here with their original git histories intact.
+One home for the fruit-fly lab. Five projects, each a self-contained folder with its own `index.html`, all merged here with their original git histories intact.
 
 - 🎓 **Fly Academy** — a fly at a desk, taught linear equations → systems → quadratics by trial and error
 - 🏁 **Flycademy** — four cartoon flies, four RL algorithms, one spider that runs and can escape
+- 🪰 **Flyhunt** — a real Drosophila hunts a spookable bug in a warm kitchen, with two compound eyes, live hazards, stamina, rescues and a 720-neuron brain panel
 - 🗂️ **Fruit Fly Torture** — the cage notes: experiment index, assets and licence
+- 🎹 **Flymusic** — a cozy 3D studio where five flies learn ukulele, rhythm, chords and songs from zero, with real 720-neuron MaleCNS brains and every take saved
 
 Everything runs in the browser. Nothing needs `npm install`, a bundler or a server-side brain.
 
@@ -72,6 +74,8 @@ Everything runs in the browser. Nothing needs `npm install`, a bundler or a serv
 | 🔬 | **The hub** | The lab front door — pick a specimen | [Open](https://avdh512.github.io/drosophila/) |
 | 🎓 | **Fly Academy** | One fly, one desk, one curriculum. Watch the reward curve climb, then ask her a question. | [Play](https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/) |
 | 🏁 | **Flycademy** | Four containers, four learners, a live spider. First to three catches takes the match. | [Watch](https://avdh512.github.io/drosophila/flycademy/) · [Mirror](https://flycademy.surge.sh) |
+| 🪰 | **Flyhunt** | A real Drosophila hunts a spookable bug in a warm kitchen. Catch it, dodge the fan, learn to sneak. | [Play](https://avdh512.github.io/drosophila/flyhunt/) |
+| 🎹 | **Flymusic** | Five flies learn ukulele, rhythm, chords and songs in a cozy studio; real connectome brains, live DAW monitors, saved originals | [Play](https://avdh512.github.io/drosophila/flymusic/) |
 | 🗂️ | **Fruit Fly Torture** | The experiment index and cage notes | [Read](fruit-fly-torture/) |
 
 ## ⚖️ The three projects at a glance
