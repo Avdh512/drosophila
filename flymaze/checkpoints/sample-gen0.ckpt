@@ -1,0 +1,22 @@
+{
+  "format": "flymaze.ckpt",
+  "version": 1,
+  "name": "gen_0",
+  "savedAt": "2026-12-10T00:00:00.000Z",
+  "meta": {
+    "generation": 0,
+    "episode": 4,
+    "reason": "sample",
+    "mode": "rl",
+    "note": "Tracked format example; not a live checkpoint."
+  },
+  "checksum": "sample",
+  "payload": {
+    "format": "flymaze.game/1",
+    "mazeSeed": 1207,
+    "flies": 4,
+    "levels": 6,
+    "hub": [4, 4, 0],
+    "starts": [[1, 1, 0], [7, 1, 0], [1, 7, 0], [7, 7, 0]]
+  }
+}

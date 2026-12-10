@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Flymaze — Escape the Maze</title>
+    <meta
+      name="description"
+      content="A bold 3D maze for four fruit flies. One shared reinforcement-learning policy, real compound eyes, and a saved map of every escape path."
+    />
+    <meta name="theme-color" content="#fbea5a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='7' fill='%23161616'/%3E%3Ccircle cx='16' cy='9' r='4' fill='%23d12a22'/%3E%3Cellipse cx='8' cy='15' rx='5' ry='3' fill='%233797e7' opacity='.85'/%3E%3Cellipse cx='24' cy='15' rx='5' ry='3' fill='%233797e7' opacity='.85'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="app">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Flymaze home">
+          <span class="brandFly" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><ellipse cx="24" cy="29" rx="7" ry="10" fill="currentColor"/><circle cx="24" cy="16" r="5.4" fill="currentColor"/><ellipse cx="13" cy="24" rx="7" ry="4" transform="rotate(-28 13 24)" fill="currentColor" opacity=".38"/><ellipse cx="35" cy="24" rx="7" ry="4" transform="rotate(28 35 24)" fill="currentColor" opacity=".38"/><circle cx="22.2" cy="15.2" r="1.5" fill="#fbea5a"/><circle cx="25.8" cy="15.2" r="1.5" fill="#fbea5a"/></svg>
+          </span>
+          <span class="brandText"><b>Flymaze</b><small>escape the tower</small></span>
+        </a>
+        <nav class="navpills" aria-label="Sections">
+          <a href="#maze" class="navpill active">Maze</a>
+          <a href="#colony" class="navpill">Colony</a>
+          <a href="#files" class="navpill">Files</a>
+          <a href="#how" class="navpill">How it learns</a>
+        </nav>
+        <div class="topstats">
+          <span class="statpill"><small>floor</small><b id="topGen">0</b></span>
+          <span class="statpill"><small>escaped</small><b id="topEsc">0</b></span>
+          <button class="iconbtn" data-action="togglePause" title="Pause / resume (Space)" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+          <button class="avatarBtn" data-action="scroll" data-target="#controls" title="Run controls">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="19" r="6" fill="#161616"/><circle cx="16" cy="10.4" r="3.6" fill="#d12a22"/><ellipse cx="9" cy="15" rx="4.4" ry="2.6" transform="rotate(-25 9 15)" fill="#3797e7"/><ellipse cx="23" cy="15" rx="4.4" ry="2.6" transform="rotate(25 23 15)" fill="#3797e7"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero" id="maze">
+          <div class="heroCopy">
+            <p class="kicker"><span class="kickerMark">&#10033;</span> four flies &middot; one shared policy</p>
+            <h1>Escape the tower,<br /><em>one small wing</em><br />at a time.</h1>
+            <p class="lede">
+              Four flies wake up on the bottom floor from four different sides. Reach the middle first,
+              then climb. They learn with reinforcement learning, sense through compound eyes, and leave
+              a pheromone memory behind for the next run. Only one floor is on screen at a time.
+            </p>
+            <div class="heroBtns">
+              <button class="btn solid" data-action="togglePause" id="btnHeroPause">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 5v10M13.5 5v10"/></svg>
+                Pause the run
+              </button>
+              <button class="btn ghost" data-action="newSeed">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 0 8H8M7 4 4 7l3 3"/></svg>
+                New seed
+              </button>
+            </div>
+            <ul class="heroPoints">
+              <li><span class="hpIcon">1</span><span><b>One floor at a time</b><small>shafts, vents, tunnels &amp; open towers</small></span></li>
+              <li><span class="hpIcon">2</span><span><b>Real reinforcement learning</b><small>one shared REINFORCE policy</small></span></li>
+              <li><span class="hpIcon">3</span><span><b>Saved flight paths</b><small>the map remembers the way out</small></span></li>
+            </ul>
+            <div class="heroStats">
+              <div><small>floor</small><b id="heroGen">1</b></div>
+              <div><small>escaped</small><b id="heroEscaped">0</b></div>
+              <div><small>best time</small><b id="heroBest">&mdash;</b></div>
+              <div><small>success</small><b id="heroRate">0%</b></div>
+            </div>
+          </div>
+
+          <div class="stageCard">
+            <canvas id="stage" aria-label="3D maze with flies"></canvas>
+            <div class="stageTop">
+              <span class="chip live"><i></i>live sim</span>
+              <span class="chip" id="chipSeed">seed 20261210</span>
+              <span class="chip" id="chipMode">reinforcement learning</span>
+              <span class="chip" id="chipGoal">gather at the middle</span>
+            </div>
+            <div class="stageLevel">
+              <span id="stageLevel">floor 1 / 10</span>
+              <span id="stageFly">following fly 01</span>
+            </div>
+            <div class="stageHint" id="stageHint">click a fly to inspect it &middot; drag to orbit &middot; wheel to zoom</div>
+            <div class="stageBottom">
+              <div class="viewChips" role="group" aria-label="Camera">
+                <button class="viewChip active" data-camera="follow" title="Follow cam">follow</button>
+                <button class="viewChip" data-camera="free" title="Free fly">free</button>
+                <button class="viewChip" data-camera="top" title="Top-down cutaway">top</button>
+                <button class="viewChip" data-camera="first" title="First-person fly-eye">fly-eye</button>
+              </div>
+              <div class="stageTools">
+                <button class="tool" data-action="zoomOut" aria-label="Zoom out">&minus;</button>
+                <button class="tool" data-action="zoomIn" aria-label="Zoom in">+</button>
+                <button class="tool speedTool" data-action="cycleSpeed" id="stageSpeed" title="Simulation speed">1&times;</button>
+                <button class="tool" data-action="togglePause" id="stagePause" title="Pause">&#10074;&#10074;</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sideStack">
+            <section class="card moodCard">
+              <header class="cardHead"><span>Today's run</span><span class="dotpill" id="sideModePill">reinforcement learning</span></header>
+              <div class="moodRow">
+                <span class="moodIcon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><path d="M24 40c-8-6-14-11-14-19a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 8-6 13-14 19Z" fill="#d12a22" opacity=".85"/><circle cx="19" cy="18" r="2" fill="#fefefe"/><circle cx="29" cy="18" r="2" fill="#fefefe"/><path d="M20 24c2 2 6 2 8 0" stroke="#fefefe" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+                </span>
+                <div><b id="sideModeName">Learning the tower</b><span id="sideModeNote">generation 0 &middot; four curious flies</span></div>
+              </div>
+              <div class="miniStats">
+                <div><small>alive</small><b id="sideAlive">4</b></div>
+                <div><small>crashes</small><b id="sideCrashes">0</b></div>
+                <div><small>gen time</small><b id="sideTime">0s</b></div>
+              </div>
+            </section>
+
+            <section class="card escapeCard">
+              <header class="cardHead"><span>Escapees</span><span class="softPill">this generation</span></header>
+              <div class="bigNumber"><b id="sideEscaped">0</b><span>of <b id="sidePop">4</b> made it out</span></div>
+              <div class="progressLine"><i id="escapeBar"></i></div>
+              <div class="miniStats two">
+                <div><small>best time</small><b id="sideBest">&mdash;</b></div>
+                <div><small>avg time</small><b id="sideAvg">&mdash;</b></div>
+              </div>
+            </section>
+
+            <section class="card ledgerCard">
+              <header class="cardHead"><span>Recent escapes</span><span class="softPill">live</span></header>
+              <ul id="recentList" class="recentList">
+                <li class="empty">waiting for the first fly&hellip;</li>
+              </ul>
+            </section>
+          </aside>
+        </section>
+
+        <section class="presetRow" aria-label="Maze presets">
+          <article class="presetIntro">
+            <p class="kicker small"><span class="kickerMark">&#10033;</span> pick a home</p>
+            <h2>Tall mazes<br />that keep going.</h2>
+            <p>Four hand-tuned towers. One floor is drawn at a time; every floor above is still real. Pick the soft start or climb the vent stack.</p>
+          </article>
+          <button class="presetCard active" data-preset="training">
+            <span class="presetArt sage" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="36" rx="8" fill="#dff0d8"/><path d="M18 22h12v8H18zM36 22h10v20H36zM18 36h12v6H18z" fill="#2d8a3e"/><circle cx="46" cy="46" r="4" fill="#fbea5a"/></svg></span>
+            <b>Training Box</b>
+            <span>9 &times; 9 &middot; 6 floors &middot; gentle</span>
+            <i class="badgeNew">default</i>
+          </button>
+          <button class="presetCard" data-preset="warehouse">
+            <span class="presetArt blush" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="40" rx="8" fill="#ffd9d4"/><path d="M16 20h10v10H16zM31 20h8v22h-8zM44 20h6v10h-6zM16 36h10v10H16z" fill="#d12a22"/><path d="M8 46h48" stroke="#161616" stroke-width="3"/></svg></span>
+            <b>The Warehouse</b>
+            <span>13 &times; 13 &middot; 10 floors &middot; classic</span>
+            <i class="badgeNew">classic</i>
+          </button>
+          <button class="presetCard" data-preset="cabinet">
+            <span class="presetArt butter" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="44" rx="8" fill="#ffe9a8"/><path d="M18 18h28M18 26h28M18 34h28M18 42h28" stroke="#7a4a26" stroke-width="3"/><path d="M26 14v36M42 14v36" stroke="#7a4a26" stroke-width="2" opacity=".6"/></svg></span>
+            <b>The Cabinet</b>
+            <span>15 &times; 15 &middot; 12 floors &middot; shelves</span>
+            <i class="badgeNew">hard</i>
+          </button>
+          <button class="presetCard" data-preset="the-vent">
+            <span class="presetArt cool" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="48" rx="9" fill="#d9eaff"/><circle cx="32" cy="28" r="12" fill="none" stroke="#1c55c4" stroke-width="3"/><circle cx="32" cy="28" r="4" fill="#1c55c4"/><path d="M32 16v24M20 28h24" stroke="#1c55c4" stroke-width="2.4"/><rect x="26" y="48" width="12" height="4" rx="2" fill="#1c55c4"/></svg></span>
+            <b>The Vent</b>
+            <span>17 &times; 17 &middot; 14 floors &middot; vertical</span>
+            <i class="badgeNew">brutal</i>
+          </button>
+          <article class="experimentCard">
+            <p class="kicker small">experiment</p>
+            <h3>Change one thing.</h3>
+            <p>Compare success rates when a fly loses an eye, a wing, or its sense of smell.</p>
+            <div class="toggleStack">
+              <label class="switch"><input type="checkbox" data-exp="blindLeftEye" /><span></span><b>blind left eye</b></label>
+              <label class="switch"><input type="checkbox" data-exp="weakWings" /><span></span><b>weak wings</b></label>
+              <label class="switch"><input type="checkbox" data-exp="smell" checked /><span></span><b>smell</b></label>
+              <label class="switch"><input type="checkbox" data-exp="pheromone" checked /><span></span><b>pheromone memory</b></label>
+              <label class="switch"><input type="checkbox" id="persistMemory" checked /><span></span><b>remember across runs</b></label>
+            </div>
+          </article>
+        </section>
+
+        <section class="panelGrid" id="colony" aria-label="Colony dashboard">
+          <section class="card mapCard">
+            <header class="cardHead">
+              <span>Maze map</span>
+              <div class="headTools">
+                <button class="softPill toggle" data-action="toggleHeat" id="btnHeat">heat map</button>
+                <button class="softPill toggle" data-action="toggleCeilings" id="btnXray">x-ray</button>
+              </div>
+            </header>
+            <div class="mapWrap">
+              <canvas id="minimap" width="500" height="500"></canvas>
+              <div class="mapBadge" id="mapFloorBadge">floor 1</div>
+            </div>
+            <div class="levelTabs" id="levelTabs"></div>
+            <div class="mapLegend">
+              <span><i class="dot sage"></i>fly</span>
+              <span><i class="dot gold"></i>you</span>
+              <span><i class="dot mint"></i>exit</span>
+              <span><i class="dot rose"></i>danger</span>
+              <span><i class="dot sky"></i>shaft</span>
+            </div>
+            <p class="fine">The selected fly&rsquo;s flight path is highlighted in its colour. Only one floor is rendered at a time.</p>
+          </section>
+
+          <section class="card progressCard">
+            <header class="cardHead"><span>Learning curve</span><span class="softPill" id="curveMode">shared REINFORCE</span></header>
+            <div class="curveWrap"><canvas id="curve" width="720" height="260"></canvas></div>
+            <div class="curveLegend">
+              <span><i class="line best"></i>best fitness</span>
+              <span><i class="line avg"></i>average</span>
+              <span><i class="line rate"></i>success</span>
+            </div>
+            <div class="statGrid">
+              <div><small>floor</small><b id="statGen">0</b></div>
+              <div><small>alive</small><b id="statAlive">4</b></div>
+              <div><small>escaped</small><b id="statEscaped">0</b></div>
+              <div><small>best fitness</small><b id="statBestFit">0</b></div>
+              <div><small>best time</small><b id="statBestTime">&mdash;</b></div>
+              <div><small>avg time</small><b id="statAvgTime">&mdash;</b></div>
+            </div>
+          </section>
+
+          <section class="card eyeCard">
+            <header class="cardHead"><span>Compound eye</span><span class="softPill" id="eyeFlyLabel">fly 01</span></header>
+            <div class="eyeWrap">
+              <canvas id="eye" width="64" height="32"></canvas>
+              <canvas id="eyeHex" width="440" height="220"></canvas>
+              <span class="eyeTag left">left</span>
+              <span class="eyeTag right">right</span>
+            </div>
+            <div class="eyeMeta">
+              <div><small>looming</small><b id="eyeLoom">0.00</b></div>
+              <div><small>wall</small><b id="eyeWall">&mdash;</b></div>
+              <div><small>32&times;32 per eye</small><b id="eyeHz">15 Hz</b></div>
+            </div>
+            <p class="fine">Only the followed fly gets the true compound-eye render. Every fly senses with 12 depth rays.</p>
+          </section>
+
+          <section class="card inspectCard">
+            <header class="cardHead"><span>Inspector</span><span class="softPill" id="inspectFlyLabel">fly 01</span></header>
+            <div class="inspectTop">
+              <div class="flyAvatar" id="inspectAvatar">1</div>
+              <div class="inspectName">
+                <b id="inspectName">Fly 01</b>
+                <span id="inspectStatus">flying &middot; floor 1</span>
+              </div>
+              <div class="inspectActions">
+                <button class="miniBtn" data-action="followSelected">follow</button>
+                <button class="miniBtn" data-action="possessSelected" id="btnPossess">play</button>
+              </div>
+            </div>
+            <div class="geneBars" id="geneBars"></div>
+            <div class="decision">
+              <div class="decisionHead"><span>current decision</span><b id="decisionSource">policy</b></div>
+              <div class="decisionBars" id="decisionBars"></div>
+            </div>
+            <div class="inspectStats">
+              <div><small>fitness</small><b id="inspectFitness">0</b></div>
+              <div><small>progress</small><b id="inspectProgress">0</b></div>
+              <div><small>crashes</small><b id="inspectCrashes">0</b></div>
+              <div><small>stuck</small><b id="inspectStuck">0s</b></div>
+            </div>
+          </section>
+
+          <section class="card brainCard">
+            <header class="cardHead"><span>Tiny brain</span><span class="softPill" id="brainMode">shared REINFORCE</span></header>
+            <canvas id="brain" width="720" height="270"></canvas>
+            <div class="brainLegend">
+              <span><i class="dot sage"></i>retina</span>
+              <span><i class="dot blush"></i>smell</span>
+              <span><i class="dot butter"></i>memory</span>
+              <span><i class="dot cool"></i>action</span>
+            </div>
+            <p class="fine" id="brainNote">25 senses &rarr; 8 hidden &rarr; 4 actions. One shared REINFORCE policy is used by every fly; the strongest weights glow.</p>
+          </section>
+
+          <section class="card controlsCard" id="controls">
+            <header class="cardHead"><span>Run controls</span><span class="softPill" id="speedLabel">1&times;</span></header>
+            <div class="controlGroup">
+              <label>speed</label>
+              <div class="segmented" id="speedButtons">
+                <button data-speed="0" class="active">1&times;</button>
+                <button data-speed="1">2&times;</button>
+                <button data-speed="2">5&times;</button>
+                <button data-speed="3">10&times;</button>
+              </div>
+            </div>
+            <div class="controlGroup">
+              <label>learning</label>
+              <div class="segmented" id="modeButtons">
+                <button data-mode="evolution">evolution</button>
+                <button data-mode="rl" class="active">reinforcement</button>
+              </div>
+            </div>
+            <div class="controlGroup">
+              <label>wind</label>
+              <input type="range" id="windRange" min="0" max="2" step="0.1" value="1" />
+              <span class="rangeVal" id="windVal">1.0&times;</span>
+            </div>
+            <div class="controlGroup">
+              <label>flies</label>
+              <input type="range" id="flyRange" min="1" max="100" step="1" value="4" />
+              <span class="rangeVal" id="flyVal">4</span>
+            </div>
+            <div class="controlRow">
+              <button class="btn tiny solid" data-action="nextGen">Next generation</button>
+              <button class="btn tiny ghost" data-action="replayBest">Watch best escape</button>
+            </div>
+            <div class="controlRow">
+              <button class="btn tiny ghost" data-action="daily">Daily seed</button>
+              <button class="btn tiny ghost" data-action="savePath">Save path map</button>
+            </div>
+            <div class="controlRow">
+              <button class="btn tiny ghost" data-action="saveNow">Save now</button>
+              <button class="btn tiny ghost danger" data-action="resetBeginner">Reset to beginner</button>
+            </div>
+            <p class="fine" id="runNote">Checkpoints save every 50 episodes and every generation. Ctrl+S saves now.</p>
+          </section>
+
+          <section class="card filesCard" id="files">
+            <header class="cardHead">
+              <span>Saved worlds</span>
+              <div class="headTools">
+                <button class="softPill toggle" data-action="refreshFiles">refresh</button>
+              </div>
+            </header>
+            <div class="fileTabs">
+              <button class="active" data-filetab="checkpoints">checkpoints</button>
+              <button data-filetab="outputs">paths &amp; outputs</button>
+            </div>
+            <div class="fileList" id="fileList"><p class="fine">checking IndexedDB&hellip;</p></div>
+            <p class="fine" id="storageNote">Checkpoints live in IndexedDB. Path maps and stats live in the browser file system and can be downloaded.</p>
+          </section>
+
+          <section class="card leaderboardCard">
+            <header class="cardHead"><span>Fastest escapes</span><span class="softPill" id="dailyKey">today</span></header>
+            <ol id="leaderboard" class="leaderboard"><li class="empty">no records yet</li></ol>
+            <p class="fine">The daily challenge uses the date as its seed. Everyone gets the same tower.</p>
+          </section>
+
+          <section class="card howCard" id="how">
+            <p class="kicker small"><span class="kickerMark">&#10033;</span> how it learns</p>
+            <h2>No map. No shortcuts.<br />Just senses and generations.</h2>
+            <div class="howGrid">
+              <article><span>01</span><h3>Gather</h3><p>All four start on the same floor, one at each side, and learn to find the central beacon. Reaching the middle pays a one-time reward and unlocks the exit odour.</p></article>
+              <article><span>02</span><h3>Climb</h3><p>12 depth rays, an odour gradient and a looming reflex feed a 25 &rarr; 8 &rarr; 4 network. One REINFORCE policy is shared by all four flies; evolution stays as a switch.</p></article>
+              <article><span>03</span><h3>Remember</h3><p>Dead ends get a pheromone mark. Checkpoints keep the policy, optimizer and danger map, and the same memory can be loaded on the next run.</p></article>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="siteFoot">
+        <div>
+          <b>Flymaze</b>
+          <span>a static, no-build three.js game on top of the drosophila lab.</span>
+        </div>
+        <div class="footLinks">
+          <a href="../index.html">the lab</a>
+          <a href="../flycademy/index.html">flycademy</a>
+          <a href="README.md">readme</a>
+          <a href="PLAN.md">plan</a>
+          <a href="ASSETS.md">assets</a>
+        </div>
+      </footer>
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <div id="boot" class="boot">
+      <div class="bootInner">
+        <span class="bootFly">&#129714;</span>
+        <b>Waking the colony&hellip;</b>
+        <small id="bootNote">building the maze</small>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

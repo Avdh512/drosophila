@@ -1,0 +1,9 @@
+# live browser/Node checkpoints and large generated outputs
+checkpoints/*.ckpt
+!checkpoints/sample-gen0.ckpt
+paths/
+runs/
+memory/
+outputs/
+*.tmp
+fps-test.html
