@@ -88,6 +88,14 @@ export function makeCheckpointEnvelope(name, payload, meta = {}) {
 }
 
 export async function apiAvailable() {
+  // The save API only exists on the optional local Node server. Avoid a noisy
+  // 404 on GitHub Pages / Surge / file://.
+  try {
+    const host = location.hostname;
+    if (!(host === 'localhost' || host === '127.0.0.1' || host === '::1')) return false;
+  } catch {
+    return false;
+  }
   try {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 900);
