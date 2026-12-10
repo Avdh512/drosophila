@@ -10,6 +10,8 @@ Built as a self-contained folder inside the
 existing three.js stack, fonts, MaleCNS data and the realistic
 `drosophila.glb` mesh.
 
+**Live:** [avdh512.github.io/drosophila/flyhunt](https://avdh512.github.io/drosophila/flyhunt/)
+
 <p align="center">
   <img src="assets/hero.jpg" width="820" alt="A fruit fly with visible wings hovering over the fruit bowl, with two compound-eye views and a map" />
 </p>

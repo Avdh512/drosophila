@@ -114,13 +114,19 @@ python -m http.server 8000
 # http://localhost:8000/flyhunt/
 ```
 
+**Live on GitHub Pages:**
+`https://avdh512.github.io/drosophila/flyhunt/`
+
+The push to `main` triggered the `Deploy Pages` workflow successfully
+(commit `6e926f7`).
+
+Surge deploy is ready but this agent has no Surge credentials:
+
 ```bash
 cd flyhunt
+npx surge login          # one-time on your machine
 npx surge . flyhunt.surge.sh
 ```
 
-GitHub Pages workflow publishes `main`; URL:
-`https://avdh512.github.io/drosophila/flyhunt/`.
-
-Push/deploy credentials are environmental. If the local agents are not
-authenticated, the commands above are the exact hand-off.
+`npx surge whoami` currently returns `Not Authenticated`; once logged in (or
+with `SURGE_TOKEN` set) the folder is self-contained and deploys unchanged.
