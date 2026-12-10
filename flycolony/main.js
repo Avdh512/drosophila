@@ -4,7 +4,7 @@
 
 import { resolveConfig, stageByKey } from './config.js';
 import { Simulation } from './sim/sim.js';
-import { createStore } from './sim/persist.js';
+import { createStore, verifyEnvelope } from './sim/persist.js';
 import { ColonyViewer } from './viewer/scene.js';
 import { HUD } from './ui/hud.js';
 import { randomSeed } from '../flycore/rng.js';
@@ -60,6 +60,17 @@ async function boot() {
   if (!fresh && cfg.persistence.autoResume) {
     let env = params.get('checkpoint') ? await store.load(params.get('checkpoint')) : await store.latest();
     if (env && (env.meta?.population ?? 1) <= 0) env = null;
+    if (!env && storeMode !== 'server') {
+      // static hosting (GitHub Pages): no server API, so bootstrap from the
+      // committed sample checkpoint over HTTP, then save to IndexedDB.
+      try {
+        const res = await fetch('./checkpoints/sample-colony.json', { cache: 'no-store' });
+        if (res.ok) {
+          const candidate = await res.json();
+          if (verifyEnvelope(candidate).ok) env = candidate;
+        }
+      } catch { /* offline or missing sample */ }
+    }
     if (!env) env = await store.load('sample-colony');
     if (env) {
       const ok = sim.loadJSON(env.payload);
