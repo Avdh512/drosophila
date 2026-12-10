@@ -684,6 +684,7 @@ function bindCallbacks() {
     },
     domainRandomization: (on) => { app.cfg.domainRandomization.enabled = on; ui.toast(`Domain randomisation ${on ? 'on' : 'off'}`); startLive(); },
     rain: (on) => { app.cfg.physics.rain = on; if (app.env) app.env.match.world.rain = on; ui.toast(`Rain ${on ? 'on' : 'off'}`); },
+    flybodyHero: (on) => { app.cfg.viewer.flybodyHero = on; ui.toast(on ? 'Flybody detailed mesh on (follow camera)' : 'Flybody detailed mesh off'); },
     rewardChanged: () => {},
   });
   ui.cb = app.callbacks;
@@ -796,7 +797,8 @@ function frame(now) {
   }
 
   if (snap) {
-    app.stadium.setFlies(snap.flies, app.selectedFly, now / 1000);
+    const heroIndex = app.cameraMode === 'fly' && app.cfg.viewer.flybodyHero ? app.selectedFly : -1;
+    app.stadium.setFlies(snap.flies, app.selectedFly, now / 1000, heroIndex);
     app.stadium.setBall(snap.ball.p, snap.ball.v, dt);
     const focus = snap.flies[app.selectedFly] || snap.flies[0];
     app.stadium.setCamera(app.cameraMode, focus, snap.ball.p, dt, app.rig);

@@ -251,6 +251,7 @@ export const CONFIG = {
     replayHz: 20,
     shoes: true,
     teamMarkers: true,
+    flybodyHero: false,     // detailed MuJoCo mesh hero in follow view (heavy)
   },
 
   // ------------------------------------------------------------------ UI ---

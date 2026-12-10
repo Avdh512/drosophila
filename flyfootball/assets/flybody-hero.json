@@ -1,0 +1,3048 @@
+{
+ "format": "flyfootball.flybody-hero",
+ "version": 1,
+ "source": "TuragaLab/flybody, Apache-2.0",
+ "license": "Apache-2.0",
+ "bodies": [
+  {
+   "name": "thorax",
+   "parent": null,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": []
+  },
+  {
+   "name": "head",
+   "parent": "thorax",
+   "pos": [
+    0.0567,
+    3.81e-07,
+    -0.00305
+   ],
+   "quat": [
+    0.702,
+    -0.087,
+    0.087,
+    -0.702
+   ],
+   "joints": [
+    {
+     "name": "head_abduct",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -0.2,
+      0.2
+     ]
+    },
+    {
+     "name": "head_twist",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.0,
+      3.0
+     ]
+    },
+    {
+     "name": "head",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "range": [
+      -0.5,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rostrum",
+   "parent": "head",
+   "pos": [
+    0.0,
+    0.0368,
+    -0.0235
+   ],
+   "quat": [
+    2.2e-07,
+    -1.21e-07,
+    0.192,
+    -0.981
+   ],
+   "joints": [
+    {
+     "name": "rostrum",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "range": [
+      -1.24,
+      0.183
+     ]
+    }
+   ]
+  },
+  {
+   "name": "haustellum",
+   "parent": "rostrum",
+   "pos": [
+    0.0,
+    0.0377,
+    0.0
+   ],
+   "quat": [
+    2.33e-07,
+    -1.56e-07,
+    -0.347,
+    0.938
+   ],
+   "joints": [
+    {
+     "name": "haustellum_abduct",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -0.0873,
+      0.0873
+     ]
+    },
+    {
+     "name": "haustellum",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "range": [
+      -1.59,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "name": "labrum_left",
+   "parent": "haustellum",
+   "pos": [
+    -0.00263,
+    0.0182,
+    0.0
+   ],
+   "quat": [
+    0.741,
+    -0.0142,
+    -0.591,
+    0.319
+   ],
+   "joints": [
+    {
+     "name": "labrum_left",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "range": [
+      -0.00524,
+      1.05
+     ]
+    }
+   ]
+  },
+  {
+   "name": "labrum_right",
+   "parent": "haustellum",
+   "pos": [
+    0.00263,
+    0.0182,
+    0.0
+   ],
+   "quat": [
+    0.699,
+    0.00274,
+    0.642,
+    -0.316
+   ],
+   "joints": [
+    {
+     "name": "labrum_right",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "range": [
+      -0.00524,
+      1.05
+     ]
+    }
+   ]
+  },
+  {
+   "name": "antenna_left",
+   "parent": "head",
+   "pos": [
+    -0.00795,
+    0.0378,
+    0.0129
+   ],
+   "quat": [
+    0.785,
+    -0.59,
+    -0.0128,
+    0.192
+   ],
+   "joints": [
+    {
+     "name": "antenna_abduct_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "antenna_twist_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "antenna_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "antenna_right",
+   "parent": "head",
+   "pos": [
+    0.00861,
+    0.038,
+    0.0129
+   ],
+   "quat": [
+    0.59,
+    0.785,
+    -0.192,
+    -0.0128
+   ],
+   "joints": [
+    {
+     "name": "antenna_abduct_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "antenna_twist_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "antenna_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wing_left",
+   "parent": "thorax",
+   "pos": [
+    -0.00694,
+    0.0432,
+    0.0091
+   ],
+   "quat": [
+    0.0,
+    -0.403,
+    0.0,
+    -0.915
+   ],
+   "joints": [
+    {
+     "name": "wing_yaw_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "wing_roll_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "wing_pitch_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wing_right",
+   "parent": "thorax",
+   "pos": [
+    -0.00694,
+    -0.0432,
+    0.0091
+   ],
+   "quat": [
+    0.0,
+    0.915,
+    0.0,
+    -0.403
+   ],
+   "joints": [
+    {
+     "name": "wing_yaw_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "wing_roll_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "wing_pitch_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "abdomen",
+   "parent": "thorax",
+   "pos": [
+    -0.0447,
+    -0.000555,
+    0.00428
+   ],
+   "quat": [
+    -0.704,
+    -0.0859,
+    -0.0853,
+    -0.7
+   ],
+   "joints": [
+    {
+     "name": "abdomen_abduct",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "abdomen",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "abdomen_2",
+   "parent": "abdomen",
+   "pos": [
+    0.0,
+    0.0119,
+    0.0
+   ],
+   "quat": [
+    0.981,
+    -0.192,
+    -0.000269,
+    0.00144
+   ],
+   "joints": [
+    {
+     "name": "abdomen_abduct_2",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "abdomen_2",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "abdomen_3",
+   "parent": "abdomen_2",
+   "pos": [
+    0.0,
+    0.0212,
+    0.0
+   ],
+   "quat": [
+    0.996,
+    -0.0909,
+    6.69e-05,
+    0.000525
+   ],
+   "joints": [
+    {
+     "name": "abdomen_abduct_3",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "abdomen_3",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "abdomen_4",
+   "parent": "abdomen_3",
+   "pos": [
+    0.0,
+    0.0313,
+    0.0
+   ],
+   "quat": [
+    0.999,
+    -0.0332,
+    0.000147,
+    -0.000229
+   ],
+   "joints": [
+    {
+     "name": "abdomen_abduct_4",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "abdomen_4",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "abdomen_5",
+   "parent": "abdomen_4",
+   "pos": [
+    0.0,
+    0.0262,
+    0.0
+   ],
+   "quat": [
+    0.999,
+    -0.0368,
+    -4.72e-05,
+    -0.000327
+   ],
+   "joints": [
+    {
+     "name": "abdomen_abduct_5",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "abdomen_5",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "abdomen_6",
+   "parent": "abdomen_5",
+   "pos": [
+    0.0,
+    0.0213,
+    0.0
+   ],
+   "quat": [
+    0.998,
+    -0.0662,
+    0.000156,
+    -0.000351
+   ],
+   "joints": [
+    {
+     "name": "abdomen_abduct_6",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "abdomen_6",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "abdomen_7",
+   "parent": "abdomen_6",
+   "pos": [
+    0.0,
+    0.0182,
+    0.0
+   ],
+   "quat": [
+    0.995,
+    -0.102,
+    -1.79e-06,
+    -0.000187
+   ],
+   "joints": [
+    {
+     "name": "abdomen_abduct_7",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "abdomen_7",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "haltere_left",
+   "parent": "thorax",
+   "pos": [
+    -0.0386,
+    0.0247,
+    -0.00866
+   ],
+   "quat": [
+    0.291,
+    -0.204,
+    0.826,
+    0.439
+   ],
+   "joints": [
+    {
+     "name": "haltere_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "haltere_right",
+   "parent": "thorax",
+   "pos": [
+    -0.0386,
+    -0.0247,
+    -0.00866
+   ],
+   "quat": [
+    -0.438,
+    -0.829,
+    0.206,
+    -0.28
+   ],
+   "joints": [
+    {
+     "name": "haltere_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "coxa_T1_left",
+   "parent": "thorax",
+   "pos": [
+    0.0317,
+    0.0209,
+    -0.0272
+   ],
+   "quat": [
+    -0.532,
+    0.787,
+    -0.311,
+    -0.0229
+   ],
+   "joints": [
+    {
+     "name": "coxa_abduct_T1_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_twist_T1_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_T1_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "femur_T1_left",
+   "parent": "coxa_T1_left",
+   "pos": [
+    0.0,
+    0.0437,
+    0.0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.252,
+    0.968
+   ],
+   "joints": [
+    {
+     "name": "femur_twist_T1_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "femur_T1_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tibia_T1_left",
+   "parent": "femur_T1_left",
+   "pos": [
+    0.0,
+    0.0697,
+    0.0
+   ],
+   "quat": [
+    0.186,
+    0.162,
+    0.677,
+    -0.694
+   ],
+   "joints": [
+    {
+     "name": "tibia_T1_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus_T1_left",
+   "parent": "tibia_T1_left",
+   "pos": [
+    0.0,
+    -0.051,
+    0.00175
+   ],
+   "quat": [
+    0.039,
+    0.998,
+    0.00674,
+    0.0474
+   ],
+   "joints": [
+    {
+     "name": "tarsus_T1_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus2_T1_left",
+   "parent": "tarsus_T1_left",
+   "pos": [
+    -0.000165,
+    0.0235,
+    0.00174
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus2_T1_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus3_T1_left",
+   "parent": "tarsus2_T1_left",
+   "pos": [
+    0.000113,
+    0.0136,
+    0.000556
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus3_T1_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus4_T1_left",
+   "parent": "tarsus3_T1_left",
+   "pos": [
+    -0.000255,
+    0.00909,
+    0.0002
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus4_T1_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "claw_T1_left",
+   "parent": "tarsus4_T1_left",
+   "pos": [
+    -7.12e-05,
+    0.00906,
+    -0.00081
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus5_T1_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "coxa_T1_right",
+   "parent": "thorax",
+   "pos": [
+    0.0317,
+    -0.0209,
+    -0.0272
+   ],
+   "quat": [
+    0.319,
+    0.011,
+    -0.543,
+    -0.777
+   ],
+   "joints": [
+    {
+     "name": "coxa_abduct_T1_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_twist_T1_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_T1_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "femur_T1_right",
+   "parent": "coxa_T1_right",
+   "pos": [
+    0.0,
+    -0.0436,
+    0.0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.261,
+    0.965
+   ],
+   "joints": [
+    {
+     "name": "femur_twist_T1_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "femur_T1_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tibia_T1_right",
+   "parent": "femur_T1_right",
+   "pos": [
+    0.0,
+    -0.0698,
+    0.0
+   ],
+   "quat": [
+    0.163,
+    0.148,
+    0.688,
+    -0.692
+   ],
+   "joints": [
+    {
+     "name": "tibia_T1_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus_T1_right",
+   "parent": "tibia_T1_right",
+   "pos": [
+    0.0,
+    0.0515,
+    -0.00175
+   ],
+   "quat": [
+    -0.0745,
+    -0.995,
+    0.0133,
+    0.0704
+   ],
+   "joints": [
+    {
+     "name": "tarsus_T1_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus2_T1_right",
+   "parent": "tarsus_T1_right",
+   "pos": [
+    -0.000965,
+    -0.0227,
+    -0.00161
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus2_T1_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus3_T1_right",
+   "parent": "tarsus2_T1_right",
+   "pos": [
+    0.000143,
+    -0.0136,
+    -0.00168
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus3_T1_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus4_T1_right",
+   "parent": "tarsus3_T1_right",
+   "pos": [
+    0.000437,
+    -0.00899,
+    -0.00063
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus4_T1_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "claw_T1_right",
+   "parent": "tarsus4_T1_right",
+   "pos": [
+    0.000765,
+    -0.00899,
+    0.000134
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus5_T1_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "coxa_T2_left",
+   "parent": "thorax",
+   "pos": [
+    -0.0144,
+    0.0241,
+    -0.0425
+   ],
+   "quat": [
+    -0.371,
+    0.917,
+    -0.126,
+    -0.0722
+   ],
+   "joints": [
+    {
+     "name": "coxa_abduct_T2_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_twist_T2_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_T2_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "femur_T2_left",
+   "parent": "coxa_T2_left",
+   "pos": [
+    0.0,
+    0.0281,
+    0.0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.128,
+    0.992
+   ],
+   "joints": [
+    {
+     "name": "femur_twist_T2_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "femur_T2_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tibia_T2_left",
+   "parent": "femur_T2_left",
+   "pos": [
+    0.0,
+    0.083,
+    0.0
+   ],
+   "quat": [
+    0.107,
+    0.0834,
+    0.656,
+    -0.742
+   ],
+   "joints": [
+    {
+     "name": "tibia_T2_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus_T2_left",
+   "parent": "tibia_T2_left",
+   "pos": [
+    0.0,
+    -0.0668,
+    0.00175
+   ],
+   "quat": [
+    -0.148,
+    0.978,
+    -0.0216,
+    -0.143
+   ],
+   "joints": [
+    {
+     "name": "tarsus_T2_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus2_T2_left",
+   "parent": "tarsus_T2_left",
+   "pos": [
+    0.000471,
+    0.0342,
+    0.00136
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus2_T2_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus3_T2_left",
+   "parent": "tarsus2_T2_left",
+   "pos": [
+    2.42e-05,
+    0.0178,
+    0.000203
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus3_T2_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus4_T2_left",
+   "parent": "tarsus3_T2_left",
+   "pos": [
+    -3.11e-05,
+    0.00991,
+    0.000292
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus4_T2_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "claw_T2_left",
+   "parent": "tarsus4_T2_left",
+   "pos": [
+    3.6e-05,
+    0.00991,
+    -0.000254
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus5_T2_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "coxa_T2_right",
+   "parent": "thorax",
+   "pos": [
+    -0.0144,
+    -0.0241,
+    -0.0425
+   ],
+   "quat": [
+    0.126,
+    -0.0709,
+    -0.374,
+    -0.916
+   ],
+   "joints": [
+    {
+     "name": "coxa_abduct_T2_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_twist_T2_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_T2_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "femur_T2_right",
+   "parent": "coxa_T2_right",
+   "pos": [
+    0.0,
+    -0.0282,
+    0.0
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.134,
+    0.991
+   ],
+   "joints": [
+    {
+     "name": "femur_twist_T2_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "femur_T2_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tibia_T2_right",
+   "parent": "femur_T2_right",
+   "pos": [
+    0.0,
+    -0.084,
+    0.0
+   ],
+   "quat": [
+    0.0902,
+    0.103,
+    0.659,
+    -0.739
+   ],
+   "joints": [
+    {
+     "name": "tibia_T2_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus_T2_right",
+   "parent": "tibia_T2_right",
+   "pos": [
+    0.0,
+    0.0665,
+    -0.00175
+   ],
+   "quat": [
+    0.15,
+    -0.982,
+    0.0172,
+    0.113
+   ],
+   "joints": [
+    {
+     "name": "tarsus_T2_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus2_T2_right",
+   "parent": "tarsus_T2_right",
+   "pos": [
+    -0.000367,
+    -0.0339,
+    -0.00103
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus2_T2_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus3_T2_right",
+   "parent": "tarsus2_T2_right",
+   "pos": [
+    1.72e-05,
+    -0.0177,
+    -0.000553
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus3_T2_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus4_T2_right",
+   "parent": "tarsus3_T2_right",
+   "pos": [
+    5.07e-05,
+    -0.00988,
+    -0.000293
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus4_T2_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "claw_T2_right",
+   "parent": "tarsus4_T2_right",
+   "pos": [
+    -9.66e-05,
+    -0.00988,
+    0.000252
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus5_T2_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "coxa_T3_left",
+   "parent": "thorax",
+   "pos": [
+    -0.0377,
+    0.0192,
+    -0.0402
+   ],
+   "quat": [
+    0.681,
+    -0.529,
+    -0.0882,
+    0.498
+   ],
+   "joints": [
+    {
+     "name": "coxa_abduct_T3_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_twist_T3_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_T3_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "femur_T3_left",
+   "parent": "coxa_T3_left",
+   "pos": [
+    -0.00398,
+    0.0232,
+    -0.00668
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    -0.668,
+    -0.744
+   ],
+   "joints": [
+    {
+     "name": "femur_twist_T3_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "femur_T3_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tibia_T3_left",
+   "parent": "femur_T3_left",
+   "pos": [
+    0.0,
+    0.0779,
+    1.6e-07
+   ],
+   "quat": [
+    -0.117,
+    -0.104,
+    -0.711,
+    0.685
+   ],
+   "joints": [
+    {
+     "name": "tibia_T3_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus_T3_left",
+   "parent": "tibia_T3_left",
+   "pos": [
+    0.0,
+    -0.0715,
+    0.00175
+   ],
+   "quat": [
+    -0.23,
+    0.963,
+    -0.033,
+    -0.138
+   ],
+   "joints": [
+    {
+     "name": "tarsus_T3_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus2_T3_left",
+   "parent": "tarsus_T3_left",
+   "pos": [
+    0.00027,
+    0.0337,
+    0.00102
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus2_T3_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus3_T3_left",
+   "parent": "tarsus2_T3_left",
+   "pos": [
+    -7.97e-05,
+    0.0197,
+    0.00158
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus3_T3_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus4_T3_left",
+   "parent": "tarsus3_T3_left",
+   "pos": [
+    8e-05,
+    0.0111,
+    -2.78e-05
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus4_T3_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "claw_T3_left",
+   "parent": "tarsus4_T3_left",
+   "pos": [
+    0.000222,
+    0.0111,
+    -0.00108
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus5_T3_left",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "coxa_T3_right",
+   "parent": "thorax",
+   "pos": [
+    -0.0377,
+    -0.0192,
+    -0.0402
+   ],
+   "quat": [
+    -0.0854,
+    -0.505,
+    -0.673,
+    -0.534
+   ],
+   "joints": [
+    {
+     "name": "coxa_abduct_T3_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_twist_T3_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "coxa_T3_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "femur_T3_right",
+   "parent": "coxa_T3_right",
+   "pos": [
+    0.00383,
+    -0.0232,
+    0.0066
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.661,
+    0.751
+   ],
+   "joints": [
+    {
+     "name": "femur_twist_T3_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "femur_T3_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tibia_T3_right",
+   "parent": "femur_T3_right",
+   "pos": [
+    0.0,
+    -0.077,
+    1.96e-07
+   ],
+   "quat": [
+    -0.121,
+    -0.111,
+    -0.708,
+    0.686
+   ],
+   "joints": [
+    {
+     "name": "tibia_T3_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus_T3_right",
+   "parent": "tibia_T3_right",
+   "pos": [
+    0.0,
+    0.0721,
+    -0.00175
+   ],
+   "quat": [
+    0.223,
+    -0.965,
+    0.0313,
+    0.136
+   ],
+   "joints": [
+    {
+     "name": "tarsus_T3_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus2_T3_right",
+   "parent": "tarsus_T3_right",
+   "pos": [
+    -0.00073,
+    -0.0338,
+    -0.00122
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus2_T3_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus3_T3_right",
+   "parent": "tarsus2_T3_right",
+   "pos": [
+    0.000185,
+    -0.0197,
+    -0.00157
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus3_T3_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tarsus4_T3_right",
+   "parent": "tarsus3_T3_right",
+   "pos": [
+    1.98e-05,
+    -0.011,
+    1.95e-05
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus4_T3_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "claw_T3_right",
+   "parent": "tarsus4_T3_right",
+   "pos": [
+    4.3e-05,
+    -0.011,
+    0.00125
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "joints": [
+    {
+     "name": "tarsus5_T3_right",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      -0.5,
+      0.5
+     ]
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "body": "thorax",
+   "mesh": "thorax",
+   "offset": 0,
+   "count": 164808,
+   "color": [
+    0.62,
+    0.38,
+    0.18
+   ]
+  },
+  {
+   "body": "head",
+   "mesh": "head",
+   "offset": 1977696,
+   "count": 107640,
+   "color": [
+    0.55,
+    0.3,
+    0.14
+   ]
+  },
+  {
+   "body": "wing_left",
+   "mesh": "wing_left_membrane",
+   "offset": 3269376,
+   "count": 4500,
+   "color": [
+    0.8,
+    0.92,
+    0.95,
+    0.32
+   ]
+  },
+  {
+   "body": "wing_right",
+   "mesh": "wing_right_membrane",
+   "offset": 3323376,
+   "count": 4500,
+   "color": [
+    0.8,
+    0.92,
+    0.95,
+    0.32
+   ]
+  },
+  {
+   "body": "abdomen",
+   "mesh": "abdomen_1",
+   "offset": 3377376,
+   "count": 13122,
+   "color": [
+    0.7,
+    0.43,
+    0.2
+   ]
+  },
+  {
+   "body": "abdomen_2",
+   "mesh": "abdomen_2",
+   "offset": 3534840,
+   "count": 5580,
+   "color": [
+    0.7,
+    0.43,
+    0.2
+   ]
+  },
+  {
+   "body": "abdomen_3",
+   "mesh": "abdomen_3",
+   "offset": 3601800,
+   "count": 6732,
+   "color": [
+    0.7,
+    0.43,
+    0.2
+   ]
+  },
+  {
+   "body": "abdomen_4",
+   "mesh": "abdomen_4",
+   "offset": 3682584,
+   "count": 6732,
+   "color": [
+    0.7,
+    0.43,
+    0.2
+   ]
+  },
+  {
+   "body": "abdomen_5",
+   "mesh": "abdomen_5",
+   "offset": 3763368,
+   "count": 6588,
+   "color": [
+    0.7,
+    0.43,
+    0.2
+   ]
+  },
+  {
+   "body": "abdomen_6",
+   "mesh": "abdomen_6",
+   "offset": 3842424,
+   "count": 6732,
+   "color": [
+    0.7,
+    0.43,
+    0.2
+   ]
+  },
+  {
+   "body": "abdomen_7",
+   "mesh": "abdomen_8",
+   "offset": 3923208,
+   "count": 15174,
+   "color": [
+    0.7,
+    0.43,
+    0.2
+   ]
+  },
+  {
+   "body": "abdomen_7",
+   "mesh": "abdomen_7",
+   "offset": 4105296,
+   "count": 6732,
+   "color": [
+    0.7,
+    0.43,
+    0.2
+   ]
+  },
+  {
+   "body": "coxa_T1_left",
+   "mesh": "coxa_T1_left",
+   "offset": 4186080,
+   "count": 20088,
+   "color": [
+    0.55,
+    0.33,
+    0.15
+   ]
+  },
+  {
+   "body": "femur_T1_left",
+   "mesh": "femur_T1_left",
+   "offset": 4427136,
+   "count": 19332,
+   "color": [
+    0.58,
+    0.35,
+    0.16
+   ]
+  },
+  {
+   "body": "tibia_T1_left",
+   "mesh": "tibia_T1_left",
+   "offset": 4659120,
+   "count": 8910,
+   "color": [
+    0.6,
+    0.36,
+    0.17
+   ]
+  },
+  {
+   "body": "tarsus_T1_left",
+   "mesh": "tarsus_T1_1_left",
+   "offset": 4766040,
+   "count": 5904,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus2_T1_left",
+   "mesh": "tarsus_T1_2_left",
+   "offset": 4836888,
+   "count": 5328,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus3_T1_left",
+   "mesh": "tarsus_T1_3_left",
+   "offset": 4900824,
+   "count": 5328,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus4_T1_left",
+   "mesh": "tarsus_T1_4_left",
+   "offset": 4964760,
+   "count": 5328,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "claw_T1_left",
+   "mesh": "tarsal_claw_T1_left_brown",
+   "offset": 5028696,
+   "count": 14184,
+   "color": [
+    0.22,
+    0.15,
+    0.08
+   ]
+  },
+  {
+   "body": "coxa_T1_right",
+   "mesh": "coxa_T1_right",
+   "offset": 5198904,
+   "count": 20088,
+   "color": [
+    0.55,
+    0.33,
+    0.15
+   ]
+  },
+  {
+   "body": "femur_T1_right",
+   "mesh": "femur_T1_right",
+   "offset": 5439960,
+   "count": 19332,
+   "color": [
+    0.58,
+    0.35,
+    0.16
+   ]
+  },
+  {
+   "body": "tibia_T1_right",
+   "mesh": "tibia_T1_right",
+   "offset": 5671944,
+   "count": 8910,
+   "color": [
+    0.6,
+    0.36,
+    0.17
+   ]
+  },
+  {
+   "body": "tarsus_T1_right",
+   "mesh": "tarsus_T1_1_right",
+   "offset": 5778864,
+   "count": 5904,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus2_T1_right",
+   "mesh": "tarsus_T1_2_right",
+   "offset": 5849712,
+   "count": 5328,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus3_T1_right",
+   "mesh": "tarsus_T1_3_right",
+   "offset": 5913648,
+   "count": 5328,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus4_T1_right",
+   "mesh": "tarsus_T1_4_right",
+   "offset": 5977584,
+   "count": 5328,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "claw_T1_right",
+   "mesh": "tarsal_claw_T1_right_brown",
+   "offset": 6041520,
+   "count": 14184,
+   "color": [
+    0.22,
+    0.15,
+    0.08
+   ]
+  },
+  {
+   "body": "coxa_T2_left",
+   "mesh": "coxa_T2_left",
+   "offset": 6211728,
+   "count": 22932,
+   "color": [
+    0.55,
+    0.33,
+    0.15
+   ]
+  },
+  {
+   "body": "femur_T2_left",
+   "mesh": "femur_T2_left",
+   "offset": 6486912,
+   "count": 26784,
+   "color": [
+    0.58,
+    0.35,
+    0.16
+   ]
+  },
+  {
+   "body": "tibia_T2_left",
+   "mesh": "tibia_T2_left",
+   "offset": 6808320,
+   "count": 11250,
+   "color": [
+    0.6,
+    0.36,
+    0.17
+   ]
+  },
+  {
+   "body": "tarsus_T2_left",
+   "mesh": "tarsus_T2_1_left",
+   "offset": 6943320,
+   "count": 10080,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus2_T2_left",
+   "mesh": "tarsus_T2_2_left",
+   "offset": 7064280,
+   "count": 7056,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus3_T2_left",
+   "mesh": "tarsus_T2_3_left",
+   "offset": 7148952,
+   "count": 5904,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus4_T2_left",
+   "mesh": "tarsus_T2_4_left",
+   "offset": 7219800,
+   "count": 5328,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "claw_T2_left",
+   "mesh": "tarsal_claw_T2_left_brown",
+   "offset": 7283736,
+   "count": 14904,
+   "color": [
+    0.22,
+    0.15,
+    0.08
+   ]
+  },
+  {
+   "body": "coxa_T2_right",
+   "mesh": "coxa_T2_right",
+   "offset": 7462584,
+   "count": 22932,
+   "color": [
+    0.55,
+    0.33,
+    0.15
+   ]
+  },
+  {
+   "body": "femur_T2_right",
+   "mesh": "femur_T2_right",
+   "offset": 7737768,
+   "count": 26784,
+   "color": [
+    0.58,
+    0.35,
+    0.16
+   ]
+  },
+  {
+   "body": "tibia_T2_right",
+   "mesh": "tibia_T2_right",
+   "offset": 8059176,
+   "count": 11250,
+   "color": [
+    0.6,
+    0.36,
+    0.17
+   ]
+  },
+  {
+   "body": "tarsus_T2_right",
+   "mesh": "tarsus_T2_1_right",
+   "offset": 8194176,
+   "count": 10080,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus2_T2_right",
+   "mesh": "tarsus_T2_2_right",
+   "offset": 8315136,
+   "count": 7056,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus3_T2_right",
+   "mesh": "tarsus_T2_3_right",
+   "offset": 8399808,
+   "count": 5904,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus4_T2_right",
+   "mesh": "tarsus_T2_4_right",
+   "offset": 8470656,
+   "count": 5328,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "claw_T2_right",
+   "mesh": "tarsal_claw_T2_right_brown",
+   "offset": 8534592,
+   "count": 14904,
+   "color": [
+    0.22,
+    0.15,
+    0.08
+   ]
+  },
+  {
+   "body": "coxa_T3_left",
+   "mesh": "coxa_T3_left",
+   "offset": 8713440,
+   "count": 17388,
+   "color": [
+    0.55,
+    0.33,
+    0.15
+   ]
+  },
+  {
+   "body": "femur_T3_left",
+   "mesh": "femur_T3_left",
+   "offset": 8922096,
+   "count": 27648,
+   "color": [
+    0.58,
+    0.35,
+    0.16
+   ]
+  },
+  {
+   "body": "tibia_T3_left",
+   "mesh": "tibia_T3_left",
+   "offset": 9253872,
+   "count": 20322,
+   "color": [
+    0.6,
+    0.36,
+    0.17
+   ]
+  },
+  {
+   "body": "tarsus_T3_left",
+   "mesh": "tarsus_T3_1_left",
+   "offset": 9497736,
+   "count": 14220,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus2_T3_left",
+   "mesh": "tarsus_T3_2_left",
+   "offset": 9668376,
+   "count": 8208,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus3_T3_left",
+   "mesh": "tarsus_T3_3_left",
+   "offset": 9766872,
+   "count": 5904,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus4_T3_left",
+   "mesh": "tarsus_T3_4_left",
+   "offset": 9837720,
+   "count": 5904,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "claw_T3_left",
+   "mesh": "tarsal_claw_T3_left_brown",
+   "offset": 9908568,
+   "count": 16344,
+   "color": [
+    0.22,
+    0.15,
+    0.08
+   ]
+  },
+  {
+   "body": "coxa_T3_right",
+   "mesh": "coxa_T3_right",
+   "offset": 10104696,
+   "count": 17388,
+   "color": [
+    0.55,
+    0.33,
+    0.15
+   ]
+  },
+  {
+   "body": "femur_T3_right",
+   "mesh": "femur_T3_right",
+   "offset": 10313352,
+   "count": 27648,
+   "color": [
+    0.58,
+    0.35,
+    0.16
+   ]
+  },
+  {
+   "body": "tibia_T3_right",
+   "mesh": "tibia_T3_right",
+   "offset": 10645128,
+   "count": 20322,
+   "color": [
+    0.6,
+    0.36,
+    0.17
+   ]
+  },
+  {
+   "body": "tarsus_T3_right",
+   "mesh": "tarsus_T3_1_right",
+   "offset": 10888992,
+   "count": 14220,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus2_T3_right",
+   "mesh": "tarsus_T3_2_right",
+   "offset": 11059632,
+   "count": 8208,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus3_T3_right",
+   "mesh": "tarsus_T3_3_right",
+   "offset": 11158128,
+   "count": 5904,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "tarsus4_T3_right",
+   "mesh": "tarsus_T3_4_right",
+   "offset": 11228976,
+   "count": 5904,
+   "color": [
+    0.48,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "body": "claw_T3_right",
+   "mesh": "tarsal_claw_T3_right_brown",
+   "offset": 11299824,
+   "count": 16344,
+   "color": [
+    0.22,
+    0.15,
+    0.08
+   ]
+  }
+ ],
+ "bbox": {
+  "min": [
+   -0.24362061554239436,
+   -0.23567279346369932,
+   -0.4926453455410793
+  ],
+  "max": [
+   0.21424919689143282,
+   0.20757856063993602,
+   0.059177085021493506
+  ]
+ },
+ "scale": 2.084003723494161,
+ "note": "Real flybody meshes and body hierarchy; leg groups are animated with a tripod gait in JS. MuJoCo is not run."
+}

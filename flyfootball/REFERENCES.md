@@ -54,9 +54,11 @@ Also read (papers, no code):
   - an **energy budget**, six-leg **tripod gait**, **claw adhesion**, friction
     0.5/0.6, short stride and body bob, adopted in
     `src/core/flybody_walk.js`;
-  - the **MJCF file `fruitfly.xml` is copied verbatim** to
-    `flyfootball/assets/flybody-fruitfly.xml` for reference/attribution
-    (Apache-2.0). No STL/OBJ meshes are copied and MuJoCo is not run.
+  - the **actual flybody mesh pack is copied** into `flyfootball/assets/
+    flybody/` (60 body/head/abdomen/wing/leg `.msh` parts) and the MJCF into
+    `flyfootball/assets/flybody-fruitfly.xml` (Apache-2.0). A build-time
+    MuJoCo script bakes the 60-frame walk clip and hero rig; MuJoCo is not a
+    runtime dependency.
   - body proportions (body ≈ 1, wings ≈ body length) used to sanity-check our
     world scale.
 - **Skipped and why:** the MJCF runtime, mesh assets and Python envs. Our host

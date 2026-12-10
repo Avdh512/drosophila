@@ -5,6 +5,7 @@
 
 import * as THREE from '../../../flycore/vendor/three.module.min.js';
 import { createFlyRenderer } from '../../../flycore/flymodel.js';
+import { FlybodyHero } from './flybody_hero.js';
 import { legsAt } from '../../../flycore/flybody/motion.js';
 
 const HOME_COLORS = [0xff2d3a, 0xff3f30, 0xff5640, 0xff2448, 0xff6a3a, 0xff3344, 0xff4d2d, 0xff2f55, 0xff6040, 0xff3a2a, 0xff7040, 0xff4050];
@@ -29,6 +30,8 @@ export class Stadium {
     this.camera = new THREE.PerspectiveCamera(64, 1, 0.15, 700);
     this.camera.position.set(95, 55, 0);
     this.flyRenderer = null;
+    this.hero = null;
+    this.heroIndex = -1;
     this.ballMesh = null;
     this.highlight = null;
     this.ballSpin = { x: 0, z: 0 };
@@ -56,6 +59,8 @@ export class Stadium {
     this.flyTeams = new Uint8Array(count);
     this._buildTeamMarkers(count);
     this._buildShoes(count);
+    this.hero = new FlybodyHero(this.scene);
+    this.hero.load().catch((e) => console.warn('[flyfootball] flybody hero unavailable', e.message));
   }
 
   _buildTeamMarkers(count) {
@@ -519,14 +524,19 @@ export class Stadium {
   /**
    * @param {Array<{p:number[],yaw:number,pitch:number,roll:number,mode:string,wing:number,team:number}>} flies
    */
-  setFlies(flies, selected = 0, time = 0) {
+  setFlies(flies, selected = 0, time = 0, heroIndex = -1) {
     if (!this.flyRenderer) return;
+    const useHero = heroIndex >= 0 && heroIndex < flies.length && this.hero?.loaded;
+    if (this.heroIndex >= 0 && this.heroIndex !== heroIndex) this.flyRenderer.setHidden(this.heroIndex, false);
+    this.heroIndex = useHero ? heroIndex : -1;
     const q = this._flyQ || (this._flyQ = new THREE.Quaternion());
     const e = this._flyE || (this._flyE = new THREE.Euler());
     const v = this._flyV || (this._flyV = new THREE.Vector3());
     const scale = this.cfg.viewer.flyScale;
     for (let i = 0; i < flies.length; i++) {
       const f = flies[i];
+      const isHero = useHero && i === heroIndex;
+      this.flyRenderer.setHidden(i, isHero);
       const flap = f.mode === 'fly' ? time * 95 + i * 1.7 : 0;
       this.flyRenderer.setFly(
         i,
@@ -544,7 +554,7 @@ export class Stadium {
         this.teamMarkers.setMatrixAt(i, d.matrix);
       }
       // six small shoes, one per leg, with a tripod walking gait
-      if (this.shoes) {
+      if (this.shoes && !isHero) {
         e.set(-f.pitch, f.yaw, f.roll, 'YXZ');
         q.setFromEuler(e);
         const gait = f.gait || time * 8;
@@ -571,6 +581,20 @@ export class Stadium {
           if (this.soles) this.soles.setMatrixAt(i * 6 + k, d.matrix);
         }
       }
+    }
+    if (useHero) {
+      const f = flies[heroIndex];
+      this.hero.setTransform({ x: f.p[0], y: f.p[1], z: f.p[2] }, f.yaw, f.pitch, f.roll, f.gait || time * 8);
+      this.hero.setVisible(true);
+      this._shoeDummy.scale.setScalar(0);
+      this._shoeDummy.position.set(0, -10, 0);
+      this._shoeDummy.updateMatrix();
+      for (let k = 0; k < 6; k++) {
+        this.shoes.setMatrixAt(heroIndex * 6 + k, this._shoeDummy.matrix);
+        if (this.soles) this.soles.setMatrixAt(heroIndex * 6 + k, this._shoeDummy.matrix);
+      }
+    } else if (this.hero) {
+      this.hero.setVisible(false);
     }
     this.flyRenderer.hideFrom(flies.length);
     for (let i = flies.length; i < this.flyCount; i++) {
@@ -651,6 +675,19 @@ export class Stadium {
       cam.position.x = Math.max(-p.width / 2 + 1, Math.min(p.width / 2 - 1, cam.position.x));
       cam.position.z = Math.max(-p.length / 2 + 1, Math.min(p.length / 2 - 1, cam.position.z));
       cam.position.y = Math.max(2.4, cam.position.y);
+    }
+    // Near a goal/touchline the follow rig would be squeezed against the boards
+    // and render a giant close-up. Lift it over the action and look back in.
+    if (mode === 'fly' && focus) {
+      const p = this.cfg.pitch;
+      const nearEnd = Math.abs(focus.p[2]) > p.length / 2 - 10;
+      const nearSide = Math.abs(focus.p[0]) > p.width / 2 - 8;
+      if (nearEnd || nearSide) {
+        const dz = nearEnd ? (focus.p[2] > 0 ? -9 : 9) : 0;
+        const dx = nearSide ? (focus.p[0] > 0 ? -9 : 9) : 0;
+        cam.position.set(focus.p[0] + dx, focus.p[1] + 7, focus.p[2] + dz);
+        cam.lookAt(focus.p[0], focus.p[1] + 0.2, focus.p[2]);
+      }
     }
   }
 

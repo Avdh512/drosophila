@@ -185,21 +185,21 @@ Validated by tests: a 4 u drop rebounds to ~1.2 u; a 6 u/s roll stops in
 wing/take-off inputs and keep six feet on the ground; identical seeds/actions
 are deterministic.
 
-### Flybody reference and the walk-only decision
+### flybody mesh pack, movement and the walk-only decision
 
-The current build is **walk-only by explicit request**. `config.physics.fly.
-flightEnabled = false`; the legacy flight code remains behind that flag but is
-not active in the Hive League viewer or training. The fly is a six-legged
-walker: three leg pairs, tripod stance/swing, claw adhesion and friction
-inspired by [TuragaLab/flybody](https://github.com/TuragaLab/flybody)
-(Apache-2.0). The original `fruitfly.xml` is kept in
-`assets/flybody-fruitfly.xml` for reference. Exact flybody is a 60+ DoF MuJoCo
-MJCF with adhesion actuators and cannot be executed in this browser/Node
-stack; the walking model adopts its dimensionless gait/contact parameters
-(`src/core/flybody_walk.js`) rather than pretending to run MuJoCo.
+The build is **walk-only by explicit request** (`flightEnabled=false`). Movement
+uses the flybody locomotion contract: six legs, tripod stance/swing, claw
+adhesion/friction and a short stride (`src/core/flybody_walk.js`). The **actual
+flybody mesh pack** (60 real body/head/abdomen/wing/leg `.msh` parts,
+Apache-2.0) is bundled in `assets/flybody/`; `assets/flybody-hero.bin` bakes the
+mesh hierarchy and `assets/flybody-walk-clip.json` is a 60-frame walk clip
+generated from the real flybody MJCF in MuJoCo. In the viewer, the **LAB** tab
+has a *Flybody mesh hero* switch: when on, the selected fly in follow view uses
+the detailed rig and the baked clip; the default uses the lighter GLB so 24
+flies stay fast. MuJoCo is a build-time tool here, not a runtime dependency.
 
-The viewer gives every fly **six proper little shoes**, one per leg, and
-animates them in the tripod gait; the follow camera shows them clearly.
+Six proper little shoes are always rendered on the GLB flies and animated with
+the tripod gait.
 
 ---
 
@@ -256,8 +256,8 @@ flyfootball/
     training/trainer curriculum pool Elo league persistence plot tactics bc
     viewer/  main stadium replay heatmap ui commentary audio storage
   tests/     physics env ppo resume league
-  tools/     build_full_map.mjs (166,700-neuron soma map)
-  assets/    hero/follow/tactical, neurons-full.bin, flybody-fruitfly.xml
+  tools/     build_full_map.mjs, build_flybody_hero.py, build_flybody_mujoco.py
+  assets/    hero/follow/tactical, neurons-full.bin, flybody/*.msh, flybody-hero.*
   checkpoints/ runs/ replays/ league/
   PLAN.md REFERENCES.md ASSETS.md README.md
 ```
@@ -383,13 +383,14 @@ Hall + PBT.
 
 ## ⚠️ Limitations and assumptions
 
-1. **Stack:** pure JS, CPU training. No MuJoCo/MJX/Brax (not installed, Python
-   3.14, browser-first repo, 4 GB GPU). The env/config is portable to an MJX
-   port later; `REFERENCES.md` maps the pieces.
+1. **Stack:** pure JS at runtime, CPU training. No MuJoCo/MJX/Brax runtime
+   (MuJoCo is used only as a build-time tool to bake the flybody clip). The
+   env/config is portable to an MJX port later; `REFERENCES.md` maps the pieces.
 2. **Fly model:** six-leg walking abstraction (tripod gait, flybody-inspired
-   adhesion/friction, contacts, knockdowns), not anatomical legs. Flight is
-   behind `flightEnabled=false` and inactive.
-   Documented in `PLAN.md` §5.
+   adhesion/friction, contacts, knockdowns), with the actual flybody mesh pack
+   as an optional detailed hero. The 24-agent runtime uses the GLB for speed;
+   exact MuJoCo simulation is build-time only. Flight is behind
+   `flightEnabled=false` and inactive. Documented in `PLAN.md` §5.
 3. **Team size:** 12v12 default, 5v5 supported; 11v11 is not implemented.
 4. **League matches** are 20 s-per-side sprints for throughput; the viewer
    matches are 2 × 60 s. Season Elo is not human play.

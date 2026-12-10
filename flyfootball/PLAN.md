@@ -60,16 +60,17 @@ Full notes, licences, last-commit dates and per-repo reuse decisions are in
 - Parallelism: N in-process vectorised envs (CPU), plus optional
   `worker_threads` sampling. GPU note below.
 
-### Why not MuJoCo / MJX / Brax?
+### Why not MuJoCo / MJX / Brax at runtime?
 
 The prompt recommends MuJoCo/MJX, and we studied both fly models carefully.
 We did **not** use them, for four concrete reasons:
 
-1. **The host cannot run the recommended stack.** Python 3.14.8 has numpy and
-   CPU-only torch; `mujoco`, `jax`, `mujoco_mjx`, `brax`, `gymnasium`,
-   `pettingzoo`, `flax` and `optax` are all absent. JAX has no Windows wheels
-   for this Python version, and MJX/Brax are Linux/JAX-first. The GPU is a
-   GTX 1650 with 4 GB, below what a 6-fly contact-rich MJX scene wants.
+1. **The host cannot run the recommended training stack.** Python 3.14.8 has
+   numpy and CPU-only torch; `mujoco` is now installed for build-time baking,
+   but `jax`, `mujoco_mjx`, `brax`, `gymnasium`, `pettingzoo`, `flax` and
+   `optax` remain absent. JAX has no Windows wheels for this Python version,
+   and MJX/Brax are Linux/JAX-first. The GPU is a GTX 1650 with 4 GB, below
+   what a 24-fly contact-rich MJX scene wants.
 2. **The repo is browser-first.** Every experiment runs from a static server
    with no build step. A Python training stack would make the viewer unable to
    reproduce or step the simulation, and would add an install the repo
@@ -140,10 +141,11 @@ flyfootball/
 
 > **Update (latest request): the Hive League is walk-only.** `physics.fly.flightEnabled`
 > is `false`; the legacy flight code is kept but inactive. The fly is a six-leg
-> tripod walker with flybody-inspired adhesion/friction (`src/core/flybody_walk.js`).
-> The full flybody MJCF (`assets/flybody-fruitfly.xml`, Apache-2.0) is kept for
-> reference; exact MuJoCo cannot run in this browser/Node stack. Six shoes per fly
-> are rendered and animated with the tripod gait.
+> tripod walker with flybody gait/adhesion (`src/core/flybody_walk.js`). The
+> **actual flybody mesh pack** (`assets/flybody/*.msh`, 60 parts, Apache-2.0) is
+> bundled; `tools/build_flybody_mujoco.py` uses MuJoCo at build time to bake the
+> 60-frame walk clip (`assets/flybody-walk-clip.json`) and the hero rig. MuJoCo
+> is not a runtime dependency. Six shoes per fly are rendered and animated.
 
 World units: **1 unit = one fly body length** (the GLB is normalised to 1.0 in
 the repo renderer). The stadium is a tabletop diorama: pitch **90 × 60 u**

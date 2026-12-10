@@ -77,6 +77,7 @@ export class UI {
     }
     $('dr-toggle')?.addEventListener('change', (e) => this.cb.domainRandomization?.(e.target.checked));
     $('rain-toggle')?.addEventListener('change', (e) => this.cb.rain?.(e.target.checked));
+    $('flybody-toggle')?.addEventListener('change', (e) => this.cb.flybodyHero?.(e.target.checked));
   }
 
   _bindBrain() {
