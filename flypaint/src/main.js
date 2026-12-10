@@ -2827,7 +2827,11 @@ function startLoop() {
 }
 
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  // Background tabs get their requestAnimationFrame throttled (~1 fps). In
+  // auto-paint mode let a frame make up more lost time, otherwise a long
+  // attempt looks like it has stopped drawing.
+  const cap = state?.autoPrompt?.active ? 0.3 : 0.05;
+  const dt = Math.min(cap, (now - last) / 1000);
   last = now;
   const t = now / 1000;
   try {
