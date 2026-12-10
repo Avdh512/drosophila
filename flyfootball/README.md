@@ -78,6 +78,9 @@ node flyfootball/train.mjs --stage 2 --bc 60 --iters 120 --envs 8 --max-decision
 # 12v12, then self-play and league (auto-advance is on by default)
 node flyfootball/train.mjs --stage 3 --iters 200 --envs 8 --max-decisions 1200
 node flyfootball/train.mjs --stage 5 --iters 240 --envs 6
+
+# keep learning forever (save on Ctrl+C; used for the live walk-only run)
+node flyfootball/train.mjs --continuous --stage 3 --team-size 12 --envs 2 --max-decisions 300
 ```
 
 Auto-resume is the default: `latest.json` is read at boot. `--fresh` starts
