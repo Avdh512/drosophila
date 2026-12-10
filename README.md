@@ -111,6 +111,7 @@ One home for the fruit-fly lab: **six playable experiments** plus the cage notes
 - 🌀 **Flymaze** — four flies, four sides, one glowing middle: a multi-floor escape tower with a shared REINFORCE policy
 - 🎹 **Flymusic** — five flies learn ukulele, rhythm, chords and songs in a cozy studio, with real connectome brains and every take saved
 - 🎨 **Flypaint** — a cozy painting classroom where a fly learns brushwork, colour, composition and seeded Bob Ross-style landscapes
+- 🪰 **Flycolony** — a cutaway orchard where colonies of fruit flies learn to forage, farm, build, nurse a brood, unlock a tech tree and meet a rival colony; multi-agent PPO, PBT and a movement layer ported from TuragaLab/flybody
 - ⚽ **Fly Football** — twelve six-leg Drosophila per side play 12v12 football, learned by MAPPO self-play with Elo, seasons, replays, a real 1.5-lakh-neuron connectome map and six shoes per fly
 - 🗂️ **Fruit Fly Torture** — the cage notes: the experiment index, assets and licence
 

@@ -32,3 +32,12 @@ flypersist/logs/*.json
 flypersist/*.tmp-*
 flypersist/**/*.tmp-*
 
+
+# flycolony live saves (sample checkpoint and sample run are tracked)
+flycolony/checkpoints/*.json
+!flycolony/checkpoints/sample-*.json
+!flycolony/checkpoints/README.md
+flycolony/runs/*/
+!flycolony/runs/sample-run/
+!flycolony/runs/sample-run/**
+flycolony/.tmp/
