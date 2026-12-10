@@ -39,6 +39,7 @@ let slowChecks = 0;
 let lastMilestoneSave = 0;
 let lastStatsSnap = 0;
 let lastRoleScan = 0;
+let simAcc = 0;
 let eventSeen = 0;
 let booted = false;
 let keys = new Set();
@@ -367,11 +368,15 @@ function enableMap(on) {
     stage.style.visibility = 'hidden';
     mapMode = true;
     flatViewer.resize();
+    const hint = $('stageHint');
+    if (hint) hint.textContent = 'click a fly · 2D cutaway';
   } else {
     map.classList.add('hidden');
     stage.style.visibility = '';
     mapMode = false;
     viewer.resize();
+    const hint = $('stageHint');
+    if (hint) hint.textContent = 'click a fly · drag to orbit · scroll to zoom';
   }
 }
 function toggleOverlay(k) {
@@ -676,15 +681,17 @@ function frame(now) {
     // Large time steps at high speed halve the per-frame step count while the
     // 4 Hz decision clock keeps behaviour identical.
     const step = speed >= 50 ? 0.2 : speed >= 20 ? 0.1 : 0.05;
-    let acc = real * speed;
+    simAcc += real * speed;
     const maxSteps = speed >= 20 ? 60 : 30;
+    const budgetMs = speed >= 50 ? 6 : speed >= 20 ? 8 : 6;
+    const sliceStart = performance.now();
     let n = 0;
-    while (acc >= step && n < maxSteps) {
+    while (simAcc >= step && n < maxSteps && (n === 0 || performance.now() - sliceStart < budgetMs)) {
       sim.step(step);
-      acc -= step;
+      simAcc -= step;
       n++;
     }
-    if (acc > step * maxSteps) acc = 0;
+    if (simAcc > step * maxSteps) simAcc = 0;
   } else if (manualActive) {
     stepManual(real);
   }
@@ -738,24 +745,27 @@ function frame(now) {
   perfAccum += real;
   perfFrames++;
   if (now - perfClock > 2500) {
-    const fps = perfFrames / Math.max(0.001, perfAccum);
-    if (window.flycolony) window.flycolony.fps = Math.round(fps);
+    const fps = perfAccum > 0.2 ? perfFrames / perfAccum : 0;
+    const shown = Math.max(0, Math.min(144, Math.round(fps)));
+    if (window.flycolony) window.flycolony.fps = shown;
     const el = $('fpsLabel');
-    if (el) el.textContent = `${Math.round(fps)} fps`;
+    if (el && shown > 0) el.textContent = `${shown} fps`;
     perfClock = now;
     perfFrames = 0;
     perfAccum = 0;
-    if (fps < 32) slowChecks++; else slowChecks = 0;
-    if (slowChecks >= 2 && viewer.quality > 0) {
-      viewer.setQuality(viewer.quality - 1);
-      slowChecks = 0;
-      const b = $('btnQuality');
-      if (b) b.textContent = `Quality ${viewer.quality}`;
-      hud.toast(`Performance mode ${viewer.quality}/2 for this GPU`, 'info');
-    } else if (slowChecks >= 2 && viewer.quality === 0 && !mapMode && !autoFlatDone) {
-      autoFlatDone = true;
-      switchCamera('flat');
-      hud.toast('Switched to the 2D map to keep 60 fps', 'info');
+    if (!mapMode) {
+      if (fps < 32) slowChecks++; else slowChecks = 0;
+      if (slowChecks >= 2 && viewer.quality > 0) {
+        viewer.setQuality(viewer.quality - 1);
+        slowChecks = 0;
+        const b = $('btnQuality');
+        if (b) b.textContent = `Quality ${viewer.quality}`;
+        hud.toast(`Performance mode ${viewer.quality}/2 for this GPU`, 'info');
+      } else if (slowChecks >= 2 && viewer.quality === 0 && !autoFlatDone) {
+        autoFlatDone = true;
+        switchCamera('flat');
+        hud.toast('Switched to the 2D map to keep 60 fps', 'info');
+      }
     }
   }
 

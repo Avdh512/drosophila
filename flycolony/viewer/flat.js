@@ -150,9 +150,9 @@ export class FlatViewer {
     for (const f of world.fruit) {
       if (f.mass <= 0.02) continue;
       const p = this._toScreen(f.x, f.z);
-      g.fillStyle = f.rot > 0.6 ? '#6d4a28' : '#d9862f';
+      g.fillStyle = f.rot > 0.6 ? '#5a3f20' : '#a85a22';
       g.beginPath();
-      g.arc(p.x, p.y, (1.6 + Math.min(1.4, f.mass)) * dpr, 0, Math.PI * 2);
+      g.arc(p.x, p.y, (1.4 + Math.min(1.4, f.mass)) * dpr, 0, Math.PI * 2);
       g.fill();
     }
     for (const key of Object.keys(sim.colonies)) {
@@ -186,7 +186,7 @@ export class FlatViewer {
       const p = this._toScreen(a.x, a.z);
       const roleIdx = ['Forager', 'Carrier', 'Nurse', 'Builder', 'Scout', 'Guard', 'Farmer', 'Researcher'].indexOf(a.role);
       const col = roleMode ? ['#e0a34a', '#7fc8a9', '#8fa8e0', '#e0705a', '#c58fe0', '#8fd6e0', '#d7c25a', '#b0b0b0'][roleIdx >= 0 ? roleIdx : 8] || '#8b7f6c'
-        : (sim.colonies[a.colony]?.color || '#c48345');
+        : (a.colony === 'B' ? '#9fd0ff' : '#ffd28a');
       g.fillStyle = col;
       g.beginPath();
       g.arc(p.x, p.y, (a.mode === 'fly' ? 3.2 : 2.5) * dpr, 0, Math.PI * 2);
