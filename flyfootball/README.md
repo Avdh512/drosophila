@@ -213,6 +213,8 @@ goals are visible; `F` follows a fly, `T` is the tactical map.
 
 ### Real connectome panel (`MAP`)
 
+<div align="center"><img src="assets/connectome.jpg" width="420" alt="Full MaleCNS soma map behind the live 720-neuron circuit"></div>
+
 The **MAP** tab runs the real **720-neuron / 19,512-synapse** MaleCNS v1.0
 subgraph (`flycore/malecns.js`) on the selected fly's observation and draws
 live spikes. The faint blue constellation behind it is the full **139,659-soma**
@@ -328,7 +330,7 @@ The Files panel's two selectors can load, for example, `season01_end` vs
 | Stage 1 solo (walk) | 140 | ~6 min | return 0.0 → ~1.3; touches, dribbles, occasional goals; 4/4 eval episodes scored at iter 120 |
 | Stage 2 1v1 + BC | ~200 across attempts | ~20 min | BC MSE 0.036; deterministic 1v1 wins 2/4 on held-out seeds; PPO plateaued without goals, so the 12v12 curriculum is the main result |
 | 12v12 BC warm start | 40,008 samples, 6 epochs | ~40 s | action MSE 0.078; 24-agent 12v12 checkpoint (`bc-stage3`) |
-| 12v12 walk-only PPO | 14+ and continuing | ~10 s/iter | possession 30–63%, no goals yet; training left running with `--continuous` |
+| 12v12 walk-only PPO | 60+ and continuing | ~10 s/iter | possession 12–66%, no goals yet; training left running with `--continuous` |
 | League | smoke test | <1 s/season (1v1 4 s sprints) | round-robin table, Elo, Hall, PBT replacement verified |
 
 Honest notes:

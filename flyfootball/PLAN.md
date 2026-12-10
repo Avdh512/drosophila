@@ -129,7 +129,7 @@ flyfootball/
 3. **Multi-agent env** (observations, actions, rewards, resets), rules,
    scripted bot, solo env.
 4. **Persistence** (atomic checkpoints, auto-resume, runs, logs) + resume test.
-5. **Solo skill PPO** (reach, touch, dribble, shoot, take-off/land) and curves.
+5. **Solo skill PPO** (reach, touch, dribble, shoot, six-leg gait) and curves.
 6. **1v1/12v12 MAPPO** vs scripted bots, parameter sharing + role embedding.
 7. **Self-play + opponent pool + Elo + league/seasons + PBT.**
 8. **Viewer, replays, overlays, heatmap, commentary, highlight recording.**

@@ -1,9 +1,9 @@
 {
   "replays": [
     {
-      "name": "autosave-2026-12-10T14-46-52",
-      "file": "autosave-2026-12-10T14-46-52.json",
-      "savedAt": "2026-12-10T14:46:52.385Z",
+      "name": "autosave-2026-12-10T14-47-57",
+      "file": "autosave-2026-12-10T14-47-57.json",
+      "savedAt": "2026-12-10T14:47:57.217Z",
       "score": [
         0,
         0
@@ -12,25 +12,37 @@
       "note": "viewer save"
     },
     {
-      "name": "autosave-2026-12-10T14-46-22",
-      "file": "autosave-2026-12-10T14-46-22.json",
-      "savedAt": "2026-12-10T14:46:22.104Z",
+      "name": "autosave-2026-12-10T14-47-27",
+      "file": "autosave-2026-12-10T14-47-27.json",
+      "savedAt": "2026-12-10T14:47:27.194Z",
       "score": [
         0,
         0
       ],
-      "frames": 580,
+      "frames": 1315,
       "note": "viewer save"
     },
     {
-      "name": "autosave-2026-12-10T14-45-26",
-      "file": "autosave-2026-12-10T14-45-26.json",
-      "savedAt": "2026-12-10T14:45:26.901Z",
+      "name": "eval-stage3-iter80",
+      "file": "eval-stage3-iter80.json",
+      "savedAt": "2026-12-10T14:47:06.030Z",
+      "score": [
+        0,
+        1
+      ],
+      "frames": 1201,
+      "stage": 3,
+      "note": "stage 3, iter 80, 0W-0D-2L"
+    },
+    {
+      "name": "autosave-2026-12-10T14-46-52",
+      "file": "autosave-2026-12-10T14-46-52.json",
+      "savedAt": "2026-12-10T14:46:52.385Z",
       "score": [
         0,
         0
       ],
-      "frames": 1067,
+      "frames": 1315,
       "note": "viewer save"
     },
     {
@@ -320,5 +332,5 @@
       "note": "stage 1, iter 2, 0W-1D-0L"
     }
   ],
-  "updatedAt": "2026-12-10T14:46:52.385Z"
+  "updatedAt": "2026-12-10T14:47:57.217Z"
 }
