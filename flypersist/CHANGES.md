@@ -50,6 +50,7 @@ changed. New files are under `flypersist/` plus one adapter per module.
 | `flyfootball/src/training/trainer.js` | extract `checkpointPayload()` so the same weights/optimizer/RNG payload can be saved by flypersist |
 | `flyfootball/train.mjs` | attach flypersist, PID lock, `--continuous` / `--chunk`, save on SIGINT/SIGTERM, registry/metrics |
 | `flyfootball/flypersist-adapter.mjs` | **new** — NodeStore registration, lock, payload sync, winRate/Elo curves |
+| `flyfootball/src/viewer/stadium.js` | animate the six leg shoes with the flybody tripod gait (visual only; training physics unchanged) |
 | `flycolony/run.mjs` | **new glue only** — continuous episodes/stages around the existing `Simulation`, NodeStore save/resume, metrics, PID lock, SIGINT save |
 | `flycolony/flypersist-adapter.js` | **new** — mirror the browser viewer's full simulation state + score/population curves; pause/resume/speed |
 | `flycolony/main.js` | expose `paused`, `lastSavedAt` and `setPaused` on `window.flycolony` |
