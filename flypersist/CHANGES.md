@@ -20,7 +20,7 @@ changed. New files are under `flypersist/` plus one adapter per module.
 | `server.mjs` | one-command static server + disk registry/files/logs/control/export API, optional `--supervise`, `--stop-with-browser` |
 | `node/supervisor.mjs` | auto-restarting supervisor, PID lock, control-file stop/save/restart, status file |
 | `node/lock.mjs` | PID lock with stale-lock reclaim |
-| `tests/*` | 28 tests: core, crash, corruption, migration, continuous, lock, per-module adapters, football adapter, real Playwright close/reopen |
+| `tests/*` | 34 tests: core, crash, corruption, migration, continuous, curve equality, lock, per-module adapters, football adapter, flybody gait/trace, real Playwright close/reopen |
 | `PLAN.md`, `README.md`, `CHANGES.md` | study, usage, this list |
 
 ## Module wiring
@@ -51,8 +51,17 @@ changed. New files are under `flypersist/` plus one adapter per module.
 | `flyfootball/train.mjs` | attach flypersist, PID lock, `--continuous` / `--chunk`, save on SIGINT/SIGTERM, registry/metrics |
 | `flyfootball/flypersist-adapter.mjs` | **new** — NodeStore registration, lock, payload sync, winRate/Elo curves |
 | `flycolony/run.mjs` | **new glue only** — continuous episodes/stages around the existing `Simulation`, NodeStore save/resume, metrics, PID lock, SIGINT save |
+| `flycolony/flypersist-adapter.js` | **new** — mirror the browser viewer's full simulation state + score/population curves; pause/resume/speed |
+| `flycolony/main.js` | expose `paused`, `lastSavedAt` and `setPaused` on `window.flycolony` |
+| `flycolony/index.html` | add the adapter script tag |
 | `README.md` | Hub section, one-command start, supervisor commands, honest limits; layout updated |
 | `.gitignore` | ignore `flypersist/data/`, `locks/`, `control/`, runtime logs and temp files; keep the layer, tests and registry seed |
+
+| `flycore/flybody/motion.js` | six-leg tripod gait, adhesion, swing lift, wing beat, take-off/land, serialisable state; derived from TuragaLab/flybody's movement contract |
+| `flycore/flybody/trace.js` | `flybody.trace/1` validator, interpolator and pose conversion |
+| `flycore/flybody/bridge.py` | optional real-flybody MuJoCo recorder (Python 3.10) |
+| `flycore/flybody/demo.html` | runnable gait demo |
+| `flycore/flybody/README.md` | attribution, usage and honest limits |
 
 ## Not modified
 

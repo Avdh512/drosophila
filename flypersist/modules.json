@@ -82,12 +82,12 @@
       "name": "flycolony",
       "title": "Fly Colony",
       "url": "../flycolony/",
-      "stack": "Node headless (browser viewer not built yet)",
+      "stack": "browser viewer + Node headless",
       "trained": true,
       "metric": "score",
-      "stageLabel": "generation",
-      "notes": "PPO colony sim. run.mjs added by flypersist; the viewer is still pending in flycolony.",
-      "adapter": "../flycolony/run.mjs"
+      "stageLabel": "stage / generation",
+      "notes": "PPO colony sim with a live viewer and a headless continuous runner.",
+      "adapter": "../flycolony/flypersist-adapter.js"
     },
     {
       "name": "cage",

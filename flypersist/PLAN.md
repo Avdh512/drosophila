@@ -14,8 +14,8 @@ not one uniform stack:
 - **Flymusic** and **Flypaint** ship optional zero-dependency Node servers for
   real `checkpoints/`, `recordings/`, `gallery/` folders;
 - **Flyfootball** is a Node headless trainer (MAPPO) plus a browser viewer;
-- **Flycolony** is a Node/browser simulation library with no viewer or runner in
-  the working tree;
+- **Flycolony** is a browser viewer + Node headless simulation; it had no
+  continuous runner before this layer;
 - every trainer is JavaScript. There are **no Python training loops** in this
   repo. The shared layer still ships a generic Node supervisor that can
   supervise a Python command, because the brief asks for that stack.
@@ -38,7 +38,7 @@ metrics store and no single Hub.
 | `flymusic/` | browser + optional Node server | `curriculum.practice()` in the frame loop, 7 stages | per-fly weights/Q-tables/optimizer, brain state, stage, episodes, histories, songs | own `CheckpointManager` latest/best/stage_N/song_N + server files | mirror the same learning state; registry/metrics; resume; continuous practice |
 | `flypaint/` | browser + optional Node server | `trainBatch()` ES worker loop, 6 stages | policy weights + ES optimizer per stage, stage/episode/attempt, seed/RNG, rewards/scores, passed, gallery/prompt memory | own latest/best/stage_N + gallery + runs, atomic server | mirror checkpoint payload; registry/metrics; continuous training loop; resume |
 | `flyfootball/` | Node trainer + browser viewer | `flyfootball/train.mjs` → `Trainer.train()` MAPPO, stages 1–5, self-play, Elo, seasons | actor/critic/Adam, RNG, iteration/episode/stage/season, Elo/pool/curves/reward weights | own `CheckpointStore` latest/best/milestones + runs/replays | NodeStore latest/best/milestone of the same payload; registry/metrics; `--continuous`; PID lock; supervisor |
-| `flycolony/` | Node library (browser viewer not built) | `Simulation.step()` + `trainUpdate()`; no runner existed | full `toJSON`: world, agents, brood, colonies, PPO policy/coordinator, RNG, generations, stats | `toJSON/loadJSON` existed, but nothing called it | new `flycolony/run.mjs` (glue only) with continuous episodes/stages, NodeStore checkpoints, metrics, lock |
+| `flycolony/` | browser viewer + Node headless | `Simulation.step()` + `trainUpdate()`; live viewer frame loop; headless `run.mjs` | full `toJSON`: world, agents, brood, colonies, PPO policy/coordinator, RNG, generations, stats | browser store + auto-resume; headless runner had no caller | browser adapter mirrors full state/curves; new `flycolony/run.mjs` (glue only) trains continuously through episodes/stages with NodeStore + lock |
 | `fruit-fly-torture/` | docs only | none | docs/assets | none | dashboard card only (no training loop to persist) |
 | `flycore/` | shared library | none | adapters/helpers | `persistence.js` | **not modified**; left as the lower-level module persistence |
 
@@ -109,11 +109,9 @@ metrics store and no single Hub.
 - **`fruit-fly-torture/`** has no trainer or simulation; it is documentation and
   assets. It appears on the Hub as a module with "no training loop". There is
   nothing to save.
-- **`flycolony/` has no browser viewer** in the working tree (its PLAN phases
-  beyond the simulation are unchecked). The simulation itself runs headlessly
-  and is now wired through `flycolony/run.mjs`; the Hub opens a placeholder path
-  that does not exist yet. The fallback is the Node runner + registry, which is
-  fully functional. When the viewer lands, add the same adapter script.
+- **`flycolony/`** is wired twice: its browser viewer through
+  `flycolony/flypersist-adapter.js`, and its headless trainer through
+  `flycolony/run.mjs`. Both save the same `sim.toJSON()` payload.
 - **Fly Academy uses `Math.random`**, so exact RNG-state continuation is not
   possible without changing its training logic. Policy, level and counters do
   resume, and the next generation continues from the restored `mu`/`sigma`.
@@ -137,7 +135,12 @@ metrics store and no single Hub.
   mini curves, controls, files, logs.
 - [x] **7. Backups, quota, pruning** — bundle export/import, rolling autosave
   window, storage warnings, stale-temp cleanup.
-- [x] **8. Full test suite** — 29 tests including the Playwright close/reopen and
+- [x] **8. Full test suite** — 34 tests including the Playwright close/reopen and
   single-instance lock.
 - [x] **9. Docs** — `flypersist/README.md`, this plan, `CHANGES.md`, top-level
   README Hub section.
+- [x] **10. Moving logic** — adopted TuragaLab/flybody as the locomotion
+  reference: `flycore/flybody/motion.js` (six-leg tripod gait/adhesion/take-off),
+  `trace.js` + `bridge.py` for real MuJoCo recordings where flybody is
+  installed, and a runnable demo. MuJoCo itself cannot run in this browser repo;
+  that limit is documented rather than hidden.

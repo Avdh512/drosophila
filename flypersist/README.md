@@ -41,7 +41,7 @@ Tests:
 
 ```bash
 cd flypersist
-node --test tests/*.test.mjs     # 29 tests
+node --test tests/*.test.mjs     # 34 tests
 node tests/browser-smoke.mjs     # optional, requires the server on :8123
 ```
 
@@ -304,8 +304,9 @@ Node modules use:
   compress; save time is reported per module. A multi-MB policy save can take
   tens of milliseconds, which is why autosaves are off the hot path where the
   module allows it.
-- **Flycolony has no browser viewer yet.** Its Node runner and registry entry
-  work; the Hub link points at a page that the module still has to build.
+- **Flycolony is wired twice** (browser viewer + headless runner). Its browser
+  canvas is heavier than the other modules on weak GPUs; that is the module's
+  rendering, not the save layer.
 
 ---
 
@@ -322,6 +323,7 @@ Node modules use:
 | `adapters.test.mjs` | every browser module's real get/set codec round-trips; colony sim round-trips policy/RNG/counters |
 | `football-adapter.test.mjs` | football payload saved and restored through the shared store |
 | `browser-close.test.mjs` | Playwright: train → save → **close browser** → reopen → resumed counters; second tab is locked out |
+| `flybody.test.mjs` | six-leg tripod gait, take-off/land, serialisation, trace interpolation |
 
 The browser test is the one that matches the requirement literally. The
 per-module tests use the exact adapter functions the pages use.

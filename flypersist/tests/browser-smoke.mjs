@@ -11,6 +11,7 @@ const pages = [
   ['flymaze', '/flymaze/'],
   ['flymusic', '/flymusic/'],
   ['flypaint', '/flypaint/'],
+  ['flycolony', '/flycolony/'],
 ];
 let failed = 0;
 for (const [name, url] of pages) {

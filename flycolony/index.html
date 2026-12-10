@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Flycolony — Hive of Flies</title>
+  <meta name="description" content="A cutaway orchard where colonies of fruit flies learn to forage, farm, build, trade and fight. Multi-agent PPO, real life cycles, pheromone fields and a history that writes itself." />
+  <meta name="theme-color" content="#0c0a08" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='20' rx='6' ry='8' fill='%23c48345'/%3E%3Ccircle cx='16' cy='11' r='4' fill='%23c48345'/%3E%3Cellipse cx='7' cy='16' rx='6' ry='3.4' transform='rotate(-28 7 16)' fill='%23e8f4f8' opacity='.5'/%3E%3Cellipse cx='25' cy='16' rx='6' ry='3.4' transform='rotate(28 25 16)' fill='%23e8f4f8' opacity='.5'/%3E%3Ccircle cx='14.4' cy='10.2' r='1.5' fill='%23a51620'/%3E%3Ccircle cx='17.6' cy='10.2' r='1.5' fill='%23a51620'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Flycolony home">
+      <span class="brandMark" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <ellipse cx="24" cy="29" rx="7" ry="10" fill="currentColor"/>
+          <circle cx="24" cy="16" r="5.4" fill="currentColor"/>
+          <ellipse cx="13" cy="24" rx="7" ry="3.6" transform="rotate(-26 13 24)" fill="currentColor" opacity=".4"/>
+          <ellipse cx="35" cy="24" rx="7" ry="3.6" transform="rotate(26 35 24)" fill="currentColor" opacity=".4"/>
+          <circle cx="22.2" cy="15.2" r="1.4" fill="#0c0a08"/>
+          <circle cx="25.8" cy="15.2" r="1.4" fill="#0c0a08"/>
+        </svg>
+      </span>
+      <span class="brandText"><b>Flycolony</b><small>Hive of Flies</small></span>
+    </a>
+
+    <div class="chips" aria-label="World state">
+      <span class="chip" id="chipColony">Hive of Flies</span>
+      <span class="chip" id="stageChip">stage 5</span>
+      <span class="chip accent" id="chipGen">gen 1</span>
+      <span class="chip"><i>day</i> <b id="chipDay">1</b></span>
+      <span class="chip"><i>season</i> <b id="chipSeason">spring</b></span>
+      <span class="chip"><i>clock</i> <b id="chipClock">06:00</b></span>
+      <span class="chip hideSm"><i>temp</i> <b id="chipTemp">24°C</b></span>
+      <span class="chip hideSm"><i>RH</i> <b id="chipHumidity">60%</b></span>
+    </div>
+
+    <div class="topActions">
+      <div class="speedGroup" role="group" aria-label="Simulation speed">
+        <button class="glyph" id="btnPause" title="Pause / resume (Space)" aria-label="Pause">❚❚</button>
+        <button data-speed="1" class="active">1×</button>
+        <button data-speed="5">5×</button>
+        <button data-speed="20">20×</button>
+        <button data-speed="100">100×</button>
+      </div>
+      <button class="btn ghost" id="btnSave" title="Save now (Ctrl+S)">Save</button>
+      <button class="btn ghost" id="btnFiles" title="Checkpoints and runs (O)">Files</button>
+      <button class="btn round" id="btnHelp" title="Help (?)">?</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stageWrap" aria-label="3D colony viewer">
+      <canvas id="stage"></canvas>
+      <div class="stageShade" aria-hidden="true"></div>
+
+      <div class="stageTop">
+        <div class="banner" id="alertBanner"></div>
+        <div class="hint" id="stageHint">click a fly · drag to orbit · scroll to zoom</div>
+        <div class="camTag"><span id="modeLabel">god view</span><span class="camSep">/</span><span id="speedLabel">1×</span></div>
+      </div>
+
+      <div class="stageBottom">
+        <div class="stageLegend" aria-hidden="true">
+          <span><i class="sw" style="background:#e0a34a"></i>trail</span>
+          <span><i class="sw" style="background:#c2543f"></i>alarm</span>
+          <span><i class="sw" style="background:#7fc8a9"></i>food scent</span>
+          <span class="dim">pheromone overlay</span>
+        </div>
+        <button class="btn small" id="btnManual">take control</button>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loader"></div>
+        <b>waking the colony</b>
+        <small id="loadingText">building the cutaway…</small>
+      </div>
+      <div class="toast" id="toast"></div>
+    </section>
+
+    <aside class="panel left">
+      <section class="card colonyCard">
+        <div class="cardHead">
+          <div><h2 id="colonyName">Hive of Flies</h2><small class="dim">founder colony · compost edge</small></div>
+          <div class="score"><small>score</small><b id="statScore">0</b></div>
+        </div>
+        <div class="statGrid">
+          <div><small>population</small><b id="statPop">0</b></div>
+          <div><small>adults</small><b id="statAdults">0</b></div>
+          <div><small>brood</small><b id="statBrood">0</b></div>
+          <div><small>energy</small><b id="statEnergy">0</b></div>
+          <div><small>fruit</small><b id="statFood">0</b></div>
+          <div><small>pulp</small><b id="statMaterial">0</b></div>
+          <div><small>research</small><b id="statRp">0</b></div>
+          <div><small>threat</small><b id="statThreat" data-level="calm">calm</b></div>
+          <div><small>tech</small><b id="statTech">0/6</b></div>
+          <div><small>buildings</small><b id="statStructures">0</b></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="cardHead"><h3>Population &amp; economy</h3><small class="dim">live</small></div>
+        <canvas id="popCanvas" class="chart" height="150"></canvas>
+        <div class="legend">
+          <span><i style="background:#e0a34a"></i>population</span>
+          <span><i style="background:#7fae6a"></i>fruit</span>
+          <span><i style="background:#7fa8c8"></i>score</span>
+          <span><i style="background:#a98fc4"></i>brood</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="cardHead"><h3>Colony priorities</h3><small class="dim">learned coordinator</small></div>
+        <div id="priorityList" class="prioList"></div>
+        <p class="note">The coordinator broadcasts six priorities. Flies see them; they are free to ignore them.</p>
+      </section>
+
+      <section class="card">
+        <div class="cardHead"><h3>Emerging roles</h3><small class="dim">k-means · behaviour</small></div>
+        <div id="roleList" class="roleList"></div>
+        <p class="note">No fly is assigned a caste. Clusters are recomputed from what each fly actually did.</p>
+      </section>
+
+      <section class="card">
+        <div class="cardHead"><h3>Tech tree</h3><small class="dim">collective investment</small></div>
+        <div id="techList" class="techList"></div>
+      </section>
+
+      <section class="card hidden" id="rivalBlock">
+        <div class="cardHead"><h3>Rival colony</h3><small class="dim" id="relationVal">0.00</small></div>
+        <div class="statGrid tight">
+          <div><small>population</small><b id="rivalPop">0</b></div>
+          <div><small>fruit</small><b id="rivalFood">0</b></div>
+          <div><small>score</small><b id="rivalScore">0</b></div>
+        </div>
+        <p class="note">Relation drifts with raids and trade. Above +0.25 they exchange fruit when they meet.</p>
+      </section>
+
+      <section class="card">
+        <div class="cardHead"><h3>Hall of champions</h3><small class="dim">PBT</small></div>
+        <div id="hallList" class="hallList"></div>
+      </section>
+    </aside>
+
+    <aside class="panel right">
+      <section class="card">
+        <div class="cardHead"><h3>Camera</h3><small class="dim">five ways in</small></div>
+        <div class="btnRow" id="cameraBtns">
+          <button data-camera="god" class="active">God</button>
+          <button data-camera="zone">Zone</button>
+          <button data-camera="follow">Follow</button>
+          <button data-camera="eye">Fly eye</button>
+          <button data-camera="ant">Ant farm</button>
+        </div>
+        <label class="selectRow"><span>zone</span>
+          <select id="zoneSelect">
+            <option value="orchard">Orchard floor</option>
+            <option value="compost">Compost heap</option>
+            <option value="kitchen">Kitchen shelf</option>
+            <option value="garden">Garden wall</option>
+            <option value="open">Open ground</option>
+          </select>
+        </label>
+        <div class="btnRow wrap">
+          <button data-overlay="pheromone" class="on">Scent</button>
+          <button data-overlay="roles" class="on">Roles</button>
+          <button data-overlay="heat">Traffic</button>
+          <button data-overlay="labels" class="on">Labels</button>
+        </div>
+      </section>
+
+      <section class="card selectedCard empty" id="selectedCard">
+        <div class="cardHead"><h3 id="selTitle">No fly selected</h3><small class="dim">brain view</small></div>
+        <div id="selBody"><p class="muted">Click a fly in the cutaway, or press <kbd>F</kbd> to follow the busiest forager.</p></div>
+        <div id="brainBars" class="brainBars"></div>
+      </section>
+
+      <section class="card rewardPanel">
+        <div class="cardHead"><h3>Reward Lab</h3><small class="dim">live weights</small></div>
+        <p class="note">Changes apply to the next reward tick and are saved with the checkpoint.</p>
+        <label class="slider"><span>eat</span><input type="range" min="0" max="0.12" step="0.002" value="0.05" data-reward="eat" /><output>0.050</output></label>
+        <label class="slider"><span>store</span><input type="range" min="0" max="1" step="0.02" value="0.4" data-reward="deposit" /><output>0.400</output></label>
+        <label class="slider"><span>feed</span><input type="range" min="0" max="1.5" step="0.02" value="0.7" data-reward="feed" /><output>0.700</output></label>
+        <label class="slider"><span>team</span><input type="range" min="0" max="0.12" step="0.002" value="0.035" data-reward="team" /><output>0.035</output></label>
+        <label class="slider"><span>shaping</span><input type="range" min="0" max="1" step="0.02" value="1" data-reward="shaping" /><output>1.00</output></label>
+      </section>
+
+      <section class="card">
+        <div class="cardHead"><h3>God mode</h3><small class="dim">intervene</small></div>
+        <div class="btnRow wrap" id="godTools">
+          <button data-god="fruit">Drop fruit</button>
+          <button data-god="wall">Place wall</button>
+          <button data-god="wasp">Summon wasp</button>
+          <button data-god="rain">Rain</button>
+          <button data-god="drought">Drought</button>
+        </div>
+        <p class="note" id="godHint">Pick a tool, then click the world. Interventions are logged in the chronicle.</p>
+      </section>
+
+      <section class="card timelineCard">
+        <div class="cardHead"><h3>The chronicle</h3><small class="dim">auto-captioned</small></div>
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+
+      <section class="card">
+        <div class="cardHead"><h3>Run</h3><small class="dim" id="saveState">autosave on</small></div>
+        <div class="btnRow wrap">
+          <button id="btnSnap">Snapshot</button>
+          <button id="btnLearn" class="on">Live learning</button>
+          <button id="btnFresh" class="ghost">New colony</button>
+        </div>
+        <label class="selectRow"><span>curriculum</span>
+          <select id="stageSelect">
+            <option value="1">1 · Survive &amp; forage</option>
+            <option value="2">2 · Carry &amp; feed brood</option>
+            <option value="3">3 · Farm, build &amp; tech</option>
+            <option value="4">4 · Predators &amp; wasps</option>
+            <option value="5" selected>5 · Full colony &amp; seasons</option>
+            <option value="6">6 · Two colonies: trade &amp; war</option>
+          </select>
+        </label>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span><b>Flycolony</b> — a stylised civilization, not real eusociality. Fruit flies are solitary; the colony is fiction built on real biology.</span>
+    <span class="footLinks">
+      <a href="../flycolony/README.md">README</a>
+      <a href="../flycolony/PLAN.md">PLAN</a>
+      <a href="../flycolony/REFERENCES.md">References</a>
+      <a href="../flycolony/ASSETS.md">Assets</a>
+      <a href="../README.md">The lab</a>
+    </span>
+  </footer>
+
+  <div class="drawer" id="filesDrawer" aria-hidden="true">
+    <div class="drawerHead">
+      <div><h2>Files</h2><small class="dim">checkpoints · milestones · runs</small></div>
+      <button class="btn round" id="btnFilesClose">×</button>
+    </div>
+    <div id="filesList" class="filesList"><p class="muted">loading…</p></div>
+    <p class="note">Server mode writes real files into <code>flycolony/checkpoints/</code>. Static mode uses IndexedDB and can still download a checkpoint.</p>
+  </div>
+
+  <div class="modal" id="helpModal">
+    <div class="modalCard">
+      <button class="btn round close" id="btnHelpClose">×</button>
+      <h2>How to run a colony</h2>
+      <div class="helpGrid">
+        <div>
+          <h4>Controls</h4>
+          <ul class="keys">
+            <li><kbd>Space</kbd> pause / resume</li>
+            <li><kbd>1</kbd>–<kbd>4</kbd> 1× · 5× · 20× · 100×</li>
+            <li><kbd>C</kbd> cycle camera, <kbd>F</kbd> follow, <kbd>E</kbd> fly eye, <kbd>A</kbd> ant farm</li>
+            <li><kbd>P</kbd> scent overlay, <kbd>R</kbd> role colours, <kbd>H</kbd> traffic heat</li>
+            <li><kbd>G</kbd> drop-fruit tool, <kbd>M</kbd> take control</li>
+            <li><kbd>Ctrl</kbd>+<kbd>S</kbd> save now, <kbd>O</kbd> files, <kbd>?</kbd> this panel</li>
+            <li>Manual flight: <kbd>W</kbd>/<kbd>S</kbd> thrust, <kbd>A</kbd>/<kbd>D</kbd> yaw, <kbd>↑</kbd>/<kbd>↓</kbd> pitch</li>
+          </ul>
+        </div>
+        <div>
+          <h4>What is actually learned</h4>
+          <p>A shared multi-discrete PPO policy controls every fly: move, climb, walk/fly, use and scent. The colony coordinator is a second policy trained with REINFORCE that broadcasts six priorities. Colonies carry an evolved delta genome; weak colonies are rebuilt from champions (PBT).</p>
+          <h4>What is stylised</h4>
+          <p><b>Drosophila are not eusocial.</b> Real flies do not have castes, nurseries or wars. The life cycle (egg → larva → pupa → adult), fermenting fruit, yeast, pheromones, wasps and energy cost of flight are real; the civilization is a fiction on top.</p>
+          <h4>Where things are saved</h4>
+          <p><code>flycolony/checkpoints/</code> (latest, best, per-generation milestones) and <code>flycolony/runs/&lt;timestamp&gt;/</code> (config, metrics, PNG/SVG curves, report, hall). Static hosting falls back to IndexedDB.</p>
+          <p class="note">Hero flies use flycore's continuous flight physics when you take control. MuJoCo is not available in this no-build browser repo; see PLAN.md.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+  <script type="module" src="./flypersist-adapter.js"></script>
+</body>
+</html>

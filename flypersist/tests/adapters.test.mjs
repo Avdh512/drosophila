@@ -126,6 +126,28 @@ test('flypaint adapter round-trips weights, optimizer, rewards and passed stages
   assert.equal(applied.rewards[4][2], 0.6);
 });
 
+test('flycolony browser adapter round-trips the full simulation payload', async () => {
+  const sim = {
+    toJSON: () => ({ time: 12.5, decisions: 50, agents: [{ id: 1 }], colonies: { A: { score: 7 } }, rng: 9 }),
+    loadJSON: (j) => { sim.loaded = j; return true; },
+    summary: () => ({ score: 7, season: 'summer' }),
+    stats: [{ t: 1, score: 2, pop: 10 }, { t: 2, score: 7, pop: 12 }],
+    cfg: { stageKey: 'survive', rewards: {}, viewer: {} },
+    decisions: 50, time: 12.5, generation: 3, seed: 5,
+    agentList: [{ id: 1, alive: true }],
+    agents: [{ id: 1, alive: true }],
+  };
+  const c = { sim, cfg: { preset: 'colony' }, selectFly() {}, lastSavedAt: null, setPaused() {}, setSpeed() {} };
+  const mod = await import('../../flycolony/flypersist-adapter.js');
+  const state = withWindow({ flycolony: c }, () => mod.getState());
+  assert.equal(state.sim.rng, 9);
+  withWindow({ flycolony: c }, () => mod.setState(state));
+  assert.equal(sim.loaded.decisions, 50);
+  const m = withWindow({ flycolony: c }, () => mod.getMetrics());
+  assert.equal(m.generation, 3);
+  assert.equal(m.curves.score.length, 2);
+});
+
 test('flycolony Simulation.toJSON/loadJSON round-trips counters, RNG and policy', async () => {
   const { resolveConfig } = await import('../../flycolony/config.js');
   const { Simulation } = await import('../../flycolony/sim/sim.js');
