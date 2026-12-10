@@ -1,0 +1,11 @@
+{
+  "name": "flypaint",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "Fly Bob Ross — a cozy 3D art classroom where a fruit fly learns to paint, saves every happy accident, and auto-paints prompts.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tools/test-resume.mjs"
+  }
+}

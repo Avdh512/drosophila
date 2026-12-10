@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "id": "stage6_0040_2705423050",
+  "title": "One Quiet Cabin",
+  "stage": 6,
+  "stageName": "Masterpieces",
+  "seed": 2705423050,
+  "counter": 40,
+  "score": 0.904311003790998,
+  "pass": false,
+  "strokes": 319,
+  "colors": [
+    "#5a6d99",
+    "#6b85a7",
+    "#6c92a8",
+    "#7fb2b6",
+    "#80b7ae",
+    "#94c5ab",
+    "#96c6a5",
+    "#cdcfaf",
+    "#cecfb0",
+    "#f8f2dc",
+    "#faf5df",
+    "#f4eed7"
+  ],
+  "tools": [
+    "gradient",
+    "glow",
+    "flat",
+    "round",
+    "fan",
+    "knife",
+    "sponge"
+  ],
+  "seconds": 3.830199999999995,
+  "createdAt": "2026-12-10T10:21:09.931Z",
+  "seedConfig": {
+    "stage": 6,
+    "seed": 2705423050,
+    "masterStyle": [
+      0.55,
+      0.52,
+      0.6,
+      0.55,
+      0.75,
+      0.7,
+      0.55,
+      0.6,
+      0.55,
+      0.75
+    ]
+  },
+  "report": {
+    "metrics": {
+      "score": 0.904311003790998,
+      "visual": 0.925741057288589,
+      "color": 0.921265935800382,
+      "ssim": 0.8456810484067767,
+      "iou": 0.9940682870370371,
+      "coverage": 0.9940682870370371,
+      "mess": 0,
+      "composition": 0.9088096456597502,
+      "balance": 0.9901892226565778,
+      "valueContrast": 0.5644583930025019,
+      "stats": {
+        "targetCount": 6912,
+        "paintCount": 6871,
+        "inter": 6871,
+        "union": 6912
+      },
+      "stage": 6,
+      "seed": 2705423050,
+      "master": false,
+      "style": [
+        0.3872731652736101,
+        0.5211784061437955,
+        0.600734616976828,
+        0.40127326104200367,
+        0.5025233018341386,
+        0.6385144515638634,
+        0.3415064607185144,
+        0.5839848647527355,
+        0.5009217727051314,
+        0.6283693854538883
+      ],
+      "knobs": {
+        "warmth": 0.45109121569152705,
+        "horizon": 0.5381767609215693,
+        "mountain": 0.8404775010349381,
+        "jag": 0.5108276196773024,
+        "snow": 0.626892476375604,
+        "lake": 0.7511829483601249,
+        "trees": 0.5232051685748116,
+        "treeH": 1.0295901620892782,
+        "clouds": 0.5508295954346183,
+        "cabin": 0.6283693854538883,
+        "brush": 1.0402938467907312
+      },
+      "horizon": 0.5454439718987213,
+      "lakeTop": 0.5574439718987213,
+      "lakeBottom": 0.8756805615707464,
+      "bankTop": 0.8856805615707464,
+      "cloudCount": 2,
+      "bigTrees": 2,
+      "cabin": true,
+      "layers": 9,
+      "styleSource": "override"
+    },
+    "pass": false,
+    "free": true,
+    "at": "2026-12-10T10:21:09.886Z"
+  },
+  "style": "oil",
+  "signature": true,
+  "files": {
+    "png": "stage6_0040_2705423050.png",
+    "meta": "stage6_0040_2705423050.json",
+    "strokes": "stage6_0040_2705423050_strokes.json",
+    "beforeAfter": "stage6_0040_2705423050_beforeafter.png",
+    "target": "stage6_0040_2705423050_target.png"
+  }
+}

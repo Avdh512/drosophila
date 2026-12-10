@@ -1,0 +1,14 @@
+# Large training state and generated outputs are not committed.
+checkpoints/*
+!checkpoints/.gitkeep
+gallery/*
+!gallery/samples/
+!gallery/samples/**
+!gallery/.gitkeep
+runs/*
+!runs/.gitkeep
+
+*.tmp
+*.log
+node_modules/
+.DS_Store
