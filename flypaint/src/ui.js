@@ -676,6 +676,19 @@ export class UI {
     }
   }
 
+  setBrain(info = {}) {
+    const neurons = Number(info.neurons) || 720;
+    const synapses = Number(info.synapses) || 19512;
+    const activity = Math.max(0, Math.min(1, Number(info.activity) || 0));
+    const spikes = Number(info.spikes) || 0;
+    const el = $('brainStatus');
+    if (el) {
+      el.textContent = `${neurons} neurons \u00b7 ${synapses.toLocaleString()} synapses \u00b7 ${(activity * 100).toFixed(1)}% active \u00b7 ${spikes} spikes`;
+    }
+    const fill = $('brainFill');
+    if (fill) fill.style.width = `${Math.max(4, Math.round(activity * 100))}%`;
+  }
+
   setAutoStatus(text, live = false) {
     const el = $('autoStatus');
     if (!el) return;

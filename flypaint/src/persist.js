@@ -228,12 +228,13 @@ export class Persist {
       await this.saveText('checkpoints', name, json);
       saved.push(name);
     }
+    let removed = [];
     try {
-      await this.pruneCheckpoints(5);
+      removed = await this.pruneCheckpoints(5);
     } catch (err) {
       this.log(`checkpoint cleanup skipped: ${err.message || err}`);
     }
-    return saved;
+    return removed.length ? saved.filter((name) => !removed.includes(name)) : saved;
   }
 
   // Keep the five strongest checkpoints. latest.ckpt is always kept so the

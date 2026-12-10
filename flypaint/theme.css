@@ -418,6 +418,10 @@ body {
 .confTrack { height: 6px; border: 1px solid rgba(248,241,228,.22); background: rgba(248,241,228,.08); border-radius: 99px; overflow: hidden; }
 .confTrack i { display: block; height: 100%; width: 0; background: var(--butter); transition: width .4s; }
 .confidenceRow b { text-align: right; color: var(--paper); font-weight: 400; }
+.brainRow { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-family: var(--mono); font-size: 7.5px; color: #a99c88; text-transform: uppercase; letter-spacing: .04em; }
+.brainRow span:last-child { color: var(--butter); text-transform: none; letter-spacing: 0; }
+.brainMeter { height: 4px; margin-top: 5px; border-radius: 99px; background: rgba(248,241,228,.08); overflow: hidden; }
+.brainMeter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8fa38a, var(--butter)); transition: width .4s; }
 .mindMeta { margin-top: 9px; font-family: var(--mono); font-size: 7.5px; color: #a99c88; line-height: 1.5; }
 .mindPrompt {
   margin-top: 7px; border-top: 1px solid rgba(248,241,228,.13); padding-top: 6px;

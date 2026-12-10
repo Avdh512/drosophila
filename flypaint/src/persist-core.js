@@ -16,6 +16,7 @@ export function checkpointPayload(state, now = new Date()) {
     episode: state.episode ?? 0,
     attempt: state.attempt ?? 0,
     seed: state.seed ?? 0,
+    brainSeed: state.brainSeed ?? state.seed ?? 0,
     rng: {
       global: state.rng?.global ?? 0,
       episode: state.rng?.episode ?? 0,
@@ -34,6 +35,15 @@ export function checkpointPayload(state, now = new Date()) {
     stats: deepClone(state.stats || {}),
     env: deepClone(state.env || null),
   };
+}
+
+export function checkpointScore(cp) {
+  const best = Number(cp?.best?.score);
+  if (Number.isFinite(best)) return best;
+  const scores = Object.values(cp?.scores || {})
+    .map(Number)
+    .filter((v) => Number.isFinite(v));
+  return scores.length ? Math.max(...scores) : -1;
 }
 
 export function validateCheckpoint(obj) {

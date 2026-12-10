@@ -17,6 +17,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { checkpointScore } from './src/persist-core.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
@@ -134,6 +135,52 @@ async function walk(dir, base = dir, out = [], depth = 0) {
   return out;
 }
 
+// Keep only the five strongest checkpoints. latest.ckpt is always kept so the
+// fly can resume; best.ckpt is kept while it exists. The rest are ranked by
+// best score, then save time.
+async function pruneCheckpoints(dir, limit = 5) {
+  let names = [];
+  try {
+    names = (await fsp.readdir(dir)).filter((n) => n.endsWith('.ckpt'));
+  } catch {
+    return [];
+  }
+  if (names.length <= limit) return [];
+  const entries = [];
+  for (const name of names) {
+    const file = path.join(dir, name);
+    let data = null;
+    let mtime = 0;
+    try {
+      data = JSON.parse(await fsp.readFile(file, 'utf8'));
+    } catch {}
+    try {
+      mtime = (await fsp.stat(file)).mtimeMs;
+    } catch {}
+    entries.push({
+      name,
+      protectedName: name === 'latest.ckpt' || name === 'best.ckpt',
+      score: checkpointScore(data),
+      savedAt: Date.parse(data?.savedAt) || mtime || 0,
+    });
+  }
+  entries.sort((a, b) => {
+    if (a.protectedName !== b.protectedName) return a.protectedName ? -1 : 1;
+    if (b.score !== a.score) return b.score - a.score;
+    return b.savedAt - a.savedAt;
+  });
+  const keep = new Set(entries.slice(0, limit).map((e) => e.name));
+  const removed = [];
+  for (const e of entries) {
+    if (keep.has(e.name)) continue;
+    try {
+      await fsp.unlink(path.join(dir, e.name));
+      removed.push(e.name);
+    } catch {}
+  }
+  return removed;
+}
+
 export async function startServer(opts = {}) {
   const root = path.resolve(opts.root || REPO_ROOT);
   const appDir = path.join(root, 'flypaint');
@@ -214,7 +261,8 @@ export async function startServer(opts = {}) {
         } else {
           await atomicWrite(file, data);
         }
-        return json(res, 200, { ok: true, kind, name: rel, bytes: data.length, path: file });
+        const removed = kind === 'checkpoints' ? await pruneCheckpoints(dirs.checkpoints, 5) : [];
+        return json(res, 200, { ok: true, kind, name: rel, bytes: data.length, path: file, removed });
       }
 
       if (url.pathname === '/api/delete' && (req.method === 'POST' || req.method === 'DELETE')) {

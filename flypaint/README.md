@@ -124,6 +124,15 @@ flowchart TD
 | 5 | Composition | horizon, layers, focal point |
 | 6 | Masterpieces | full seeded landscapes from a prompt |
 
+### The connectome muse
+
+The real **720-neuron / 19,512-synapse MaleCNS v1.0 subgraph** now runs inside
+the painting loop. Its 16 sensory cells are driven by the stage, target, palette
+and attempt number; pooled descending activity plus a small readout biases the
+ten style knobs and adds per-stroke hand variation. The learned Policy still
+draws — the connectome decides the mood, so attempts no longer collapse into one
+repeated picture. The **Fly mind** card shows the live activity and spike count.
+
 **Learning honesty:** stages 1–4 are real Evolution Strategies over a tiny
 stroke policy; stage 6 learns 10 style knobs (warmth, horizon, mountain, snow,
 lake, trees, clouds, cabin…) over the planner. Prompt mode searches that style
@@ -212,7 +221,7 @@ flypaint/
 ├── checkpoints/
 │   ├── latest.ckpt          # overwritten atomically every save / N episodes
 │   ├── best.ckpt            # best score so far
-│   └── stage_N.ckpt         # permanent first-pass milestone
+│   └── stage_N.ckpt         # first-pass milestone (top 5 kept)
 ├── gallery/
 │   ├── stage6_0042_<seed>.png
 │   ├── stage6_0042_<seed>.json          # title, stage, seed, score, strokes…
@@ -238,6 +247,9 @@ memory, gallery ids and a timestamp.
 - **Reset to beginner:** Files → Reset to beginner; old paintings stay on disk
 - **Milestones:** load any `stage_N.ckpt` and replay its painting; stage 1 vs
   stage 6 is the honest progress bar
+- **Top 5 only:** after every save, checkpoints are ranked by best score and the
+  rest are deleted. `latest.ckpt` is always kept so the fly can resume, and
+  `best.ckpt` survives while it exists
 
 ## 📁 Layout
 
