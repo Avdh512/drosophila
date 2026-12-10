@@ -214,6 +214,10 @@ node tools/test-resume.mjs
 
 Expected: **`RESULT: 15 passed, 0 failed`**.
 
+```bash
+node tools/test-retention.mjs   # top-5 checkpoint pruning
+```
+
 ## 💾 What gets saved
 
 ```text
@@ -245,8 +249,8 @@ memory, gallery ids and a timestamp.
 - **Resume:** startup reads `latest.ckpt` automatically and shows what loaded.
   `?fresh=1` starts a clean fly
 - **Reset to beginner:** Files → Reset to beginner; old paintings stay on disk
-- **Milestones:** load any `stage_N.ckpt` and replay its painting; stage 1 vs
-  stage 6 is the honest progress bar
+- **Milestones:** load any surviving `stage_N.ckpt` and replay its painting;
+  stage 1 vs stage 6 is the honest progress bar when both make the top five
 - **Top 5 only:** after every save, checkpoints are ranked by best score and the
   rest are deleted. `latest.ckpt` is always kept so the fly can resume, and
   `best.ckpt` survives while it exists
