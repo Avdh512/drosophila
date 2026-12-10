@@ -2,57 +2,689 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Drosophila — a fruit-fly lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drosophila — six experiments in a fruit-fly lab</title>
+<meta name="description" content="Six playable experiments built on real MaleCNS connectome data: teach a fly mathematics, race four RL algorithms, hunt in a kitchen, escape a tower, start a band, paint a landscape.">
+<meta name="theme-color" content="#f3e8d2">
+<meta property="og:title" content="Drosophila — six experiments in a fruit-fly lab">
+<meta property="og:description" content="Real brains. Real learning. No backend. Six playable fruit-fly experiments on real MaleCNS data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://avdh512.github.io/drosophila/">
+<meta property="og:image" content="https://avdh512.github.io/drosophila/flycademy/assets/hero.jpg">
+<link rel="icon" href="flycademy/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#1b241f;--cream:#efe6cf;--dim:#9dab98;--blue:#6b91cf;--coral:#d0694f;--line:rgba(239,230,207,.16)}
+  :root{
+    --paper:#f3e8d2;
+    --paper-2:#ecdcbe;
+    --card:#fffaf0;
+    --ink:#17233d;
+    --ink-2:#24365c;
+    --red:#b8352a;
+    --red-2:#96281f;
+    --gold:#c2934a;
+    --muted:#5d615f;
+    --line:rgba(23,35,61,.2);
+    --shadow:10px 12px 0 rgba(23,35,61,.14);
+    --radius:14px;
+    --wrap:min(1180px,calc(100% - 48px));
+    --display:"Anton",Impact,sans-serif;
+    --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+    --body:"Source Sans 3",system-ui,sans-serif;
+    --mono:"DM Mono",ui-monospace,monospace;
+  }
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 100% 0%,rgba(107,145,207,.10),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(208,105,79,.08),transparent 60%),var(--ink);color:var(--cream);font-family:"Quicksand",system-ui,sans-serif;display:grid;place-items:center;padding:40px 20px}
-  .wrap{width:min(880px,100%)}
-  h1{font-size:34px;margin:0 0 6px;font-weight:700}
-  p.lead{color:var(--dim);margin:0 0 28px;font-size:15px;line-height:1.6}
-  .grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
-  a.card{display:block;padding:20px;border:1px solid var(--line);border-radius:20px;background:rgba(20,28,23,.45);color:inherit;text-decoration:none;transition:.2s}
-  a.card:hover{border-color:rgba(239,230,207,.32);background:rgba(30,40,34,.6);transform:translateY(-2px)}
-  a.card b{display:block;font-size:18px;margin-bottom:6px}
-  a.card span{display:block;color:var(--dim);font-size:13px;line-height:1.5}
-  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:8px;box-shadow:0 0 8px var(--blue)}
-  footer{margin-top:26px;color:rgba(239,230,207,.38);font-size:12px;line-height:1.7}
-  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 620px at 12% -5%,#faf1df 0%,transparent 62%),
+      radial-gradient(900px 520px at 100% 8%,#efdfc3 0%,transparent 55%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    opacity:.55;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  }
+  ::selection{background:var(--red);color:#fff}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:var(--wrap);margin-inline:auto;position:relative;z-index:1}
+  .skip{position:absolute;left:16px;top:-64px;z-index:99;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:8px;text-decoration:none;font-family:var(--cond);letter-spacing:.08em;text-transform:uppercase;transition:top .2s}
+  .skip:focus{top:16px}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin:0 0 14px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .eyebrow .star{width:12px;height:12px;flex:none}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:48px;padding:0 22px;
+    border:2px solid var(--ink);border-radius:8px;
+    font-family:var(--cond);font-weight:700;font-size:16px;letter-spacing:.09em;text-transform:uppercase;
+    text-decoration:none;background:var(--card);color:var(--ink);
+    box-shadow:4px 4px 0 var(--ink);
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;
+    cursor:pointer;
+  }
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .btn-red{background:var(--red);color:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+  .btn-red:hover{background:var(--red-2)}
+  .btn-ghost{background:transparent;box-shadow:none}
+  .btn-ghost:hover{background:var(--card);box-shadow:4px 4px 0 var(--ink);transform:none}
+  .btn .arw{font-size:19px;line-height:0;transform:translateY(-1px)}
+
+  /* top bar */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,232,210,.94);
+    border-bottom:2px solid var(--ink);
+    backdrop-filter:blur(8px);
+  }
+  .topbar-in{display:flex;align-items:center;gap:28px;min-height:74px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+  .brand-mark{
+    width:43px;height:43px;border:2px solid var(--ink);border-radius:10px;
+    background:var(--ink);color:var(--paper);display:grid;place-items:center;
+    box-shadow:3px 3px 0 rgba(23,35,61,.22);
+  }
+  .brand-mark svg{width:26px;height:26px}
+  .brand-txt{line-height:1;display:flex;flex-direction:column;gap:4px}
+  .brand-txt b{font-family:var(--display);font-size:25px;letter-spacing:.02em;font-weight:400}
+  .brand-txt span{font-family:var(--mono);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--red)}
+  .nav{display:flex;align-items:center;gap:26px;margin-left:auto}
+  .nav a{
+    font-family:var(--cond);font-weight:600;font-size:14px;letter-spacing:.13em;text-transform:uppercase;
+    text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .18s,color .18s;
+  }
+  .nav a:hover{border-color:var(--red);color:var(--red)}
+  .top-cta{min-height:42px;padding:0 16px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+  .top-cta svg{width:17px;height:17px}
+
+  /* hero */
+  .hero{padding:58px 0 46px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+  .hero-grid>*,.grid>*,.data-grid>*,.boxes>*{min-width:0}
+  .hero h1{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(52px,7.1vw,104px);
+    line-height:.9;
+    letter-spacing:-.01em;
+    text-transform:uppercase;
+    margin:0 0 24px;
+    text-wrap:balance;
+  }
+  .hero h1 span{display:block}
+  .hero h1 .red{color:var(--red)}
+  .hero h1 .outline{
+    color:transparent;-webkit-text-stroke:2px var(--ink);
+    text-shadow:none;
+  }
+  .hero-lead{font-size:18px;max-width:530px;color:#33405a;margin:0 0 26px}
+  .hero-lead strong{color:var(--ink)}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+  .mini-stats{display:flex;gap:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:12px 0;max-width:530px}
+  .mini-stats div{flex:1;padding:0 16px;border-left:1px solid var(--line)}
+  .mini-stats div:first-child{padding-left:0;border-left:0}
+  .mini-stats b{display:block;font-family:var(--cond);font-weight:700;font-size:30px;line-height:1;letter-spacing:.01em}
+  .mini-stats span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+
+  .hero-visual{position:relative;display:grid;place-items:center;min-height:590px}
+  .stack{position:relative;width:min(100%,520px);height:560px}
+  .tcard{
+    position:absolute;width:298px;
+    background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:10px;
+    box-shadow:12px 14px 0 rgba(23,35,61,.16);
+    transition:transform .3s ease,box-shadow .3s ease;
+    text-decoration:none;color:var(--ink);
+  }
+  .tcard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top center;border:2px solid var(--ink);border-radius:8px;background:var(--ink)}
+  .tmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 3px 9px}
+  .tmeta .num{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+  .tmeta .tag{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--red);border:1px solid currentColor;border-radius:20px;padding:2px 8px}
+  .tname{font-family:var(--cond);font-weight:700;font-size:24px;letter-spacing:.03em;text-transform:uppercase;line-height:1;padding:0 3px 4px}
+  .tsub{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 3px 4px}
+  .tcard.c1{top:26px;left:4%;transform:rotate(-10deg);z-index:1}
+  .tcard.c2{top:0;right:0;transform:rotate(7deg);z-index:2}
+  .tcard.c3{top:218px;left:19%;transform:rotate(-2deg);z-index:3;box-shadow:16px 18px 0 rgba(23,35,61,.2)}
+  .tcard:hover{transform:rotate(0) translateY(-8px);z-index:9;box-shadow:18px 20px 0 rgba(23,35,61,.22)}
+  .stamp{
+    position:absolute;right:2%;bottom:8px;z-index:6;
+    width:104px;height:104px;border-radius:50%;border:2px dashed var(--red);
+    display:grid;place-items:center;text-align:center;
+    font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);
+    background:rgba(243,232,210,.9);transform:rotate(-8deg);
+    line-height:1.5;
+  }
+  .stamp b{display:block;font-family:var(--cond);font-size:21px;letter-spacing:.04em;line-height:1}
+  .tape{
+    position:absolute;left:12%;top:-8px;z-index:7;width:112px;height:28px;
+    background:rgba(194,147,74,.34);border:1px solid rgba(194,147,74,.45);
+    transform:rotate(-4deg);
+  }
+
+  /* ticker */
+  .ticker{
+    position:relative;
+    background:var(--ink);color:var(--paper);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+    overflow:hidden;user-select:none;
+  }
+  .ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:56px;z-index:2;pointer-events:none}
+  .ticker::before{left:0;background:linear-gradient(90deg,var(--ink),rgba(23,35,61,0))}
+  .ticker::after{right:0;background:linear-gradient(270deg,var(--ink),rgba(23,35,61,0))}
+  .ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
+  .ticker-track span{
+    display:inline-flex;align-items:center;gap:20px;padding:12px 20px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
+  }
+  .ticker-track .dot{color:var(--red);font-size:16px;line-height:0}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track{animation:none}
+    html{scroll-behavior:auto}
+    *{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  }
+
+  /* sections */
+  .section{padding:82px 0}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:30px;flex-wrap:wrap}
+  .section-head h2{
+    font-family:var(--display);font-weight:400;text-transform:uppercase;
+    font-size:clamp(36px,4.6vw,60px);line-height:.94;margin:0;letter-spacing:.005em;
+  }
+  .section-head p{max-width:440px;margin:0;color:#42506a;font-size:16.5px}
+  .rule{height:3px;background:var(--ink);border:0;margin:0 0 26px}
+  .section-head .eyebrow{margin-bottom:10px}
+
+  /* cards grid */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .pcard{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+  .pcard-in{
+    height:100%;display:flex;flex-direction:column;background:var(--card);
+    border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;
+    box-shadow:7px 8px 0 rgba(23,35,61,.14);
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .pcard:hover .pcard-in{transform:translate(-3px,-3px);box-shadow:11px 12px 0 rgba(23,35,61,.18)}
+  .pcard:focus-visible{outline-offset:5px}
+  .pcard-top{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 12px;border-bottom:2px solid var(--ink);background:var(--paper-2);
+  }
+  .pcard-top .num{font-family:var(--mono);font-size:10px;letter-spacing:.12em}
+  .pcard-top .tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);border:1px solid currentColor;border-radius:20px;padding:2px 8px}
+  .pcard-photo{border-bottom:2px solid var(--ink);background:var(--ink)}
+  .pcard-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;transition:transform .35s ease}
+  .pcard:hover .pcard-photo img{transform:scale(1.03)}
+  .pcard-body{padding:16px 16px 17px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .pcard-body h3{font-family:var(--cond);font-weight:700;font-size:29px;line-height:.98;letter-spacing:.02em;text-transform:uppercase;margin:0}
+  .pcard-body p{margin:0;font-size:14.5px;line-height:1.5;color:#3e4b62;min-height:62px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+  .facts span{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:4px;padding:3px 7px;color:#3d4a62;background:rgba(243,232,210,.5);
+  }
+  .pcard-cta{
+    display:flex;align-items:center;justify-content:space-between;
+    border-top:1px solid var(--line);margin-top:12px;padding-top:11px;
+    font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);
+  }
+  .pcard-cta .arw{font-size:19px;transition:transform .2s}
+  .pcard:hover .pcard-cta .arw{transform:translateX(4px)}
+  .new{
+    position:absolute;top:-9px;right:10px;z-index:2;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--red);color:#fff;padding:4px 8px;border:1px solid var(--ink);border-radius:4px;
+    box-shadow:2px 2px 0 var(--ink);transform:rotate(2deg);
+  }
+
+  /* how it works */
+  .how{background:linear-gradient(180deg,rgba(236,220,190,.55),rgba(236,220,190,.2));border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card);box-shadow:8px 9px 0 rgba(23,35,61,.12)}
+  .box{padding:24px 24px 26px;border-left:2px solid var(--ink)}
+  .box:first-child{border-left:0}
+  .box-ico{width:42px;height:42px;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;margin-bottom:14px;background:var(--paper-2);color:var(--ink)}
+  .box-ico svg{width:22px;height:22px}
+  .box h3{font-family:var(--cond);font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 7px}
+  .box p{margin:0;font-size:14.5px;color:#3f4c64;line-height:1.55}
+  .box p b{color:var(--ink)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+  .step{position:relative;padding:0 0 0 40px}
+  .step .n{
+    position:absolute;left:0;top:-2px;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;
+    display:grid;place-items:center;font-family:var(--mono);font-size:11px;background:var(--card);box-shadow:2px 2px 0 var(--ink);
+  }
+  .step b{display:block;font-family:var(--cond);font-size:17px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+  .step span{font-size:13.5px;color:#46536b;line-height:1.45;display:block}
+
+  /* data */
+  .data{background:var(--ink);color:var(--paper);border-top:2px solid var(--ink);position:relative;overflow:hidden}
+  .data::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+  .data .wrap{position:relative;z-index:2}
+  .data-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+  .data .eyebrow{color:#e8b46a}
+  .data h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(36px,4.4vw,58px);line-height:.94;margin:0 0 16px}
+  .data p{color:#c9cee0;font-size:16.5px;margin:0 0 24px;max-width:520px}
+  .data-stats{display:grid;grid-template-columns:1fr 1fr;border:2px solid rgba(243,232,210,.34);border-radius:12px;overflow:hidden}
+  .dstat{padding:18px 20px;border-left:1px solid rgba(243,232,210,.22);border-top:1px solid rgba(243,232,210,.22)}
+  .dstat:nth-child(1),.dstat:nth-child(2){border-top:0}
+  .dstat:nth-child(odd){border-left:0}
+  .dstat b{display:block;font-family:var(--cond);font-weight:700;font-size:38px;line-height:1;color:#fff}
+  .dstat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#aeb7cf;margin-top:7px}
+  .note{
+    background:rgba(243,232,210,.07);border:2px solid rgba(243,232,210,.32);border-left:6px solid var(--gold);
+    border-radius:10px;padding:20px 22px;
+  }
+  .note b{display:block;font-family:var(--cond);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#e8b46a;margin-bottom:7px}
+  .note p{font-size:14.5px;color:#d5d9e6;margin:0}
+  .data a{color:#f0c47c;text-underline-offset:3px}
+
+  /* cta */
+  .cta{padding:70px 0}
+  .cta-in{
+    display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
+    background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:16px;
+    padding:34px 38px;box-shadow:10px 12px 0 rgba(23,35,61,.2);
+  }
+  .cta-in h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.6vw,48px);line-height:.96;margin:0}
+  .cta-in p{margin:6px 0 0;font-size:15.5px;color:rgba(255,255,255,.86);max-width:560px}
+  .cta-in .btn{flex:none;background:var(--card);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+  .cta-in .btn:hover{background:#fff}
+
+  /* footer */
+  footer{background:var(--ink);color:#c8cddd;border-top:2px solid var(--ink);padding:44px 0 34px;font-size:14px}
+  .foot-grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap}
+  .foot-brand{max-width:360px}
+  .foot-brand .brand-txt b{color:var(--paper);font-size:22px}
+  .foot-brand .brand-txt span{color:#e8b46a}
+  .foot-brand p{margin:12px 0 0;font-size:13.5px;color:#9fa8c1;line-height:1.6}
+  .foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+  .foot-col b{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#e8b46a;margin-bottom:10px}
+  .foot-col a{display:block;text-decoration:none;color:#c8cddd;font-size:14px;padding:3px 0;transition:color .18s}
+  .foot-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(243,232,210,.16);margin-top:32px;padding-top:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#8d97b1}
+  .foot-bottom span{display:inline-flex;align-items:center;gap:8px}
+
+  /* responsive */
+  @media (max-width:1040px){
+    .hero-grid{grid-template-columns:1fr;gap:20px}
+    .hero-visual{min-height:540px;margin-top:10px}
+    .stack{transform:scale(.94);transform-origin:top center}
+    .hero-lead{max-width:640px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .data-grid{grid-template-columns:1fr;gap:30px}
+    .steps{grid-template-columns:repeat(2,1fr);gap:22px}
+  }
+  @media (max-width:820px){
+    .nav > a:not(.top-cta){display:none}
+    .nav{gap:0}
+    .boxes{grid-template-columns:1fr}
+    .box{border-left:0;border-top:2px solid var(--ink)}
+    .box:first-child{border-top:0}
+    .section{padding:64px 0}
+    .hero{padding-top:40px}
+    .mini-stats{max-width:none}
+  }
+  @media (max-width:640px){
+    :root{--wrap:calc(100% - 32px)}
+    body{font-size:16px}
+    .topbar-in{min-height:66px;gap:12px}
+    .brand-mark{width:38px;height:38px}
+    .brand-txt b{font-size:21px}
+    .brand-txt span{font-size:8px;letter-spacing:.24em}
+    .top-cta{padding:0 12px;font-size:12.5px;min-height:38px}
+    .top-cta .lbl{display:none}
+    .hero h1{font-size:clamp(46px,15vw,74px)}
+    .hero-actions .btn{flex:1 1 100%;justify-content:center}
+    .mini-stats b{font-size:26px}
+    .hero-visual{min-height:470px;margin-top:6px}
+    .stack{height:440px;width:100%;max-width:420px;transform:scale(.78);transform-origin:top center;margin-inline:auto}
+    .eyebrow .star:last-child{display:none}
+    .grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .cta-in{padding:26px 22px}
+    .cta-in .btn{width:100%}
+    .dstat b{font-size:31px}
+    .foot-cols{gap:34px}
+    .section-head p{font-size:15px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Drosophila</h1>
-  <p class="lead">A fruit-fly lab: teaching flies mathematics with reinforcement learning, on top of real MaleCNS connectome data.</p>
-  <div class="grid">
-    <a class="card" href="fly-lab/projects/fly-academy/index.html">
-      <b><span class="dot"></span>Fly Academy</b>
-      <span>One fly, a desk, a curriculum: linear → systems → quadratics. Cross-entropy policy search, a memory panel, and 139,659 real soma positions.</span>
+<a class="skip" href="#sets">Skip to the experiments</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="Drosophila lab home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <ellipse cx="16" cy="19.5" rx="4.2" ry="7.4" fill="currentColor"/>
+          <circle cx="16" cy="9.6" r="3.1" fill="currentColor"/>
+          <ellipse cx="8.6" cy="15.5" rx="5.2" ry="2.5" transform="rotate(-28 8.6 15.5)" fill="currentColor" opacity=".72"/>
+          <ellipse cx="23.4" cy="15.5" rx="5.2" ry="2.5" transform="rotate(28 23.4 15.5)" fill="currentColor" opacity=".72"/>
+          <ellipse cx="12.4" cy="13.2" rx="4.4" ry="2.1" transform="rotate(-42 12.4 13.2)" fill="currentColor" opacity=".45"/>
+          <ellipse cx="19.6" cy="13.2" rx="4.4" ry="2.1" transform="rotate(42 19.6 13.2)" fill="currentColor" opacity=".45"/>
+          <path d="M12 25.8 9.6 29m10.4-3.2L22.4 29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>Drosophila</b><span>★ The fruit-fly lab ★</span></span>
     </a>
-    <a class="card" href="flycademy/index.html">
-      <b><span class="dot" style="background:var(--coral);box-shadow:0 0 8px var(--coral)"></span>Flycademy</b>
-      <span>Four cartoon flies, four RL algorithms, one real MaleCNS subgraph.</span>
-    </a>
-    <a class="card" href="flymaze/index.html">
-      <b><span class="dot" style="background:var(--cream);box-shadow:0 0 8px var(--cream)"></span>Flymaze</b>
-      <span>Four flies, four sides, one glowing middle. A multi-floor escape tower with a shared REINFORCE policy, compound eyes and saved flight-path maps.</span>
-    </a>
-    <a class="card" href="flyhunt/index.html" style="grid-column:1/-1">
-      <b><span class="dot" style="background:var(--blue);box-shadow:0 0 8px var(--blue)"></span>Flyhunt — Kitchen Hunter</b>
-      <span>A real Drosophila hunts a spookable bug in a warm kitchen. Two 700-lens compound eyes, a 720-neuron brain panel, stamina, hazards, rescues and a live autopilot trainer.</span>
-    </a>
-    <a class="card" href="flymusic/index.html" style="grid-column:1/-1">
-      <b><span class="dot" style="background:#d4ad62;box-shadow:0 0 8px #d4ad62"></span>Flymusic — The Fly Band Studio</b>
-      <span>A cozy 3D studio where five flies learn ukulele, rhythm, chords and songs from zero. Seven-stage curriculum, real 720-neuron MaleCNS brains, live DAW monitors, original compositions and save-everything checkpoints.</span>
-    </a>
-    <a class="card" href="flypaint/index.html" style="grid-column:1/-1">
-      <b><span class="dot" style="background:#c87245;box-shadow:0 0 8px #c87245"></span>Fly Bob Ross — Happy Little Flies</b>
-      <span>A warm 3D painting classroom where a fruit fly learns to hold a brush, mix colour, compose a landscape and paint seeded masterpieces. Prompt auto-paint, real canvas, fly POV, gallery, timelapse replay and save-everything checkpoints.</span>
-    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#sets">The sets</a>
+      <a href="#how">How it works</a>
+      <a href="#data">The data</a>
+      <a class="btn top-cta" href="https://github.com/Avdh512/drosophila" target="_blank" rel="noopener" aria-label="Drosophila on GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="lbl">GitHub</span>
+      </a>
+    </nav>
   </div>
-  <footer>MaleCNS v1.0 · 166,606 neurons · 25,574,615 edges · CC-BY<br>
-  <a href="https://github.com/Avdh512/drosophila" style="color:var(--dim)">source on GitHub</a></footer>
-</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">
+          <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.95 6.26 6.87.8-5.08 4.7 1.36 6.77L12 17.2l-6.1 3.33 1.36-6.77-5.08-4.7 6.87-.8L12 2Z"/></svg>
+          Six experiments · real MaleCNS data
+          <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.95 6.26 6.87.8-5.08 4.7 1.36 6.77L12 17.2l-6.1 3.33 1.36-6.77-5.08-4.7 6.87-.8L12 2Z"/></svg>
+        </p>
+        <h1>
+          <span>Fruit flies.</span>
+          <span>Real brains.</span>
+          <span class="red">No backend.</span>
+        </h1>
+        <p class="hero-lead">
+          Six playable experiments built on a real <strong>MaleCNS connectome</strong>.
+          Teach a fly mathematics, race four learners against a spider, hunt a bug,
+          climb a tower, start a band or paint a mountain — then watch it learn.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#sets">Open the sets <span class="arw" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+        <div class="mini-stats">
+          <div><b>6</b><span>playable experiments</span></div>
+          <div><b>720</b><span>real neurons, live</span></div>
+          <div><b>0</b><span>backend required</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Three featured experiments">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="stack">
+          <a class="tcard c1" href="flymaze/">
+            <div class="tmeta"><span class="num">FLYMAZE · 004</span><span class="tag">Maze</span></div>
+            <img src="flymaze/assets/hero.jpg" width="1280" height="800" alt="Flymaze: four flies in a yellow escape tower" fetchpriority="high">
+            <div class="tname">Flymaze</div>
+            <div class="tsub">Escape the tower</div>
+          </a>
+          <a class="tcard c2" href="flyhunt/">
+            <div class="tmeta"><span class="num">FLYHUNT · 003</span><span class="tag">Hunt</span></div>
+            <img src="flyhunt/assets/hero.jpg" width="1280" height="800" alt="Flyhunt: a realistic fly hunting a bug in a kitchen" fetchpriority="high">
+            <div class="tname">Flyhunt</div>
+            <div class="tsub">Kitchen hunter</div>
+          </a>
+          <a class="tcard c3" href="flycademy/">
+            <div class="tmeta"><span class="num">FLYCADEMY · 002</span><span class="tag">RL race</span></div>
+            <img src="flycademy/assets/hero.jpg" width="1253" height="835" alt="Flycademy: four flies on four trays with stereo eye cameras" fetchpriority="high">
+            <div class="tname">Flycademy</div>
+            <div class="tsub">Four learners, one spider</div>
+          </a>
+        </div>
+        <div class="stamp" aria-hidden="true"><span><b>6</b>live<br>experiments</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>166,606 neurons in the full dataset <i class="dot">★</i> 25,574,615 edges <i class="dot">★</i> 720-neuron live subgraph <i class="dot">★</i> 19,512 real synapses <i class="dot">★</i> ES · REINFORCE · CEM · ARS <i class="dot">★</i> zero backend <i class="dot">★</i></span>
+      <span>166,606 neurons in the full dataset <i class="dot">★</i> 25,574,615 edges <i class="dot">★</i> 720-neuron live subgraph <i class="dot">★</i> 19,512 real synapses <i class="dot">★</i> ES · REINFORCE · CEM · ARS <i class="dot">★</i> zero backend <i class="dot">★</i></span>
+    </div>
+  </div>
+
+  <section class="section" id="sets">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">★ The sets · 2026 collection ★</p>
+          <h2>Six experiments.<br>Pick a card.</h2>
+        </div>
+        <p>Every set is a self-contained folder with its own <code>index.html</code> — no install, no build, no server-side brain. Open one and it runs.</p>
+      </div>
+      <hr class="rule">
+
+      <div class="grid">
+        <a class="pcard" href="fly-lab/projects/fly-academy/">
+          <span class="pcard-in">
+            <span class="pcard-top"><span class="num">#001 · MATH</span><span class="tag">CEM / ES</span></span>
+            <span class="pcard-photo"><img src="fly-lab/projects/fly-academy/preview.png" width="1400" height="900" alt="Fly Academy: a fly at a desk solving a linear equation with a live plot" loading="lazy"></span>
+            <span class="pcard-body">
+              <h3>Fly Academy</h3>
+              <p>One fly, one desk, one curriculum. She learns linear equations, systems and quadratics by trial and error — then you can ask her one.</p>
+              <span class="facts"><span>1 fly</span><span>9 levels</span><span>real brain card</span></span>
+              <span class="pcard-cta">Play the set <span class="arw" aria-hidden="true">→</span></span>
+            </span>
+          </span>
+        </a>
+
+        <a class="pcard" href="flycademy/">
+          <span class="pcard-in">
+            <span class="pcard-top"><span class="num">#002 · RL RACE</span><span class="tag">4 algorithms</span></span>
+            <span class="pcard-photo"><img src="flycademy/assets/hero.jpg" width="1253" height="835" alt="Flycademy: four trays with flies, eye cameras and live standings" loading="lazy"></span>
+            <span class="pcard-body">
+              <h3>Flycademy</h3>
+              <p>Four cartoon flies, four learners and a spider with agency. A 16-cell retina, a 720-neuron subgraph, and matches that never end.</p>
+              <span class="facts"><span>4 flies</span><span>ES · PG · CEM · ARS</span><span>forever</span></span>
+              <span class="pcard-cta">Watch the race <span class="arw" aria-hidden="true">→</span></span>
+            </span>
+          </span>
+        </a>
+
+        <a class="pcard" href="flyhunt/">
+          <span class="new">New · Dec 2026</span>
+          <span class="pcard-in">
+            <span class="pcard-top"><span class="num">#003 · HUNT</span><span class="tag">Compound eyes</span></span>
+            <span class="pcard-photo"><img src="flyhunt/assets/hero.jpg" width="1280" height="800" alt="Flyhunt: the fly over a fruit bowl with compound-eye views and a HUD" loading="lazy"></span>
+            <span class="pcard-body">
+              <h3>Flyhunt</h3>
+              <p>A real Drosophila hunts a spookable bug in a warm kitchen. Two ~700-lens eyes, a live brain panel, and a visitor who swats.</p>
+              <span class="facts"><span>2 × 700 lenses</span><span>720 neurons</span><span>hazards</span></span>
+              <span class="pcard-cta">Start the hunt <span class="arw" aria-hidden="true">→</span></span>
+            </span>
+          </span>
+        </a>
+
+        <a class="pcard" href="flymaze/">
+          <span class="new">New · Dec 2026</span>
+          <span class="pcard-in">
+            <span class="pcard-top"><span class="num">#004 · MAZE</span><span class="tag">REINFORCE</span></span>
+            <span class="pcard-photo"><img src="flymaze/assets/hero.jpg" width="1280" height="800" alt="Flymaze: four flies climbing a multi-floor yellow escape tower" loading="lazy"></span>
+            <span class="pcard-body">
+              <h3>Flymaze</h3>
+              <p>Four flies, four sides, one glowing hub. Find the middle, climb the tower, leave a pheromone memory — and save the path out.</p>
+              <span class="facts"><span>4 flies</span><span>25 → 8 → 4</span><span>saved paths</span></span>
+              <span class="pcard-cta">Climb the tower <span class="arw" aria-hidden="true">→</span></span>
+            </span>
+          </span>
+        </a>
+
+        <a class="pcard" href="flymusic/">
+          <span class="new">New · Dec 2026</span>
+          <span class="pcard-in">
+            <span class="pcard-top"><span class="num">#005 · MUSIC</span><span class="tag">7 stages</span></span>
+            <span class="pcard-photo"><img src="flymusic/assets/hero.jpg" width="1280" height="800" alt="Flymusic: five flies in a cozy studio with a ukulele, keyboard and drums" loading="lazy"></span>
+            <span class="pcard-body">
+              <h3>Flymusic</h3>
+              <p>Five flies learn the ukulele from zero: touch, notes, rhythm, chords, band sync and original songs. Every take is saved.</p>
+              <span class="facts"><span>5 flies</span><span>real connectomes</span><span>WAV · MIDI</span></span>
+              <span class="pcard-cta">Join the band <span class="arw" aria-hidden="true">→</span></span>
+            </span>
+          </span>
+        </a>
+
+        <a class="pcard" href="flypaint/">
+          <span class="new">New · Dec 2026</span>
+          <span class="pcard-in">
+            <span class="pcard-top"><span class="num">#006 · PAINT</span><span class="tag">Bob Ross</span></span>
+            <span class="pcard-photo"><img src="flypaint/assets/hero.jpg" width="1280" height="800" alt="Flypaint: a cozy painting classroom with an easel, fly POV and tools" loading="lazy"></span>
+            <span class="pcard-body">
+              <h3>Flypaint</h3>
+              <p>A cozy art school where a fly learns the brush, mixes happy colours and auto-paints seeded landscapes from a prompt.</p>
+              <span class="facts"><span>6 stages</span><span>1024×768 canvas</span><span>gallery</span></span>
+              <span class="pcard-cta">Start a painting <span class="arw" aria-hidden="true">→</span></span>
+            </span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">★ How it works ★</p>
+          <h2>Real data.<br>Real learning. No tricks.</h2>
+        </div>
+        <p>Each experiment is a small, honest system: a fixed connectome, a compact learner, and a browser doing all the work.</p>
+      </div>
+      <hr class="rule">
+
+      <div class="boxes">
+        <div class="box">
+          <div class="box-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 1 6 0v1a3 3 0 0 1 2 2.8V17a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V6.8A3 3 0 0 1 9 4V3Z"/><path d="M9 8h6M9 12h6M9 16h6"/></svg>
+          </div>
+          <h3>Real connectome</h3>
+          <p>A <b>720-neuron, 19,512-synapse</b> subgraph of MaleCNS v1.0 runs live. Real cell types, real signs, fixed weights.</p>
+        </div>
+        <div class="box">
+          <div class="box-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 5-7"/></svg>
+          </div>
+          <h3>Real learning</h3>
+          <p>ES, REINFORCE, CEM, ARS and Q-learning — implemented from the papers. <b>No labels, no backprop, no RL library.</b></p>
+        </div>
+        <div class="box">
+          <div class="box-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5Z"/></svg>
+          </div>
+          <h3>No backend</h3>
+          <p>Static files, no bundler, no <b>npm install</b>. Training runs in a Web Worker; saves use IndexedDB or an optional tiny Node server.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><span class="n">1</span><b>Pick a card</b><span>Open any set from the grid above.</span></div>
+        <div class="step"><span class="n">2</span><b>Press play</b><span>Training starts in the browser.</span></div>
+        <div class="step"><span class="n">3</span><b>Watch it learn</b><span>Curves, catches, songs, paintings.</span></div>
+        <div class="step"><span class="n">4</span><b>Keep the best</b><span>Saves resume when you come back.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section data" id="data">
+    <div class="wrap data-grid">
+      <div>
+        <p class="eyebrow">★ The real data ★</p>
+        <h2>166,606 neurons.<br>One honest subgraph.</h2>
+        <p>The full MaleCNS v1.0 release is far too large for a live browser trainer — fixed weights, tens of MB, billions of updates per generation. So the lab ships a real subgraph and trains a readout on top.</p>
+        <div class="data-stats">
+          <div class="dstat"><b>166,606</b><span>valid bodies</span></div>
+          <div class="dstat"><b>25.6M</b><span>retained edges</span></div>
+          <div class="dstat"><b>720</b><span>live neurons</span></div>
+          <div class="dstat"><b>19,512</b><span>real synapses</span></div>
+        </div>
+      </div>
+      <aside class="note">
+        <b>Scope, honestly</b>
+        <p>This is a <strong>720-neuron subgraph</strong>, not the full 166,700-neuron connectome. The full graph cannot be the in-browser trainer. A subgraph plus a trained readout is the architecture the open fly-brain demos use.</p>
+        <p style="margin-top:12px">Source: FlyEM / HHMI Janelia, University of Cambridge, MRC LMB, Google Research — <a href="https://male-cns.janelia.org/" target="_blank" rel="noopener">MaleCNS v1.0</a>, CC BY 4.0.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-in">
+      <div>
+        <h2>Ready to pull a card?</h2>
+        <p>Start with the original math fly, or jump straight into the newest experiments. Everything runs in your browser.</p>
+      </div>
+      <a class="btn" href="#sets">Choose a set <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="./" aria-label="Drosophila lab home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <ellipse cx="16" cy="19.5" rx="4.2" ry="7.4" fill="currentColor"/>
+              <circle cx="16" cy="9.6" r="3.1" fill="currentColor"/>
+              <ellipse cx="8.6" cy="15.5" rx="5.2" ry="2.5" transform="rotate(-28 8.6 15.5)" fill="currentColor" opacity=".72"/>
+              <ellipse cx="23.4" cy="15.5" rx="5.2" ry="2.5" transform="rotate(28 23.4 15.5)" fill="currentColor" opacity=".72"/>
+            </svg>
+          </span>
+          <span class="brand-txt"><b>Drosophila</b><span>★ The fruit-fly lab ★</span></span>
+        </a>
+        <p>Six experiments, one lab, real MaleCNS data. Built in the open, static, and small enough to run in a tab.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <b>Experiments</b>
+          <a href="fly-lab/projects/fly-academy/">Fly Academy</a>
+          <a href="flycademy/">Flycademy</a>
+          <a href="flyhunt/">Flyhunt</a>
+          <a href="flymaze/">Flymaze</a>
+          <a href="flymusic/">Flymusic</a>
+          <a href="flypaint/">Flypaint</a>
+        </div>
+        <div class="foot-col">
+          <b>The lab</b>
+          <a href="https://github.com/Avdh512/drosophila" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Avdh512/drosophila/blob/main/README.md" target="_blank" rel="noopener">README</a>
+          <a href="https://github.com/Avdh512/drosophila/tree/main/fruit-fly-torture" target="_blank" rel="noopener">Cage notes</a>
+          <a href="https://male-cns.janelia.org/" target="_blank" rel="noopener">MaleCNS data</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> Drosophila Lab · MIT</span>
+      <span>The flies are fictional; the spider had it coming.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
+
