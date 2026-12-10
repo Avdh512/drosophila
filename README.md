@@ -2,9 +2,10 @@
 
 # 🪰 Drosophila
 
-### A fruit-fly lab: one fly learns mathematics, four flies learn to hunt, and the cage notes keep the receipts.
+### Six experiments. One lab. Real connectome data underneath.
 
-<em>Three experiments, side by side, running on real <b>MaleCNS</b> connectome data.<br>
+<em>One fly learns mathematics. Four race four RL algorithms against a spider.<br>
+One hunts in a kitchen. Four climb a tower. Five learn the ukulele. One learns to paint.<br>
 No backend. No build step. No flies were harmed — they are meshes.</em>
 
 <br>
@@ -12,36 +13,80 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
 <a href="https://avdh512.github.io/drosophila/">
   <img src="https://img.shields.io/badge/%F0%9F%94%AC%20THE%20LAB-Open%20the%20hub-6b91cf?style=for-the-badge&logo=github&logoColor=white" height="40" alt="The lab">
 </a>
-<a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/">
-  <img src="https://img.shields.io/badge/%F0%9F%8E%93%20FLY%20ACADEMY-Play-79e0c0?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Fly Academy">
-</a>
 <a href="https://avdh512.github.io/drosophila/flycademy/">
   <img src="https://img.shields.io/badge/%F0%9F%8F%81%20FLYCADEMY-Watch%20the%20race-e0705a?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Flycademy">
 </a>
-
-<br><br>
-
-<img src="https://readme-typing-svg.demolab.com?font=Bricolage+Grotesque&weight=600&size=19&pause=1100&color=E0705A&center=true&vCenter=true&width=640&lines=one+fly+learns+linear+equations;four+flies+race+four+RL+algorithms;one+spider+runs%2C+and+it+can+escape;166%2C606+real+neurons+underneath" alt="typing animation">
+<a href="https://avdh512.github.io/drosophila/flyhunt/">
+  <img src="https://img.shields.io/badge/%F0%9F%AA%B0%20FLYHUNT-Play-e0b23a?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Flyhunt">
+</a>
 
 <br>
 
-<img src="flycademy/assets/hero.jpg" width="820" alt="Flycademy: four flies on four trays, each with a first-person eye camera">
+<img src="https://readme-typing-svg.demolab.com?font=Bricolage+Grotesque&weight=600&size=19&pause=1100&color=E0705A&center=true&vCenter=true&width=700&lines=one+fly+learns+linear+equations;four+flies+race+four+RL+algorithms;four+flies+escape+a+multi-floor+tower;five+flies+learn+the+ukulele;one+fly+learns+to+paint;166%2C606+real+neurons+underneath" alt="typing animation">
+
+<br>
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/">
+        <img src="fly-lab/projects/fly-academy/preview.png" width="250" alt="Fly Academy: a fly at a desk solving linear equations">
+      </a><br>
+      <sub><b>🎓 Fly Academy</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://avdh512.github.io/drosophila/flycademy/">
+        <img src="flycademy/assets/hero.jpg" width="250" alt="Flycademy: four flies on four trays with eye cameras">
+      </a><br>
+      <sub><b>🏁 Flycademy</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://avdh512.github.io/drosophila/flyhunt/">
+        <img src="flyhunt/assets/hero.jpg" width="250" alt="Flyhunt: a realistic fly hunting a bug in a kitchen">
+      </a><br>
+      <sub><b>🪰 Flyhunt</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://avdh512.github.io/drosophila/flymaze/">
+        <img src="flymaze/assets/hero.jpg" width="250" alt="Flymaze: four flies in a yellow multi-floor escape tower">
+      </a><br>
+      <sub><b>🌀 Flymaze</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://avdh512.github.io/drosophila/flymusic/">
+        <img src="flymusic/assets/hero.jpg" width="250" alt="Flymusic: a cozy 3D music studio with a ukulele and five flies">
+      </a><br>
+      <sub><b>🎹 Flymusic</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://avdh512.github.io/drosophila/flypaint/">
+        <img src="flypaint/assets/hero.jpg" width="250" alt="Fly Bob Ross: a warm 3D painting classroom">
+      </a><br>
+      <sub><b>🎨 Flypaint</b></sub>
+    </td>
+  </tr>
+</table>
 
 <br><br>
 
 <a href="https://avdh512.github.io/drosophila/"><b>Lab hub</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/"><b>Fly Academy</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/flycademy/"><b>Flycademy</b></a> &nbsp;·&nbsp;
-<a href="https://flycademy.surge.sh"><b>Flycademy mirror</b></a>
+<a href="https://avdh512.github.io/drosophila/flyhunt/"><b>Flyhunt</b></a> &nbsp;·&nbsp;
+<a href="https://avdh512.github.io/drosophila/flymaze/"><b>Flymaze</b></a> &nbsp;·&nbsp;
+<a href="https://avdh512.github.io/drosophila/flymusic/"><b>Flymusic</b></a> &nbsp;·&nbsp;
+<a href="https://avdh512.github.io/drosophila/flypaint/"><b>Flypaint</b></a>
 
 <br><br>
 
 ![License](https://img.shields.io/badge/license-MIT-2ea44f?style=for-the-badge)
-![Projects](https://img.shields.io/badge/projects-3-e0705a?style=for-the-badge)
+![Projects](https://img.shields.io/badge/experiments-6-e0705a?style=for-the-badge)
 ![Backend](https://img.shields.io/badge/backend-none-brightgreen?style=for-the-badge)
 ![Build](https://img.shields.io/badge/build-step%20free-ffb627?style=for-the-badge)
 ![Neurons](https://img.shields.io/badge/MaleCNS-166%2C606%20real%20neurons-6f9fe0?style=for-the-badge)
-![Algorithms](https://img.shields.io/badge/RL-4%20algorithms-e0705a?style=for-the-badge)
+![Brains](https://img.shields.io/badge/subgraph-720%20neurons%20%C2%B7%2019%2C512%20synapses-6f9fe0?style=for-the-badge)
 
 </div>
 
@@ -57,14 +102,15 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
 
 ## 🪰 What this is
 
-One home for the fruit-fly lab. Six projects, each a self-contained folder with its own `index.html`, all merged here with their original git histories intact.
+One home for the fruit-fly lab: **six playable experiments** plus the cage notes, each a self-contained folder. All three original repositories were merged in with `git subtree`, so every commit from every project is still present here.
 
-- 🎓 **Fly Academy** — a fly at a desk, taught linear equations → systems → quadratics by trial and error
-- 🏁 **Flycademy** — four cartoon flies, four RL algorithms, one spider that runs and can escape
-- 🪰 **Flyhunt** — a real Drosophila hunts a spookable bug in a warm kitchen, with two compound eyes, live hazards, stamina, rescues and a 720-neuron brain panel
-- 🌀 **Flymaze** — four flies, four sides, one glowing middle: a multi-floor escape tower with a shared REINFORCE policy, compound eyes and saved path maps
-- 🗂️ **Fruit Fly Torture** — the cage notes: experiment index, assets and licence
-- 🎹 **Flymusic** — a cozy 3D studio where five flies learn ukulele, rhythm, chords and songs from zero, with real 720-neuron MaleCNS brains and every take saved
+- 🎓 **Fly Academy** — a fly at a desk, taught linear equations → systems → quadratics by trial and error, then calculus, trigonometry and NCERT problems
+- 🏁 **Flycademy** — four cartoon flies, four RL algorithms, one spider that runs and can escape; first to three catches takes the match
+- 🪰 **Flyhunt** — a realistic Drosophila hunts a spookable bug in a warm kitchen, with two compound eyes and a live 720-neuron brain panel
+- 🌀 **Flymaze** — four flies, four sides, one glowing middle: a multi-floor escape tower with a shared REINFORCE policy
+- 🎹 **Flymusic** — five flies learn ukulele, rhythm, chords and songs in a cozy studio, with real connectome brains and every take saved
+- 🎨 **Flypaint** — a cozy painting classroom where a fly learns brushwork, colour, composition and seeded Bob Ross-style landscapes
+- 🗂️ **Fruit Fly Torture** — the cage notes: the experiment index, assets and licence
 
 Everything runs in the browser. Nothing needs `npm install`, a bundler or a server-side brain.
 
@@ -76,21 +122,10 @@ Everything runs in the browser. Nothing needs `npm install`, a bundler or a serv
 | 🎓 | **Fly Academy** | One fly, one desk, one curriculum. Watch the reward curve climb, then ask her a question. | [Play](https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/) |
 | 🏁 | **Flycademy** | Four containers, four learners, a live spider. First to three catches takes the match. | [Watch](https://avdh512.github.io/drosophila/flycademy/) · [Mirror](https://flycademy.surge.sh) |
 | 🪰 | **Flyhunt** | A real Drosophila hunts a spookable bug in a warm kitchen. Catch it, dodge the fan, learn to sneak. | [Play](https://avdh512.github.io/drosophila/flyhunt/) |
-| 🎹 | **Flymusic** | Five flies learn ukulele, rhythm, chords and songs in a cozy studio; real connectome brains, live DAW monitors, saved originals | [Play](https://avdh512.github.io/drosophila/flymusic/) |
-| 🗂️ | **Fruit Fly Torture** | The experiment index and cage notes | [Read](fruit-fly-torture/) |
-
-## ⚖️ The three projects at a glance
-
-| | 🎓 Fly Academy | 🏁 Flycademy | 🗂️ Cage notes |
-|:---|:---|:---|:---|
-| **Flies** | 1 | 4 | — |
-| **Task** | solve the math on the sheet | catch the spider first | keep the receipts |
-| **Learning** | cross-entropy / ES policy search on a 2 → 10 → 2 net | ES · REINFORCE · CEM · ARS on a shared readout | — |
-| **Brain** | 166,606-neuron MaleCNS **visualisation** (23,277 real somas) | 720-neuron / 19,512-synapse subgraph, simulated | provenance + licence |
-| **Senses** | the desk, the paper, the pencil | 16-cell retina, stereo eye cameras | — |
-| **Ends?** | no — harder semesters forever | no — matches restart themselves | — |
-
-The honest version: Fly Academy *draws* the full connectome and learns with a small policy; Flycademy *runs* a real 720-neuron subgraph with a trained readout. Neither one is the full 166,700-neuron brain in a box — see [the real data](#-the-real-data).
+| 🌀 | **Flymaze** | Four flies, four sides, one glowing hub. Climb the tower and save the path out. | [Play](https://avdh512.github.io/drosophila/flymaze/) |
+| 🎹 | **Flymusic** | Five flies learn ukulele, rhythm, chords and songs; real brains, live DAW monitors, saved originals. | [Play](https://avdh512.github.io/drosophila/flymusic/) |
+| 🎨 | **Flypaint** | A fly learns to paint, then auto-paints seeded landscapes from a prompt. | [Play](https://avdh512.github.io/drosophila/flypaint/) |
+| 🗂️ | **Cage notes** | The experiment index, assets and licence | [Read](fruit-fly-torture/) |
 
 ---
 
@@ -98,7 +133,7 @@ The honest version: Fly Academy *draws* the full connectome and learns with a sm
 
 <div align="center">
 
-<img src="fly-lab/projects/fly-academy/preview.png" width="760" alt="Fly Academy: a fly at a desk with a pencil, a math sheet, a parabola plot and a real-neuron brain card">
+<img src="assets/previews/fly-academy.gif" width="700" alt="Fly Academy: the fly works a linear equation, the plot updates and the reward rises">
 
 <br>
 <em>a·x + b = 0. That is the whole crime.</em>
@@ -107,30 +142,16 @@ The honest version: Fly Academy *draws* the full connectome and learns with a sm
 
 <br>
 
-A fruit fly sits at a desk — chair, pencil, notebook — and works through a curriculum: **linear equations → systems → quadratics**, then derivatives, integrals, trigonometry, complex numbers and real NCERT Class 10 problems.
+A fruit fly sits at a desk — chair, pencil, notebook — and works through a curriculum: **linear equations → systems → quadratics**, then derivatives, integrals, trigonometry, complex numbers and real NCERT Class 10 problems. A small policy network is searched by cross-entropy / evolution-strategy policy search; the reward curve is the honest record of her getting worse before she gets better.
 
-She is not doing a formula lookup. A small policy network is searched by **cross-entropy / evolution-strategy policy search**: copy the policy 36 times with jitter, score each copy on fresh questions with `exp(−3·error)`, keep the best 9, average them, repeat. The reward curve is the honest record of her getting worse before she gets better.
-
-- 📝 **The sheet** — the question, her answer, the true answer, and a live plot (a line, two crossing lines, or a parabola)
-- 🧠 **A real brain card** — 23,277 real soma positions sampled from MaleCNS v1.0, reported against the real totals
-- 🔓 **"Ask her one"** — stays locked until all three levels are actually in her memory panel
-- 📊 **Generations per topic** — a live bar chart of how many policy generations each level needed, kept across sessions
+- 📝 **The sheet** — question, answer, true answer, and a live line / crossing-lines / parabola plot
+- 🧠 **A real brain card** — 23,277 real soma positions sampled from MaleCNS v1.0
 - 📚 **The book** — real NCERT Ch 4 questions with a printable worksheet and answer key
-- 🪶 **Self-contained** — no build, no server, no install; the fly mesh is embedded base64
+- 🔓 **"Ask her one"** — unlocks only when all three levels are actually in memory
 
-<br>
-
-<div align="center">
-
-<img src="fly-lab/projects/fly-academy/demo.gif" width="760" alt="Fly Academy demo: the fly works a linear equation, the plot updates, the reward rises">
-
-<br><br>
-
-<a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/"><b>▶ Play Fly Academy</b></a> &nbsp;·&nbsp;
-<a href="fly-lab/"><b>Source</b></a> &nbsp;·&nbsp;
-<a href="fly-lab/projects/fly-academy/worksheet.pdf"><b>Worksheet (PDF)</b></a>
-
-</div>
+<a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/"><b>▶ Play</b></a> &nbsp;·&nbsp;
+<a href="fly-lab/projects/fly-academy/"><b>Source</b></a> &nbsp;·&nbsp;
+<a href="fly-lab/projects/fly-academy/README.md"><b>App docs</b></a>
 
 ---
 
@@ -138,7 +159,7 @@ She is not doing a formula lookup. A small policy network is searched by **cross
 
 <div align="center">
 
-<img src="flycademy/assets/demo-v3.gif" width="760" alt="Flycademy live demo: four trays, stereo eye cameras, catches, escapes and standings">
+<img src="assets/previews/flycademy.gif" width="700" alt="Flycademy: four trays, stereo eye cameras, catches, escapes and live standings">
 
 <br>
 <em>four trays · four cameras · first to three catches</em>
@@ -147,76 +168,158 @@ She is not doing a formula lookup. A small policy network is searched by **cross
 
 <br>
 
-Four cartoon flies on four big trays in a little room. Each one has the same body, the same spiking brain, and a different way of learning. They can only see through a **16-cell retina** — no target bearing, no distance, no cheating. The spider flees the nearest fly and, when cornered, bolts for the rim and **escapes**. First to three catches wins; then a new match starts on its own.
+Four cartoon flies on four big trays. Same body, same spiking brain, four different ways of learning. They see through a **16-cell retina** — no target bearing, no distance, no cheating. The spider flees, gets cornered, and can **escape**. A match ends at three catches; ten seconds later the same brains start again.
 
-- 🪰 **Four characters** — classic orange, sunglasses + pencil, cap + hoodie, green + headphones
-- 👁️ **Vision-only policy** — 16 ommatidia/rays; a ray fires only if it hits the spider
-- 🧠 **A real connectome** — a 720-neuron, 19,512-synapse subgraph of MaleCNS v1.0 (real T4/T5/L visual cells, real descending neurons, real signs)
-- 🏁 **Four RL algorithms** on the identical readout — Evolution Strategies, REINFORCE, Cross-Entropy, Augmented Random Search
-- 🕷️ **A spider with agency** — flees, panics, escapes the tray; escapes are counted
+- 🏁 **Four algorithms** — Evolution Strategies, REINFORCE, Cross-Entropy, Augmented Random Search
+- 🧠 **A real subgraph** — 720 neurons, 19,512 synapses from MaleCNS v1.0
 - 📷 **Stereo eye cameras** — left/right insets per tray, aimed at the target
-- 🏆 **Live 1st–4th** — on every tray, every card, and a standings bar
-- 💾 **Best-only saves** — a brain is written to localStorage only when its score improves
-- ♾️ **Forever** — matches restart themselves; training never stops
+- ♾️ **Forever** — matches restart, training never stops, best-only saves
 
-<br>
-
-<div align="center">
-
-<a href="https://avdh512.github.io/drosophila/flycademy/"><b>▶ Watch the race</b></a> &nbsp;·&nbsp;
-<a href="https://flycademy.surge.sh"><b>Surge mirror</b></a> &nbsp;·&nbsp;
+<a href="https://avdh512.github.io/drosophila/flycademy/"><b>▶ Watch</b></a> &nbsp;·&nbsp;
+<a href="https://flycademy.surge.sh"><b>Mirror</b></a> &nbsp;·&nbsp;
 <a href="flycademy/"><b>Source</b></a> &nbsp;·&nbsp;
 <a href="flycademy/README.md"><b>App docs</b></a>
 
+---
+
+## 🪰 Flyhunt
+
+<div align="center">
+
+<img src="assets/previews/flyhunt.gif" width="700" alt="Flyhunt: the fly sneaks through the kitchen while compound eyes and the live brain panel update">
+
+<br>
+<em>two compound eyes · one spookable bug · a live brain panel</em>
+
 </div>
+
+<br>
+
+A real Drosophila model hunts a bug in a warm 3D kitchen. The bug sits, watches, gets spooked and runs; a slow, low sneak gets closer than a fast dash. Two ~700-lens compound eyes render the room, a 4×4 retina feeds the brain, and hazards — fan, hand, web, frog, visitor — keep the hunt honest.
+
+- 👁️ **Vision-only** — hex mosaic, looming detector, optical-flow overlay
+- 🧠 **720-neuron brain panel** — real MaleCNS subgraph, live spikes
+- 🕷️ **Bug with memory** — three variants, perch memory, escapes counted
+- 🛟 **Stamina + rescue** — wind, day/night, swats, unstick button
+
+<a href="https://avdh512.github.io/drosophila/flyhunt/"><b>▶ Play</b></a> &nbsp;·&nbsp;
+<a href="flyhunt/"><b>Source</b></a> &nbsp;·&nbsp;
+<a href="flyhunt/README.md"><b>App docs</b></a>
+
+---
+
+## 🌀 Flymaze
+
+<div align="center">
+
+<img src="assets/previews/flymaze.gif" width="700" alt="Flymaze: four flies reach the glowing hub and climb the yellow tower">
+
+<br>
+<em>four flies · four sides · one glowing middle</em>
+
+</div>
+
+<br>
+
+Four flies wake up on the bottom floor, one at each side. Reach the hub to unlock the exit odour, then climb a multi-floor tower of shafts, vents, tunnels and atriums toward the exit window. Only one floor is rendered at a time; the camera follows the fly you select.
+
+- 🧠 **One shared policy** — 25 → 8 → 4 REINFORCE, or per-fly evolution
+- 👁️ **True compound eye** — left/right 32×32 renders, looming, nearest wall
+- 🧪 **Pheromone memory** — dead ends and crashes leave a decaying danger map
+- 🗺️ **Saved paths** — every record and generation writes a path map as PNG + JSON
+
+<a href="https://avdh512.github.io/drosophila/flymaze/"><b>▶ Play</b></a> &nbsp;·&nbsp;
+<a href="flymaze/"><b>Source</b></a> &nbsp;·&nbsp;
+<a href="flymaze/README.md"><b>App docs</b></a>
+
+---
+
+## 🎹 Flymusic
+
+<div align="center">
+
+<img src="assets/previews/flymusic.gif" width="700" alt="Flymusic: five flies at the instruments with notes, particles and the learning graph">
+
+<br>
+<em>five tiny musicians · seven stages · every take saved</em>
+
+</div>
+
+<br>
+
+A cozy 3D music school. Five flies start by touching a ukulele string, then work through notes, rhythm, chords, melodies, band sync and finally write and perform original verse/chorus songs. Each fly carries a real 720-neuron MaleCNS subgraph, fed by music features.
+
+- 🎸 **A real ukulele** — GCEA, 4 × 12 frets, Karplus-Strong plucks
+- 🎓 **Seven stages** — CEM, Q-learning, (1+1)-ES, cooperative CEM, imitation
+- 🥁 **A full band** — keyboards, drums, xylophone, bass, choir, live DAW monitors
+- 💾 **Save everything** — checkpoints, WAV, MIDI, sheet JSON, Hall of Songs
+
+<a href="https://avdh512.github.io/drosophila/flymusic/"><b>▶ Play</b></a> &nbsp;·&nbsp;
+<a href="flymusic/"><b>Source</b></a> &nbsp;·&nbsp;
+<a href="flymusic/README.md"><b>App docs</b></a>
+
+---
+
+## 🎨 Flypaint
+
+<div align="center">
+
+<img src="assets/previews/flypaint.gif" width="700" alt="Fly Bob Ross: the classroom, fly POV, easel and painting tools in motion">
+
+<br>
+<em>a cozy art school · a real canvas · happy little accidents</em>
+
+</div>
+
+<br>
+
+A warm 3D painting classroom where a cartoon fly starts with no skill, learns to hold a brush, mix colour, compose a landscape, and finally paints seeded Bob Ross-style worlds. A real 1024×768 canvas is the source of truth; a 16 → 20 → 10 policy is trained by Evolution Strategies.
+
+- 🖌️ **Real paint** — brush physics, wet-on-wet mixing, five tools, 13 colours
+- 📚 **Six stages** — brush → strokes → colour → shapes → composition → masterpieces
+- ✨ **Prompt auto-paint** — type a scene; the fly keeps painting until it improves
+- 🖼️ **Gallery** — saved paintings, strokes, timelapse replay, before/after
+
+<a href="https://avdh512.github.io/drosophila/flypaint/"><b>▶ Play</b></a> &nbsp;·&nbsp;
+<a href="flypaint/"><b>Source</b></a> &nbsp;·&nbsp;
+<a href="flypaint/README.md"><b>App docs</b></a>
 
 ---
 
 ## 🗂️ Fruit Fly Torture
 
-The cage, not a single app. It holds the experiment index, the shared assets and the licence — and it is where Flycademy first lived. Start there if you want the story of how the lab was assembled.
+The cage, not a single app. It holds the experiment index, shared assets and the licence — and it is where Flycademy first lived. Start there for the story of how the lab was assembled.
 
 <a href="fruit-fly-torture/"><b>Read the cage notes →</b></a>
 
 ---
 
-## 🧭 How it fits together
+## 🧩 Shared core: `flycore/`
 
-```mermaid
-flowchart TD
-  H["🪰 drosophila<br/>the lab"] --> A["🎓 Fly Academy<br/>1 fly · math curriculum"]
-  H --> B["🏁 Flycademy<br/>4 flies · 4 RL algorithms"]
-  H --> C["🗂️ Fruit Fly Torture<br/>cage notes"]
-  A --> D["MaleCNS v1.0<br/>166,606 neurons · 25.6M edges"]
-  B --> E["720-neuron subgraph<br/>19,512 real synapses"]
-  D --> E
-  style H fill:#2a2417,stroke:#d9bd7f,color:#eae2cc
-  style A fill:#1e2a20,stroke:#9dbb95,color:#eae2cc
-  style B fill:#2a1f2a,stroke:#e0705a,color:#eae2cc
-  style C fill:#22282a,stroke:#9aa0a6,color:#eae2cc
-  style D fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
-  style E fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
-```
+The newer modules share one small, dependency-free core. No framework, no build step.
+
+| Module | What it provides |
+|---|---|
+| `flymodel.js`, `fly.js`, `assets.js` | the realistic `drosophila.glb`, instancing, wing rigs |
+| `flight.js`, `collision.js`, `math.js` | flight physics, collisions, vectors, spatial hash |
+| `vision.js`, `camera.js` | compound-eye cameras and camera rigs |
+| `brain.js`, `connectomeBrain.js`, `malecns.js` | 720-neuron / 19,512-synapse MaleCNS circuit |
+| `persistence.js` | atomic checkpoints: IndexedDB, OPFS, Node files |
+| `rng.js` | seeded PRNG and helpers |
+
+`flycore` is deliberately generic — Flymaze, Flymusic and Flypaint pass their own options and reuse it.
 
 ## 📊 The real data
 
-| | Fly Academy | Flycademy |
+| | Fly Academy | Flycademy / Flyhunt / Flymusic |
 |:---|:---|:---|
 | Source | flyem-male-cns v1.0, min confidence 0.5, CC-BY | same release, extracted subgraph |
-| Annotated rows | 211,577 | — |
 | Valid bodies | 166,606 | — |
 | Bodies with a soma | 139,659 | 23,277 sampled somas drawn |
-| Retained edges | 25,574,615 | 19,512 synapses, 720 neurons |
+| Retained edges | 25,574,615 | 19,512 synapses across 720 neurons |
 | In the browser | visualisation + small policy search | simulated LIF circuit + trained readout |
 
 > **Scope, honestly:** the live trainers do **not** run the full 166,700-neuron / 25.6M-synapse connectome. Its weights are fixed, the data is tens of MB, and one generation would need billions of neuron updates. What you get is a real subgraph with a trained readout — the architecture the open fly-brain demos use.
-
-If you want the full thing:
-
-- [MaleCNS connectome](https://male-cns.janelia.org/) — CC BY 4.0
-- [dotFly](https://github.com/kkokosa/dotFly) — whole connectome in C#, real time
-- [fly-api](https://github.com/dtch1997/fly-api) — brain-in-the-loop
-- [Fruit-Fly / FlyBrain Lab](https://github.com/tiredbooy/Fruit-Fly) — Three.js / WebGPU observatory
 
 ## 🚀 Quick start
 
@@ -235,70 +338,69 @@ Then open:
 | `http://localhost:8000/` | the lab hub |
 | `http://localhost:8000/fly-lab/projects/fly-academy/` | Fly Academy |
 | `http://localhost:8000/flycademy/` | Flycademy |
+| `http://localhost:8000/flyhunt/` | Flyhunt |
+| `http://localhost:8000/flymaze/` | Flymaze |
+| `http://localhost:8000/flymusic/` | Flymusic |
+| `http://localhost:8000/flypaint/` | Flypaint |
 
-Fly Academy pulls three.js and its fonts from a CDN; Flycademy vendors everything in `vendor/`. `?fresh=1` starts Flycademy with a clean school.
-
-## 🧪 Headless training
-
-Flycademy ships its trainer as a benchmark, no browser required:
+Flymusic and Flypaint also ship optional zero-dependency Node servers for real file saves:
 
 ```bash
-cd flycademy
-node tools/bench.mjs 0 120 es     # year 0, 120 generations, Evolution Strategies
-node tools/bench.mjs 3 160 pg     # senior spider, REINFORCE
-node tools/bench.mjs 0 120 cem    # Cross-Entropy
-node tools/bench.mjs 0 120 ars    # Augmented Random Search
+node flymusic/server.mjs    # http://127.0.0.1:8090/flymusic/
+node flypaint/server.mjs    # http://localhost:4174/flypaint/
 ```
-
-Prints reward, catch rate, exam passes and throughput — about **70–150k sim steps/s** with the real 720-neuron circuit.
 
 ## 📁 Layout
 
 ```text
 drosophila/
 ├── index.html                 the hub — pick a specimen
+├── assets/previews/           lightweight demos used in this README
+├── flycore/                   shared fly, flight, vision, brain, persistence
 ├── fly-lab/
-│   ├── index.html
-│   ├── projects/
-│   │   ├── fly-academy/       main app: desk, curriculum, brain card
-│   │   └── cartoon-fly/       earlier pass, hand-drawn SVG character
+│   ├── projects/fly-academy/  desk, curriculum, brain card
 │   └── data/malecns/          provenance for the full connectome
-├── flycademy/
-│   ├── index.html
-│   ├── src/                   retina, connectome, brain, walker, trainers, ui
-│   ├── tools/bench.mjs        headless trainer
-│   └── vendor/                three.js r180 + fonts
-└── fruit-fly-torture/
-    ├── README.md              the cage notes
-    └── assets/
+├── flycademy/                 four trays, four learners, one spider
+├── flyhunt/                   kitchen hunt, compound eyes, brain panel
+├── flymaze/                   multi-floor escape tower
+├── flymusic/                  ukulele school and fly band studio
+├── flypaint/                  painting classroom and gallery
+└── fruit-fly-torture/         the cage notes
 ```
 
 ## 🕰️ History
 
-All three projects were merged in with `git subtree`, so every commit from the original repositories is still present and reachable here. Each import commit sits directly on top of that project's own timeline:
+The original three projects were merged in with `git subtree`, so every commit from the original repositories is still present and reachable. The 2026 modules were added directly.
+
+| Project | Origin | Status |
+|:---|:---|:---|
+| `fly-lab/` | `Avdh512/fly-lab` | subtree merge, full history |
+| `fruit-fly-torture/` | `Avdh512/fruit-fly-torture` | subtree merge, full history |
+| `flycademy/` | `Avdh512/flycademy` | subtree merge, full history |
+| `flyhunt/` | this repository | added Dec 2026 |
+| `flymaze/` | this repository | added Dec 2026 |
+| `flymusic/` | this repository | added Dec 2026 |
+| `flypaint/` | this repository | added Dec 2026 |
+| `flycore/` | this repository | extracted Dec 2026 |
 
 ```bash
 git log --oneline --graph
 ```
 
-| Original repository | Merged into | Status |
-|:---|:---|:---|
-| `Avdh512/fly-lab` | `fly-lab/` | retired after merge |
-| `Avdh512/fruit-fly-torture` | `fruit-fly-torture/` | retired after merge |
-| `Avdh512/flycademy` | `flycademy/` | retired after merge |
-
-Merged on **2026-12-09**. The standalone repositories were retired after the merge; nothing was dropped — their full history lives in this repository.
+Merged on **2026-12-09**. The standalone repositories were retired after the merge; nothing was dropped — their full history lives here.
 
 ## 🙏 Credits
 
 **Connectome data** — FlyEM / HHMI Janelia, University of Cambridge, MRC LMB, Google Research (CC BY 4.0)  
-166,606-neuron MaleCNS v1.0 and the 720-neuron / 19,512-synapse subgraph used by the open fly-brain demos
+166,606-neuron MaleCNS v1.0 and the 720-neuron / 19,512-synapse subgraph
 
-**Fly mesh** — Katsamenis, De Boose, Wijnen & Thielens (2025), *Behaviour and Reproduction of Drosophila Melanogaster Exposed to 3.5 GHz RF Fields*, Zenodo [10.5281/zenodo.14838021](https://doi.org/10.5281/zenodo.14838021), CC BY 4.0 (simplified, re-materialled, re-scaled)
+**Fly mesh** — Katsamenis, De Boose, Wijnen & Thielens (2025), *Behaviour and Reproduction of Drosophila Melanogaster Exposed to 3.5 GHz RF Fields*, Zenodo [10.5281/zenodo.14838021](https://doi.org/10.5281/zenodo.14838021), CC BY 4.0
 
-**Algorithms** — ES (Hansen) · REINFORCE (Williams) · CEM (Rubinstein) · ARS (Mania et al.) — implemented from the papers; no RL library involved
+**Algorithms** — ES (Hansen) · REINFORCE (Williams) · CEM (Rubinstein) · ARS (Mania et al.) · Q-learning — implemented from the papers
 
-**Scene & rendering** — [three.js](https://threejs.org) (MIT); type by Bricolage Grotesque, DM Sans, DM Mono (OFL); scene approach inspired by [tiredbooy/Fruit-Fly](https://github.com/tiredbooy/Fruit-Fly)
+**Room props** — Poly Haven CC0 models used by Flyhunt
+
+**Rendering & type** — [three.js](https://threejs.org) r180 (MIT); Bricolage Grotesque, DM Sans, DM Mono, Fraunces, Nunito (OFL)
 
 <br>
 
