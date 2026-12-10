@@ -167,7 +167,7 @@
         </label>
         <div class="btnRow wrap">
           <button data-overlay="pheromone" class="on">Scent</button>
-          <button data-overlay="roles" class="on">Roles</button>
+          <button data-overlay="roles">Roles</button>
           <button data-overlay="heat">Traffic</button>
           <button data-overlay="labels" class="on">Labels</button>
         </div>
@@ -271,7 +271,7 @@
           <p><b>Drosophila are not eusocial.</b> Real flies do not have castes, nurseries or wars. The life cycle (egg → larva → pupa → adult), fermenting fruit, yeast, pheromones, wasps and energy cost of flight are real; the civilization is a fiction on top.</p>
           <h4>Where things are saved</h4>
           <p><code>flycolony/checkpoints/</code> (latest, best, per-generation milestones) and <code>flycolony/runs/&lt;timestamp&gt;/</code> (config, metrics, PNG/SVG curves, report, hall). Static hosting falls back to IndexedDB.</p>
-          <p class="note">Hero flies use flycore's continuous flight physics when you take control. MuJoCo is not available in this no-build browser repo; see PLAN.md.</p>
+          <p class="note">Movement is ported from <a href="https://github.com/TuragaLab/flybody" target="_blank" rel="noreferrer">TuragaLab/flybody</a> (Apache-2.0): body/leg dimensions, tripod gait, 218 Hz wingbeat and 47.5° flight pitch. MuJoCo itself is not available in this no-build browser repo; see PLAN.md.</p>
         </div>
       </div>
     </div>

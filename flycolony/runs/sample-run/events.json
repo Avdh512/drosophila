@@ -1,0 +1,26 @@
+[
+  {
+    "t": 0,
+    "day": 0,
+    "season": "",
+    "type": "milestone",
+    "text": "Generation 8 begins — Survive & forage.",
+    "colony": "A"
+  },
+  {
+    "t": 9.049999999999994,
+    "day": 0,
+    "season": "",
+    "type": "role",
+    "text": "Emerging roles: Forager 100%.",
+    "colony": "A"
+  },
+  {
+    "t": 81.44999999999752,
+    "day": 1,
+    "season": "",
+    "type": "role",
+    "text": "Emerging roles: Forager 100%.",
+    "colony": "A"
+  }
+]

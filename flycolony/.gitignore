@@ -1,0 +1,22 @@
+# Flycolony — keep code, docs and a few samples; ignore the big live artifacts.
+
+# checkpoints are real files on disk (server mode) but never committed
+checkpoints/*.json
+!checkpoints/sample-*.json
+!checkpoints/README.md
+
+# headless runs: huge and timestamped. One sample run is kept for the README.
+runs/*/
+!runs/sample-run/
+!runs/sample-run/**
+
+# temporary + screenshot scratch
+.tmp/
+*.tmp
+*.tmp.*
+screenshots/*.png
+!screenshots/README.md
+
+# OS noise
+Thumbs.db
+.DS_Store

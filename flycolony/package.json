@@ -1,0 +1,20 @@
+{
+  "name": "flycolony",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hive of Flies — a cutaway orchard where fruit-fly colonies learn a civilization (multi-agent PPO, PBT, real life cycle, flybody movement).",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.mjs",
+    "serve": "python -m http.server 8000",
+    "run": "node run.mjs --continuous",
+    "train": "node tools/train.mjs",
+    "evaluate": "node tools/evaluate.mjs",
+    "test": "node tools/test-sim.mjs && node tools/test-ppo.mjs && node tools/test-persistence.mjs",
+    "extract:flybody": "python tools/extract-flybody.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -58,7 +58,9 @@ async function boot() {
 
   const fresh = params.get('fresh') === '1';
   if (!fresh && cfg.persistence.autoResume) {
-    const env = await store.latest();
+    let env = params.get('checkpoint') ? await store.load(params.get('checkpoint')) : await store.latest();
+    if (env && (env.meta?.population ?? 1) <= 0) env = null;
+    if (!env) env = await store.load('sample-colony');
     if (env) {
       const ok = sim.loadJSON(env.payload);
       if (ok) {
@@ -70,6 +72,8 @@ async function boot() {
         }
         cfg = sim.cfg;
         bestScore = env.meta?.score ?? -Infinity;
+        sim.episodeDone = false;
+        sim.extinct = false;
         console.info(`[flycolony] resumed ${env.name} (${env.savedAt})`);
       }
     }
@@ -134,6 +138,12 @@ async function boot() {
   };
   const camParam = params.get('camera');
   if (camParam) switchCamera(camParam);
+  const zoneParam = params.get('zone');
+  if (zoneParam) {
+    viewer.setZone(zoneParam);
+    if ($('zoneSelect')) $('zoneSelect').value = zoneParam;
+    if (camParam === 'zone') switchCamera('zone');
+  }
   const flyParam = Number(params.get('fly'));
   if (flyParam && sim.agents.some((a) => a.id === flyParam)) selectFly(flyParam, true);
   requestAnimationFrame(frame);
@@ -380,6 +390,8 @@ async function loadCheckpoint(name) {
   cfg = sim.cfg;
   sim.episodeSeconds = Infinity;
   sim.training = false;
+  sim.episodeDone = false;
+  sim.extinct = false;
   sim.useBasePolicy = cfg.rl.liveTraining;
   sim.record = cfg.rl.liveTraining;
   sim.heroIds = new Set();

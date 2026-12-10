@@ -1,0 +1,53 @@
+[
+  {
+    "generation": 8,
+    "stage": "survive",
+    "score": 170.1,
+    "traits": {
+      "speed": 0.5,
+      "efficiency": 0.5,
+      "size": 0.5,
+      "aggression": 0.3,
+      "sociability": 0.55,
+      "longevity": 0.5,
+      "metabolism": 0.5
+    },
+    "colony": "A",
+    "at": "2026-12-10T14:42:37.681Z",
+    "deltaNote": "trimmed in the sample run; full deltas live in checkpoints"
+  },
+  {
+    "generation": 4,
+    "stage": "survive",
+    "score": 166.4,
+    "traits": {
+      "speed": 0.5,
+      "efficiency": 0.5,
+      "size": 0.5,
+      "aggression": 0.3,
+      "sociability": 0.55,
+      "longevity": 0.5,
+      "metabolism": 0.5
+    },
+    "colony": "A",
+    "at": "2026-12-10T14:42:11.448Z",
+    "deltaNote": "trimmed in the sample run; full deltas live in checkpoints"
+  },
+  {
+    "generation": 7,
+    "stage": "survive",
+    "score": 165.5,
+    "traits": {
+      "speed": 0.5,
+      "efficiency": 0.5,
+      "size": 0.5,
+      "aggression": 0.3,
+      "sociability": 0.55,
+      "longevity": 0.5,
+      "metabolism": 0.5
+    },
+    "colony": "A",
+    "at": "2026-12-10T14:42:31.089Z",
+    "deltaNote": "trimmed in the sample run; full deltas live in checkpoints"
+  }
+]
