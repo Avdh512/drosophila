@@ -1,47 +1,156 @@
-# Fly Bob Ross — Happy Little Flies
+<div align="center">
 
-A cozy 3D painting classroom where a cartoon fruit fly starts with no skill, learns to hold a brush, mix colours, compose a landscape, and finally paints seeded Bob Ross-style worlds. Every finished painting is saved with its strokes, metadata and a timelapse replay.
+<h1>🎨 Fly Bob Ross — Happy Little Flies</h1>
 
-> **Screenshot:** `gallery/samples/stage6_0040_2705423050.png` — a prompt-mode “snowy mountain with a cabin” painting, scored 90/100 after the fly auto-painted and improved it on its own.
+<p><em>A cozy 3D painting classroom where a fruit fly learns to paint.</em><br>
+Hold the brush, mix colour, compose a landscape, then paint seeded
+Bob Ross-style worlds.<br>
+<strong>No mistakes here — only happy accidents.</strong></p>
 
-## Run
+<a href="https://avdh512.github.io/drosophila/flypaint/">
+  <img src="https://img.shields.io/badge/%E2%96%B6%20PLAY%20LIVE-GitHub%20Pages-c87245?style=for-the-badge&logo=lightning&logoColor=white" height="40" alt="Play live">
+</a>
+<a href="https://github.com/Avdh512/drosophila/tree/main/flypaint">
+  <img src="https://img.shields.io/badge/SOURCE-flypaint-181717?style=for-the-badge&logo=github&logoColor=white" height="40" alt="Source">
+</a>
+<a href="https://github.com/Avdh512/drosophila">
+  <img src="https://img.shields.io/badge/THE%20LAB-Drosophila-d9bd7f?style=for-the-badge&logo=github&logoColor=white" height="40" alt="The lab">
+</a>
 
-Requires **Node 20+** (no npm packages, no build step, no bundler).
+<br>
 
-```bash
-cd flypaint
-node server.mjs
-# open http://localhost:4174/flypaint/
+<img src="https://readme-typing-svg.demolab.com?font=Fraunces&weight=600&size=19&pause=1100&color=C87245&center=true&vCenter=true&width=640&lines=holding+the+brush+%E2%86%92+strokes+%E2%86%92+colour;shapes+%E2%86%92+composition+%E2%86%92+masterpieces;a+real+1024%C3%97768+canvas+with+wet-on-wet+paint;prompt+it%2C+and+the+fly+keeps+painting" alt="typing animation">
+
+<br>
+
+<img src="assets/hero.jpg" width="820" alt="Fly Bob Ross: a warm 3D painting classroom with easels, a chalkboard, a fly POV inset and painting tools">
+
+<br><br>
+
+<a href="https://avdh512.github.io/drosophila/flypaint/"><b>Play live</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/Avdh512/drosophila/tree/main/flypaint"><b>Source</b></a> &nbsp;·&nbsp;
+<a href="../README.md"><b>The lab</b></a> &nbsp;·&nbsp;
+<a href="../flycademy/README.md"><b>Flycademy</b></a>
+
+<br><br>
+
+![License](https://img.shields.io/badge/license-MIT-2ea44f?style=for-the-badge)
+![Backend](https://img.shields.io/badge/backend-optional%20Node-brightgreen?style=for-the-badge)
+![Build](https://img.shields.io/badge/build-step%20free-ffb627?style=for-the-badge)
+![Canvas](https://img.shields.io/badge/canvas-1024%C3%97768%20real-c87245?style=for-the-badge)
+![Policy](https://img.shields.io/badge/policy-16%E2%86%9220%E2%86%9210%20ES-6f9fe0?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-15%2F15%20passing-2ea44f?style=for-the-badge)
+
+</div>
+
+---
+
+<div align="center">
+
+> **"We don't make mistakes. We make happy little flies."**
+
+</div>
+
+---
+
+## 🎨 What you are watching
+
+A cozy 3D painting classroom where a cartoon fruit fly starts with no skill,
+learns to hold a brush, mix colours, compose a landscape, and finally paints
+seeded Bob Ross-style worlds. Every finished painting is saved with its strokes,
+metadata and a timelapse replay.
+
+The fly uses the repo's realistic `drosophila.glb` — same scale convention as
+the rest of the lab — with a brush, grip, expression and POV rig layered on top.
+
+<div align="center">
+
+<img src="gallery/samples/stage6_0040_2705423050.png" width="720" alt="A finished fly painting: snowy mountains, clouds, a lake, pine trees and a cabin at dusk">
+
+<br>
+<em>a prompt-mode painting — “snowy mountain with a cabin”, scored 90/100</em>
+
+</div>
+
+## 🧭 How it works
+
+```mermaid
+flowchart TD
+  T["target or prompt<br/>reference image + plan"] --> P["landscape planner<br/>horizon · layers · palette"]
+  P --> S["stroke plan<br/>brush · colour · pressure"]
+  S --> C["1024×768 canvas<br/>wet-on-wet paint"]
+  C --> E["score<br/>CIELAB distance + coverage"]
+  E --> U["ES update<br/>16→20→10 policy"]
+  U --> S
+  C --> G["gallery<br/>PNG + strokes + timelapse"]
+  G --> N["next attempt<br/>keep the best"]
+  N --> S
+  style T fill:#2a2417,stroke:#d9bd7f,color:#eae2cc
+  style P fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
+  style S fill:#1e2a20,stroke:#9dbb95,color:#eae2cc
+  style C fill:#2a1f2a,stroke:#e0705a,color:#eae2cc
+  style E fill:#22282a,stroke:#9aa0a6,color:#eae2cc
+  style U fill:#2a2417,stroke:#d9bd7f,color:#eae2cc
+  style G fill:#1b2a3a,stroke:#6f9fe0,color:#eae2cc
+  style N fill:#1e2a20,stroke:#9dbb95,color:#eae2cc
 ```
 
-The server exists so checkpoints, gallery PNGs and run logs land in real folders and are written atomically. If you open the app as a static page or from `file://`, it falls back to IndexedDB automatically.
+1. **Look.** The lesson gives the fly a target: a mark, a shape, a still life or
+   a written prompt turned into a reference painting.
+2. **Plan.** At the top stages, a rule-guided planner owns the Bob Ross layer
+   order — sky, clouds, mountains, water, land, trees, cabin.
+3. **Paint.** A real canvas engine turns brush size, pressure, opacity, bristle
+   spread, paint load and wet-on-wet mixing into actual strokes.
+4. **Score.** The attempt is compared to the target in CIELAB colour space and
+   by coverage, then the score drives the next generation.
+5. **Keep it.** The painting, its stroke JSON and a before/after frame are saved;
+   the gallery can replay the whole thing as a timelapse.
 
-Run the save → restart → resume test:
+### The six stages
 
-```bash
-node tools/test-resume.mjs
-# or: npm test
-```
+| Stage | Skill | What it must produce |
+|:---:|:---|:---|
+| 1 | Holding the brush | contact, pressure, one clean mark |
+| 2 | Basic strokes | controlled lines and blends |
+| 3 | Colour theory | mix the right hue and value |
+| 4 | Basic shapes | trees, mountains, clouds |
+| 5 | Composition | horizon, layers, focal point |
+| 6 | Masterpieces | full seeded landscapes from a prompt |
 
-Expected: `RESULT: 15 passed, 0 failed`.
+**Learning honesty:** stages 1–4 are real Evolution Strategies over a tiny
+stroke policy; stage 6 learns 10 style knobs (warmth, horizon, mountain, snow,
+lake, trees, clouds, cabin…) over the planner. Prompt mode searches that style
+vector against a reference while keeping the planner. It is a painterly stroke
+engine, **not** a diffusion model.
 
-## What is inside
+> **The one thing to try:** type *“snowy mountain with a cabin”*, press
+> **Auto-paint**, then open **Gallery** and replay the timelapse.
 
-- **Real paintable canvas** — a 1024×768 2D buffer is the source of truth and is used as the 3D easel texture. Brush size, pressure, opacity, bristle spread, smoothing, paint load, re-dip and wet-on-wet pigment mixing.
-- **Five tools** — round, flat, fan, palette knife, sponge.
-- **Six-stage curriculum** — holding the brush → strokes → colour theory → shapes → composition → masterpieces. Each stage has targets, a pass mark and a report card.
-- **Learned policy** — a tiny 16→20→10 MLP trained by Evolution Strategies in a worker. Stage 5–6 is a learned style-knob policy over a rule-guided layered landscape planner.
-- **Prompt auto-paint** — type a scene once and the fly keeps painting, saving, scoring and mutating its style until it improves. Prompt + best style are remembered across sessions.
-- **Fly POV + thoughts** — a live fly-eye camera in the corner (and the “Fly POV” camera), plus a thought bubble/panel showing what the fly is attempting and how confident it is.
-- **Classroom cameras** — wide, easel, canvas, top, follow, fly POV, gallery wall, teacher desk, window light. No numbered buttons; named camera chips.
-- **Gallery** — 3D frames + 2D gallery, viewer with title/date/stats, timelapse replay, WebM export where `MediaRecorder` exists, poster export, year-in-art collage, growth timeline.
-- **Teacher** — original calm Bob Ross-style captions, optional generic browser TTS (off by default), nervous/joy/proud fly animation.
-- **Extras** — reference-image mode, style packs (oil / impressionist / watercolour / pixel), class critique with three classmates, prompt history, autosave, Files panel, reset to beginner.
+## ✨ Features
 
-## Controls
+- 🖌️ **A real paintable canvas** — a 1024×768 2D buffer is the source of truth
+  and the easel texture; brush physics and wet-on-wet pigment mixing
+- 🎨 **Five tools** — round, flat, fan, palette knife, sponge; 13 paints with
+  RYB-style mixing and CIELAB distance
+- 📚 **Six-stage curriculum** — targets, pass marks and a report card per stage
+- 🤖 **Learned policy** — a 16 → 20 → 10 MLP trained by Evolution Strategies in
+  a worker
+- ✨ **Prompt auto-paint** — type a scene once; the fly keeps painting, saving,
+  scoring and mutating its style until it improves
+- 👁️ **Fly POV + thoughts** — a live fly-eye camera and a thought panel showing
+  what the fly is attempting and how confident it is
+- 🎥 **Named classroom cameras** — wide, easel, canvas, top, follow, fly POV,
+  gallery wall, teacher desk, window light
+- 🖼️ **Gallery** — 3D frames + 2D viewer, stats, timelapse replay, WebM export,
+  poster export, year-in-art collage, growth timeline
+- 🧑‍🏫 **Teacher** — calm Bob Ross-style captions and optional browser TTS (off by
+  default)
+- 💾 **Save everything** — checkpoints, gallery PNGs, strokes, run logs
+
+## 🎮 Controls
 
 | Input | Action |
-|---|---|
+|:---:|---|
 | Drag on the 3D canvas or Studio canvas | Paint |
 | Palette / brush buttons | Pick paint / tool |
 | `D` | Re-dip the brush |
@@ -55,17 +164,40 @@ Expected: `RESULT: 15 passed, 0 failed`.
 | **Stop** | Stop prompt auto-paint or auto-improve |
 | **Auto improve** | Train + attempt the current lesson until it passes |
 
-## Where everything is saved
+## 🚀 Quick start
 
+Requires **Node 20+** (no npm packages, no build step, no bundler).
+
+```bash
+cd drosophila/flypaint
+node server.mjs
+# open http://localhost:4174/flypaint/
 ```
+
+The server exists so checkpoints, gallery PNGs and run logs land in real folders
+and are written atomically. Opening the app as a static page or from `file://`
+falls back to IndexedDB automatically.
+
+### Tests
+
+```bash
+node tools/test-resume.mjs
+# or: npm test
+```
+
+Expected: **`RESULT: 15 passed, 0 failed`**.
+
+## 💾 What gets saved
+
+```text
 flypaint/
 ├── checkpoints/
-│   ├── latest.ckpt          # overwritten atomically every save / N episodes / pass
+│   ├── latest.ckpt          # overwritten atomically every save / N episodes
 │   ├── best.ckpt            # best score so far
-│   └── stage_N.ckpt         # permanent first-pass milestone; never overwritten
+│   └── stage_N.ckpt         # permanent first-pass milestone
 ├── gallery/
 │   ├── stage6_0042_<seed>.png
-│   ├── stage6_0042_<seed>.json          # title, stage, seed, score, strokes, colours…
+│   ├── stage6_0042_<seed>.json          # title, stage, seed, score, strokes…
 │   ├── stage6_0042_<seed>_strokes.json  # timelapse replay
 │   ├── stage6_0042_<seed>_beforeafter.png
 │   ├── stage6_0042_<seed>_target.png
@@ -74,23 +206,24 @@ flypaint/
 │   └── samples/                         # tracked demo outputs
 └── runs/<timestamp>/
     ├── config.json
-    ├── env.json                           # browser, server, seed, package list
+    ├── env.json                         # browser, server, seed, package list
     ├── train-log.csv
     └── report-card-stageN.json
 ```
 
-Each checkpoint stores model weights, ES optimizer state (mean/sigma/generation/elite/best), stage, episode, attempt, RNG seeds, config, reward history, prompt memory, gallery ids and a timestamp.
+Each checkpoint stores model weights, ES optimizer state (mean/sigma/generation/
+elite/best), stage, episode, attempt, RNG seeds, config, reward history, prompt
+memory, gallery ids and a timestamp.
 
-### Resume, reset, milestones
+- **Resume:** startup reads `latest.ckpt` automatically and shows what loaded.
+  `?fresh=1` starts a clean fly
+- **Reset to beginner:** Files → Reset to beginner; old paintings stay on disk
+- **Milestones:** load any `stage_N.ckpt` and replay its painting; stage 1 vs
+  stage 6 is the honest progress bar
 
-- **Resume:** startup reads `latest.ckpt` automatically and prints what was loaded. `?fresh=1` starts a clean fly.
-- **Reset to beginner:** Files → Reset to beginner. Old checkpoints/paintings stay on disk.
-- **Load a milestone:** Files → any checkpoint → **load**. Use **replay** to watch its saved painting.
-- **Watch stage 1 vs stage 6:** load `stage_1.ckpt`, replay, then load a later milestone. All snapshots are permanent.
+## 📁 Layout
 
-## Architecture
-
-```
+```text
 flypaint/
 ├── index.html, styles.css, theme.css
 ├── config.js                 all tunables (canvas, brushes, stages, training, seeds)
@@ -118,40 +251,50 @@ flypaint/
 └── vendor/                   three.js r180, GLTFLoader, fonts
 ```
 
-### Fly asset
+## ⚠️ Known limitations
 
-The painting fly uses the repo’s realistic `drosophila.glb` from the vision session (`flyhunt`), with the same size convention: `FLY.scale = 0.46`, body length ≈ 1.0 world unit. The brush, grip, expression and POV rig are layered on top. `flycore/` is shared with the rest of the lab; `flypaint/src/fly-glb.js` is the painting-specific wrapper.
+- The landscape is intentionally stylised; mountain/cloud texture could be
+  pushed further toward a hand-painted look
+- Class critique is a three-canvas comparison, not three fully simulated flies
+- TTS is the browser's generic voice, off by default
+- Timelapse exports WebM where `MediaRecorder` exists; stroke JSON and PNG are
+  always kept
+- `gallery/samples/` holds the curated 90/100 prompt sample; earlier local
+  iterations may remain in the working folder
 
-### Learning honesty
+## 🙏 Credits
 
-- **Stages 1–4:** real Evolution Strategies over a tiny stroke policy, scored against generated targets.
-- **Stage 6:** the planner owns the Bob Ross layer order; the policy learns 10 style knobs (warmth, horizon, mountain, snow, lake, trees, clouds, cabin, etc.).
-- **Prompt mode:** the fly searches a 10-knob style vector against a reference painting generated from the prompt, while keeping the learned planner. It stops at 0.90, 18 attempts, or when it plateaus.
-- It is a painterly stroke engine, **not** a diffusion model. The landscapes are stylised and seeded.
+**Fly mesh** — Katsamenis, De Boose, Wijnen & Thielens (2025), Zenodo
+[10.5281/zenodo.14838021](https://doi.org/10.5281/zenodo.14838021), CC BY 4.0
 
-## Test result
+**Rendering** — [three.js](https://threejs.org) r180 (MIT); fonts Bricolage
+Grotesque, DM Sans, DM Mono, Fraunces (OFL)
 
-`node tools/test-resume.mjs` currently passes **15/15**:
+**Algorithms** — Evolution Strategies (Hansen); colour distance in CIELAB;
+implemented from first principles, no ML library
 
-- atomic writes leave no `.tmp` files
-- latest/best/stage checkpoints survive a server restart
-- weights, ES optimizer, RNG, config, rewards, prompt memory and timestamp match
-- a loaded policy replays the identical stroke plan for the same seed
-- milestone naming never overwrites an existing `stage_N.ckpt`
+**Everything else** — procedural classroom, brush engine and audio by the
+project; see [`ASSETS.md`](ASSETS.md) for licences
 
-## Modified existing files
+<br>
 
-- Added `flypaint/` (new module) and `flycore/` (shared extraction).
-- Added a **Fly Bob Ross** card to `drosophila/index.html`.
-- Added `clamp`, `lerp`, `wrapPi` exports to `drosophila/flycore/rng.js` and a `fly-model.js` bridge for the painting brush rig.
-- Nothing was moved, deleted or restructured.
+<div align="center">
 
-## Remaining plan / limits
+<a href="https://openCode.ai"><img src="https://img.shields.io/badge/Built_with-OpenCode-111111?style=for-the-badge&logo=terminal&logoColor=white" alt="OpenCode"></a>
+<a href="https://deepseek.com"><img src="https://img.shields.io/badge/Model-DeepSeek_V4.1_Flash_1017_(high)-4D6BFE?style=for-the-badge&logo=openai&logoColor=white" alt="DeepSeek V4.1 Flash 1017"></a>
 
-- The landscape is intentionally stylised; mountain/cloud texture could be pushed further toward a hand-painted look.
-- Class critique is a three-canvas comparison, not three fully simulated flies.
-- TTS is the browser’s generic voice, off by default; no real-person imitation.
-- GIF export is not hand-rolled; timelapse exports WebM where `MediaRecorder` is available and always keeps the stroke JSON/PNG.
-- Some gallery outputs from earlier buggy planner iterations remain in `gallery/` locally; `gallery/samples/` contains the curated 90/100 prompt sample.
+<br><br>
 
-See `PLAN.md` for the full build notes and feature map. See `ASSETS.md` for licences.
+**License** — [MIT](../flycademy/LICENSE) · the fly is fictional; the mountains are happy accidents.
+
+</div>
+
+---
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:C87245,100:F2D43B&height=90&section=footer" width="100%" alt="footer">
+
+<sub>⭐ If the little painter made you feel something, star the lab.</sub>
+
+</div>
