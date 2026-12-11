@@ -157,11 +157,13 @@ choice every giant-monster football game makes and is documented in the
 README.
 
 - **Ball** — m = 0.35, r = 0.34, restitution 0.55, rolling μ = 0.42,
-  quadratic air drag k = 0.045, angular velocity with ground rolling constraint,
+  quadratic air drag k = 0.030, angular velocity with ground rolling constraint,
   spin decay 0.35/s, optional Magnus Cm = 0.018. Fixed-step 120 Hz with
   sub-stepping by speed. Validated: drop from 4 u rebounds to ≈1.2 u (±0.1);
-  a 6 u/s roll stops in ≈8 u on dry grass; rain multiplies μ by 0.72 (lower
-  friction = rolls farther).
+  a 6 u/s roll stops in ≈12 u on dry grass; rain multiplies μ by 0.72 (lower
+  friction = rolls farther). A full kick adds up to 20 u/s, enough to carry
+  from the centre circle to the far goal; earlier 6.4 u/s kicks could not
+  cross the pitch, which is why 12v12 stayed 0–0.
 - **Fly** — body sphere r = 0.19, m = 1. Walking: traction accel 14 u/s²,
   max 2.6 u/s, turn 5.2 rad/s, leg-adhesion bonus on wet grass; six-leg tripod
   gait drives the visual shoes and traction. Flight code is disabled

@@ -41,8 +41,8 @@ export const CONFIG = {
       mass: 0.35,
       radius: 0.34,
       restitution: 0.55,
-      rollingFriction: 0.16, // mu; rolling deceleration = mu * g
-      airDrag: 0.045,        // quadratic drag coefficient / mass
+      rollingFriction: 0.10, // mu; rolling deceleration = mu * g
+      airDrag: 0.030,        // quadratic drag coefficient / mass
       magnus: 0.018,         // optional Magnus coefficient (0 disables)
       spinDecay: 0.35,       // per second (exponential)
       maxSpeed: 30,
@@ -64,8 +64,8 @@ export const CONFIG = {
       flightMaxSpeed: 9.0,
       flightTurnScale: 0.78,
       kickReach: 0.42,
-      kickImpulse: 6.4,
-      kickLift: 0.9,
+      kickImpulse: 20.0,      // Δv (u/s); ≈43 u carry, centre circle to the far goal
+      kickLift: 1.2,
       kickCooldown: 0.34,
       takeoffImpulse: 3.4,
       takeoffCost: 0.035,

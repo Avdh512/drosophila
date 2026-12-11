@@ -168,12 +168,13 @@ flowchart LR
 ## 🏟️ The physical model (fixed, documented)
 
 World unit = one fly body length (the GLB is normalised to 1.0). The pitch is
-**90 × 60 u** (a 1.5 ratio, like a real pitch), goals 14 × 5 u, ball radius 0.34.
+**90 × 60 u** (a 1.5 ratio, like a real pitch), goals 18 × 5 u, ball radius 0.34.
 
 | Thing | Model |
 |---|---|
 | Gravity | 9.81 u/s² (stylised; true fly-scale gravity would be ~4000 u/s², so the match is effectively slow motion) |
-| Ball | m 0.35, restitution 0.55, rolling μ 0.16, quadratic drag 0.045, spin + optional Magnus (0.018), 120 Hz sub-stepped |
+| Ball | m 0.35, restitution 0.55, rolling μ 0.10, quadratic drag 0.030, spin + optional Magnus (0.018), 120 Hz sub-stepped |
+| Kick | up to 20 u/s launch, 1.2 u lift, 0.34 s cooldown; full power carries from the centre circle to the far goal |
 | Walk | 14 u/s² traction (×1.18 leg adhesion, flybody 0.6 claw friction), 2.6 u/s, 5.2 rad/s turn; rain lowers traction |
 | Gait | six legs, tripod stance/swing at ~7.5 Hz, 0.22 u stride, 0.055 u swing lift (flybody-inspired) |
 | Energy | walking recovers 0.065/s; rest 0.15/s (flight path disabled) |
@@ -181,7 +182,7 @@ World unit = one fly body length (the GLB is normalised to 1.0). The pitch is
 | Rules | kickoff, goal, throw-in, goal kick, corner, halves with ends switched, timer, scoreboard; offside flag exists (default off) |
 
 Validated by tests: a 4 u drop rebounds to ~1.2 u; a 6 u/s roll stops in
-~8 u; rain lets it roll farther (lower friction); walk-only flies ignore
+~12 u; rain lets it roll farther (lower friction); walk-only flies ignore
 wing/take-off inputs and keep six feet on the ground; identical seeds/actions
 are deterministic.
 
@@ -345,20 +346,24 @@ The Files panel's two selectors can load, for example, `season01_end` vs
 |---|---|---|---|
 | Stage 1 solo (walk) | 140 | ~6 min | return 0.0 → ~1.3; touches, dribbles, occasional goals; 4/4 eval episodes scored at iter 120 |
 | Stage 2 1v1 + BC | ~200 across attempts | ~20 min | BC MSE 0.036; deterministic 1v1 wins 2/4 on held-out seeds; PPO plateaued without goals, so the 12v12 curriculum is the main result |
-| 12v12 BC warm start | 40,008 samples, 6 epochs | ~40 s | action MSE 0.078; 24-agent 12v12 checkpoint (`bc-stage3`) |
-| 12v12 walk-only PPO | 60+ and continuing | ~10 s/iter | possession 12–66%, no goals yet; training left running with `--continuous` |
+| 12v12 BC warm start | 40,008 samples, 6 epochs | ~40 s | action MSE 0.078; 24-agent 12v12 checkpoint (`bc-stage3`/`sample-12v12`); 0.5–0.5 in a 40 s eval with 0.5 shots/episode |
+| Kick-range audit (this pass) | — | — | old 6.4 u/s kick died after ≈13 u, so no 12v12 shot could reach the goal; now 20 u/s (≈43 u carry), drag 0.030, rolling μ 0.10. Scripted 12v12 now produces 1–2 goals per 80 s |
+| 12v12 walk-only PPO | 10+ and continuing | ~15 s/iter | fine-tuned from BC with low exploration; early evals 0–0 and 0–0.5, learning defence; no trained champion yet |
 | League | smoke test | <1 s/season (1v1 4 s sprints) | round-robin table, Elo, Hall, PBT replacement verified |
 
 Honest notes:
 - The first 1v1 attempt without a warm start plateaued at 0 goals; the fix was
   the 90×60 pitch, an attacking-third 1v1 drill, calmer exploration and the
   optional BC warm start. This is recorded rather than hidden.
+- The original 12v12 run also sat at 0–0. A physics audit found why: a
+  full-power kick was 6.4 u/s and the ball stopped after ≈13 u, so shots from
+  midfield could never reach a goal 45 u away. Kicks are now 20 u/s (≈43 u
+  carry) with lower drag/friction; scripted 12v12 and the BC sample both score.
 - The physics is a stylised six-leg walker calibrated to flybody proportions,
   not a 57-DoF MuJoCo simulation. Flight is disabled by request.
-- Goals are still rare in the early 12v12 checkpoints; 24 walkers make the
-  credit assignment genuinely hard. The league and longer runs are where
-  tactics are expected to emerge. The tracked sample is a milestone, not a
-  champion.
+- PPO fine-tuning from BC is still conservative: early evals prefer a 0–0 draw
+  to risking a counter-attack. The tracked sample is a BC milestone, not a
+  champion; longer runs and self-play are where tactics are expected to emerge.
 - The full 166,700-neuron connectome map is rendered; the live 720-neuron
   circuit is the real-time subgraph. The 25.58M-edge table is not bundled.
 
@@ -373,7 +378,7 @@ node --test flyfootball/tests/physics.test.mjs flyfootball/tests/env.test.mjs \
   flyfootball/tests/ppo.test.mjs flyfootball/tests/resume.test.mjs flyfootball/tests/league.test.mjs
 ```
 
-**20/20 passing:** bounce/roll/rain, walk-only six-leg gait/energy, goal/out
+**21/21 passing:** bounce/roll/rain, kick carry, walk-only six-leg gait/energy, goal/out
 rules, determinism, observation/action shapes, scripted bot, replay frames,
 finite MAPPO update, numerical backprop check, bit-exact weight/Adam
 serialisation, process-restart resume, Elo zero-sum, a tiny season + CSV +

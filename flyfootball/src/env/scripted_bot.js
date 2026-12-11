@@ -75,16 +75,30 @@ export function scriptedTeamActions(match, team, difficulty = 0.55, rng = Math.r
         bx = ball.pos.x - ux * 1.6 + rx * (side >= 0 ? 1.6 : -1.6);
         bz = ball.pos.z - uz * 1.6 + rz * (side >= 0 ? 1.6 : -1.6);
       }
+      // Close play: stay goal-side of the ball, then attack it. A persistent
+      // flag (with hysteresis) stops the old target-flip oscillation at the
+      // ball, which used to leave the bot circling and never shooting.
+      if (dBall < 2.6) {
+        const side = (f.pos.x - ball.pos.x) * ux + (f.pos.z - ball.pos.z) * uz;
+        if (f._botAttack == null) f._botAttack = side < 0;
+        if (side > 0.45) f._botAttack = false;
+        else if (side < -0.2) f._botAttack = true;
+        if (f._botAttack) {
+          bx = ball.pos.x;
+          bz = ball.pos.z;
+        } else {
+          bx = ball.pos.x - ux * 1.9 + rx * (side >= 0 ? 1.9 : -1.9);
+          bz = ball.pos.z - uz * 1.9 + rz * (side >= 0 ? 1.9 : -1.9);
+        }
+      } else {
+        f._botAttack = null;
+      }
       // keep the target inside the pitch
       tx = clamp(bx, -match.pitch.halfW + 1.5, match.pitch.halfW - 1.5);
       tz = clamp(bz, -match.pitch.halfL + 1.5, match.pitch.halfL - 1.5);
-      if (dBall < 1.8) {
-        tx = ball.pos.x;
-        tz = ball.pos.z;
-      }
       // remember the close-range goal aim for the kick below
       f._botGoalYaw = goalYaw;
-      f._botClose = dBall < 1.8;
+      f._botClose = dBall < 1.35 && f._botAttack === true;
       f._botBallTowardGoal = ballTowardGoal;
     } else {
       const anchor = match.pitch.roleAnchor(team, f.role, f.index, dir, ball.pos, my.length,
@@ -109,9 +123,8 @@ export function scriptedTeamActions(match, team, difficulty = 0.55, rng = Math.r
     if (isChaser && f._botClose) {
       const gdiff = wrapPi(f._botGoalYaw - f.yaw);
       a[2] = clamp(gdiff * 3.0, -1, 1);
-      if (Math.abs(gdiff) > 0.3) forwardCmd = 0.0;
-      else { forwardCmd = 0.35; a[7] = 1; }
-      if (f._botBallTowardGoal < -0.15) { a[7] = 0; forwardCmd = 0.6; }
+      if (Math.abs(gdiff) > 0.35) forwardCmd = 0.12;
+      else { forwardCmd = 0.5; a[7] = 1; }
     }
     a[0] = forwardCmd;
     a[1] = 0;

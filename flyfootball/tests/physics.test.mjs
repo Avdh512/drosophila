@@ -56,6 +56,21 @@ test('rain lowers friction and lets the ball roll farther', () => {
   assert.ok(wet.pos.z > dry.pos.z, 'wet ball should roll farther (lower friction)');
 });
 
+test('a full-power kick carries from the centre to the far half', () => {
+  // Regression for the 12v12 0-0 bug: the old 6.4 u/s kick died after ~13 u,
+  // so no shot could ever reach the goal from the middle of a 90 u pitch.
+  const b = new Ball(cfg.physics.ball, pitch, 0, 0);
+  const f = new Fly(cfg.physics.fly, cfg.physics.energy, pitch, { team: 0, index: 0, id: 0, role: 'FWD' });
+  f.place(0, -0.5, 0);
+  const ev = [];
+  const w = world();
+  f.step(Float32Array.from([0, 0, 0, 0, 0, 0, 0, 1, 0]), 1 / 120, w, b, 0, ev);
+  assert.ok(ev.some((e) => e.type === 'kick'), 'full kick should fire');
+  let steps = 0;
+  while (steps++ < 2000 && Math.hypot(b.vel.x, b.vel.z) > 0.05) b.step(1 / 120, w);
+  assert.ok(b.pos.z > 30, `kick carry too short: ${b.pos.z.toFixed(1)} u`);
+});
+
 test('walk-only model stays on the ground even when wing/mode are requested', () => {
   const f = new Fly(cfg.physics.fly, cfg.physics.energy, pitch, { team: 0, index: 0, id: 0, role: 'FWD' });
   f.place(0, 0, 0);

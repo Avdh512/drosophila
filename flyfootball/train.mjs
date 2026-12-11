@@ -7,6 +7,9 @@
 //   node flyfootball/train.mjs --fresh --stage 3 --iters 50
 //   node flyfootball/train.mjs --resume stage2_complete --stage 3
 //   node flyfootball/train.mjs --stage 5 --iters 200        (league seasons)
+//   node flyfootball/train.mjs --resume bc-stage3 --lr 5e-5 --log-std -1.5
+//                                 (gentle fine-tune of the BC policy)
+//   node flyfootball/train.mjs --bot 0.12   (override scripted-opponent skill)
 //
 // Auto-resumes flyfootball/checkpoints/latest.json unless --fresh. Every save
 // is atomic (temp file + rename) and writes a run folder under flyfootball/runs/.
@@ -38,6 +41,9 @@ const evalEvery = num('eval-every', undefined);
 const evalEpisodes = num('eval-episodes', undefined);
 const saveEvery = num('save-every', undefined);
 const bc = num('bc', undefined);
+const lr = num('lr', undefined);
+const logStd = num('log-std', undefined);
+const bot = num('bot', undefined);
 
 const overrides = {};
 const rewardOverride = arg('reward');
@@ -55,6 +61,7 @@ if (arg('wind')) {
   const w = Number(arg('wind'));
   overrides.physics = { ...(overrides.physics || {}), wind: { x: w, z: 0 } };
 }
+if (lr != null && Number.isFinite(lr)) overrides.ppo = { ...(overrides.ppo || {}), lr };
 
 const opts = {
   stage,
@@ -70,6 +77,7 @@ const opts = {
   evalEpisodes,
   saveEvery,
   bc,
+  botDifficulty: bot,
   overrides,
 };
 
@@ -78,6 +86,10 @@ console.log(`   stage ${stage ?? 'auto'} · ${iters} iters · ${envs} envs · se
 
 const trainer = new Trainer(opts);
 await trainer.init();
+if (logStd != null && Number.isFinite(logStd)) {
+  trainer.mappo.actor.logStd.fill(logStd);
+  console.log(`[flyfootball] exploration logStd = ${logStd} (std ${Math.exp(logStd).toFixed(2)})`);
+}
 let persist = null;
 try {
   persist = await attach(trainer);

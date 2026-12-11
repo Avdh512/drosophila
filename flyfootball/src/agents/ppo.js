@@ -247,6 +247,10 @@ export class MAPPO {
     this.actorAdam.restore(state.actorAdam);
     this.criticAdam.restore(state.criticAdam);
     this.logStdAdam.restore(state.logStdAdam);
+    // The live config owns the step size; checkpoints only carry Adam moments.
+    this.actorAdam.lr = this.cfg.ppo.lr;
+    this.criticAdam.lr = this.cfg.ppo.criticLr;
+    this.logStdAdam.lr = this.cfg.ppo.lr;
     this.updates = state.updates || 0;
     return this;
   }

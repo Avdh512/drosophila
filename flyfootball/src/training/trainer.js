@@ -52,6 +52,7 @@ export class Trainer {
     this.evalEvery = opts.evalEvery ?? this.cfg.curriculum.evalEvery;
     this.autoAdvance = opts.autoAdvance ?? this.cfg.curriculum.autoAdvance;
     this.evalEpisodes = opts.evalEpisodes ?? this.cfg.curriculum.evalEpisodes;
+    this.botDifficulty = opts.botDifficulty ?? null;
     this.csvHeader = false;
     this.startTime = Date.now();
   }
@@ -191,7 +192,7 @@ export class Trainer {
         halfSeconds: this.opts.halfSeconds ?? this.cfg.match.halfSeconds,
         maxDecisions: this.opts.maxDecisions ?? st.maxDecisions,
         seed: (this.seed + i * 1013) >>> 0,
-        botDifficulty: st.bot,
+        botDifficulty: this.botDifficulty ?? st.bot,
         record: false,
       }));
     }
@@ -348,7 +349,7 @@ export class Trainer {
       halfSeconds: this.cfg.match.halfSeconds,
       maxDecisions: opts.maxDecisions ?? st.maxDecisions,
       seed: (this.seed ^ 0x5bd1e995) >>> 0,
-      botDifficulty: st.bot,
+      botDifficulty: this.botDifficulty ?? st.bot,
       record: true,
       recordEvery: 1,
     });
@@ -410,7 +411,9 @@ export class Trainer {
     }
     const n = Math.max(1, episodes);
     const winRate = (wins + draws * 0.5) / n;
-    const score = winRate * 2 + (gf - ga) * 0.12 + (possession / n) * 0.3;
+    // Attack-weighted selection score: a 1-0 win (2.5) must beat a 0-0 draw
+    // (1.0), otherwise "best" always selects the passive, no-goals policy.
+    const score = winRate * 2 + (gf - ga) * 0.5 + (possession / n) * 0.3;
     if (!this.elo.ratings.has(oppName)) this.elo.set(oppName, oppElo);
     const eloDelta = this.elo.updateSeries('current', oppName, wins, draws, losses);
 
