@@ -113,12 +113,13 @@ export class Trainer {
       halfSeconds: 20,
       maxDecisions: 600,
       seed: (this.seed ^ 0xabc123) >>> 0,
-      botDifficulty: st.bot,
+      botDifficulty: this.botDifficulty ?? st.bot,
       record: false,
     });
     console.log(`[flyfootball] behaviour cloning: ${episodes} scripted episodes…`);
     const res = await behaviorClone({
-      actor: this.mappo.actor, env, episodes, cfg: this.cfg, rng: this.rng, epochs: 6, lr: 8e-4,
+      actor: this.mappo.actor, env, episodes, cfg: this.cfg, rng: this.rng,
+      epochs: 6, lr: 8e-4, maxSamples: 100000,
     });
     this.mappo.resetActorOptimizers();
     console.log(`[flyfootball] BC done: ${res.samples} samples, MSE ${res.loss.toFixed(4)}`);

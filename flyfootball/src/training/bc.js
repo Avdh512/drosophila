@@ -6,9 +6,24 @@
 import { Adam } from '../agents/nn.js';
 import { scriptedTeamActions } from '../env/scripted_bot.js';
 
-export async function behaviorClone({ actor, env, episodes = 30, cfg, rng, epochs = 3, lr = 3e-4, maxSamples = 40000 }) {
+export async function behaviorClone({
+  actor, env, episodes = 30, cfg, rng, epochs = 3, lr = 3e-4,
+  maxSamples = 60000, kickWeight = 5, kickRepeat = 4,
+}) {
   const xs = [];
   const ys = [];
+  const push = (x, y) => {
+    xs.push(x);
+    ys.push(y);
+    // Kicks are rare spikes in the expert data. Oversample and up-weight them
+    // so plain MSE does not average the only match-winning action away.
+    if ((y[7] || 0) > 0.5) {
+      for (let r = 1; r < kickRepeat; r++) {
+        xs.push(Float32Array.from(x));
+        ys.push(Float32Array.from(y));
+      }
+    }
+  };
   let epReturn = 0;
   for (let e = 0; e < episodes; e++) {
     const seed = (cfg.meta.seed + 1000 + e * 7919) >>> 0;
@@ -20,8 +35,7 @@ export async function behaviorClone({ actor, env, episodes = 30, cfg, rng, epoch
       const expert = scriptedTeamActions(env.match, 0, 0.65, rng);
       for (const i of env.trainIndices) {
         const f = env.match.flies[i];
-        xs.push(Float32Array.from(obs[i]));
-        ys.push(Float32Array.from(expert[f.index] || new Float32Array(9)));
+        push(Float32Array.from(obs[i]), Float32Array.from(expert[f.index] || new Float32Array(9)));
       }
       const out = env.step(expert);
       obs = out.obs;
@@ -50,7 +64,8 @@ export async function behaviorClone({ actor, env, episodes = 30, cfg, rng, epoch
         for (let a = 0; a < actor.nActions; a++) {
           const err = mu[a] - ys[k][a];
           // gradient DESCENT on MSE: Adam here ascends, so negate.
-          dOut[a] = (-err * 2) / actor.nActions;
+          const w = a === 7 ? kickWeight : 1;
+          dOut[a] = (-err * 2 * w) / actor.nActions;
           loss += err * err;
         }
         actor.net.backward(dOut);
