@@ -346,9 +346,9 @@ The Files panel's two selectors can load, for example, `season01_end` vs
 |---|---|---|---|
 | Stage 1 solo (walk) | 140 | ~6 min | return 0.0 → ~1.3; touches, dribbles, occasional goals; 4/4 eval episodes scored at iter 120 |
 | Stage 2 1v1 + BC | ~200 across attempts | ~20 min | BC MSE 0.036; deterministic 1v1 wins 2/4 on held-out seeds; PPO plateaued without goals, so the 12v12 curriculum is the main result |
-| 12v12 BC warm start | 40,008 samples, 6 epochs | ~40 s | action MSE 0.078; 24-agent 12v12 checkpoint (`bc-stage3`/`sample-12v12`); 0.5–0.5 in a 40 s eval with 0.5 shots/episode |
+| 12v12 BC warm start | 100,005 samples, 6 epochs | ~2 min | kick-weighted action MSE 0.057; refreshed `sample-12v12`; 0.5 goals and 0.5 shots per 40 s against the 0.5 bot (old sample: 0.0/0.0) |
 | Kick-range audit (this pass) | — | — | old 6.4 u/s kick died after ≈13 u, so no 12v12 shot could reach the goal; now 20 u/s (≈43 u carry), drag 0.030, rolling μ 0.10. Scripted 12v12 now produces 1–2 goals per 80 s |
-| 12v12 walk-only PPO | 10+ and continuing | ~15 s/iter | fine-tuned from BC with low exploration; early evals 0–0 and 0–0.5, learning defence; no trained champion yet |
+| 12v12 walk-only PPO | 20+ and continuing | ~16 s/iter | fine-tuned from BC; a 0.3–0.3 eval appeared at iter 15, but runs stay volatile and the policy prefers 0–0/0–0.5 lines; no trained champion yet |
 | League | smoke test | <1 s/season (1v1 4 s sprints) | round-robin table, Elo, Hall, PBT replacement verified |
 
 Honest notes:
