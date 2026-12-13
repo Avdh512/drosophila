@@ -27,7 +27,7 @@ One body. One spiking brain. Four reinforcement-learning algorithms. One spider 
 
 <a href="https://flycademy.surge.sh"><b>Live</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/flycademy/"><b>Mirror</b></a> &nbsp;·&nbsp;
-<a href="flycademy/README.md"><b>App docs</b></a> &nbsp;·&nbsp;
+<a href="../flycademy/README.md"><b>App docs</b></a> &nbsp;·&nbsp;
 <a href="https://github.com/Avdh512/drosophila"><b>Source</b></a>
 
 <br><br>
@@ -36,8 +36,8 @@ One body. One spiking brain. Four reinforcement-learning algorithms. One spider 
 ![Backend](https://img.shields.io/badge/backend-none-brightgreen?style=for-the-badge)
 ![Build](https://img.shields.io/badge/build-step%20free-ffb627?style=for-the-badge)
 ![three.js](https://img.shields.io/badge/three.js-r180-111111?style=for-the-badge&logo=threedotjs)
-![Stars](https://img.shields.io/github/stars/Avdh512/fruit-fly-torture?style=for-the-badge&color=e0705a)
-![Last commit](https://img.shields.io/github/last-commit/Avdh512/fruit-fly-torture?style=for-the-badge)
+![Stars](https://img.shields.io/github/stars/Avdh512/drosophila?style=for-the-badge&color=e0705a)
+![Last commit](https://img.shields.io/github/last-commit/Avdh512/drosophila?style=for-the-badge)
 
 </div>
 
@@ -76,7 +76,7 @@ One body. One spiking brain. Four reinforcement-learning algorithms. One spider 
 
 ```bash
 git clone https://github.com/Avdh512/drosophila.git
-cd fruit-fly-torture/flycademy
+cd drosophila/flycademy
 python -m http.server 4173      # open http://localhost:4173
 ```
 
@@ -90,8 +90,7 @@ npx surge . flycademy.surge.sh
 ```
 
 Live at **[flycademy.surge.sh](https://flycademy.surge.sh)** ·
-mirrored at **[avdh512.github.io/drosophila/flycademy](https://avdh512.github.io/drosophila/flycademy/)** ·
-folder preview at **[avdh512.github.io/fruit-fly-torture/flycademy](https://avdh512.github.io/drosophila/flycademy/)**.
+mirrored at **[avdh512.github.io/drosophila/flycademy](https://avdh512.github.io/drosophila/flycademy/)**.
 
 ## 📁 Layout
 
