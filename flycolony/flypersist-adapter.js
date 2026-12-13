@@ -22,6 +22,13 @@ export function getState() {
 export function setState(state) {
   if (!state?.sim) return false;
   const c = window.flycolony;
+  // flypersist keeps its own IndexedDB copy. An older copy can outlive the
+  // flycolony store's own version gate and silently restore a collapsed
+  // colony, so apply the same rule here.
+  if (state.sim.version !== c.cfg.version) {
+    console.info(`[flycolony] ignoring flypersist state from version ${state.sim.version || 'unknown'} (want ${c.cfg.version})`);
+    return false;
+  }
   const ok = c.sim.loadJSON(state.sim);
   if (ok && state.config) {
     Object.assign(c.sim.cfg.rewards, state.config.rewards || {});
