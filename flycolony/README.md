@@ -376,6 +376,32 @@ too high, disease risk 100× too high, a larder tragedy-of-the-commons, and a
 checkpoint loader that forgot `stage: 'adult'` and silently disabled mating after
 resume.
 
+### 2026-12-13 stability pass — the "stuck at the same point" colony
+
+The live page could resume a checkpoint whose policy had collapsed onto nest
+chores: every fly hovered in the same tight cluster, the larder read empty, and
+the colony starved beside an orchard full of fruit. The fixes:
+
+- **Near-nest respawn actually happens.** `spawnFruit` only used the near-nest
+  branch when the random point landed in `open` or `kitchen`; the real nests sit
+  on compost and orchard, so the promised local respawn never fired. The branch
+  now runs for every ground zone (kitchen shelf excluded).
+- **Starving flies forage.** A fly below the hunger threshold walks toward the
+  nearest smellable fruit and takes a reflexive bite; a carrier eats from its own
+  load before collapsing. This is a local survival reflex, not a replacement for
+  the learned policy.
+- **Breeding does not stop at an empty larder.** A well-fed female standing on
+  fruit can lay there, and a soft population cap (64) slows breeding before the
+  colony strips the map.
+- **Famine means famine.** Both the chronicle event and the HUD banner now
+  require that there is also little fruit left in the world.
+- **Old checkpoints are rejected.** `VERSION` is now `1.1.0`; a checkpoint from a
+  previous sim is ignored and the healthy committed sample is loaded instead.
+- The committed `checkpoints/sample-colony.json` was regenerated from the fixed
+  sim (day 3.3, 64 flies incl. brood, spread over the cutaway, 65 fruit in the
+  world). If a live colony nevertheless goes extinct, the page seeds a new
+  founder colony after four seconds instead of freezing on an empty map.
+
 ---
 
 ## Biology vs stylization

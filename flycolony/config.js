@@ -8,7 +8,7 @@
 
 import { hashSeed } from '../flycore/rng.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 // Multi-discrete action heads: [move, vertical, mode, interact, signal].
 export const ACTION_HEADS = Object.freeze([9, 3, 2, 6, 4]);
@@ -33,8 +33,8 @@ export const CONFIG = {
     cell: 0.45, // world units per cell → 32.4 × 32.4 units
     wallMargin: 0.5,
     ceiling: 8.6,
-    fruitCount: 80,
-    fruitRespawnPerDay: 36,
+    fruitCount: 120,
+    fruitRespawnPerDay: 140,
     fruitMass: [1.2, 3.2],
     // compost heap: a dome the flies can walk over and burrow into
     heap: { cx: 45, cz: 17, radius: 9.5, peak: 2.1 },
@@ -104,6 +104,7 @@ export const CONFIG = {
     flyDrain: 0.6,
     heatDrain: 0.06,
     coldDrain: 0.05,
+    signalCost: 0.06, // energy per pheromone broadcast (was effectively 0.35/decision)
     eatRate: 30, // energy per fruit-mass unit
     pickAmount: 1.0,
     eggCost: 12,
@@ -133,6 +134,12 @@ export const CONFIG = {
     nestRange: 2.6,
     visionCells: 7,
     trailSampleCells: 3,
+    // Innate hunger reflex: a starving fly walks toward the nearest fruit it
+    // can smell, even when the learned policy has collapsed onto nest chores.
+    // Without this, a colony can sit in a tight cluster and starve beside an
+    // orchard full of fruit.
+    forageReflexRange: 13,
+    forageReflexEnergy: 34,
     heroFlight: true, // selected fly uses flycore FlyBody physics
   },
 
@@ -141,6 +148,10 @@ export const CONFIG = {
     founders: 24,
     stockStart: { fruit: 70, yeast: 14, water: 40, material: 18 },
     storageCap: 220,
+    // Soft carrying capacity: breeding slows as the colony approaches it, so
+    // the population settles instead of overshooting and eating the orchard
+    // bare. Deaths reopen space for the next generation.
+    softCap: 64,
     spoilagePerDay: 0.012,
     structureMaterial: 6,
     structureRadius: 3.0,

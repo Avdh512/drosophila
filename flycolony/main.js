@@ -72,6 +72,13 @@ async function boot() {
   if (!fresh && cfg.persistence.autoResume) {
     let env = params.get('checkpoint') ? await store.load(params.get('checkpoint')) : await store.latest();
     if (env && (env.meta?.population ?? 1) <= 0) env = null;
+    // Version gate: a checkpoint from an older sim can encode a collapsed
+    // policy and a famine-struck colony. Loading it is how the live page ended
+    // up with every fly huddled at the nest. Start clean instead.
+    if (env && env.payload?.version !== cfg.version) {
+      console.info(`[flycolony] ignoring ${env.name || 'checkpoint'} from version ${env.payload?.version || 'unknown'} (want ${cfg.version})`);
+      env = null;
+    }
     if (!env && storeMode !== 'server') {
       // static hosting (GitHub Pages): no server API, so bootstrap from the
       // committed sample checkpoint over HTTP, then save to IndexedDB.
@@ -141,7 +148,14 @@ async function boot() {
   };
   sim.onExtinction = () => {
     saveNow('extinct', { silent: true });
-    hud.toast('The colony is extinct. The chronicle is saved.', 'warn');
+    hud.toast('The last fly is gone. A new colony is seeded in 4 s.', 'warn');
+    // Never leave the viewer frozen on an empty world: at 100× a colony can
+    // age out in under a minute. The chronicle keeps the old run.
+    window.setTimeout(() => {
+      if (!sim.extinct || sim.episodeDone === false) return;
+      newWorld();
+      hud.toast('A new founder colony wakes up', 'ok');
+    }, 4000);
   };
 
   // sync UI from config/checkpoint
@@ -472,6 +486,10 @@ async function openFiles(open) {
 async function loadCheckpoint(name) {
   const env = await store.load(name);
   if (!env) { hud.toast('Checkpoint could not be read', 'warn'); return; }
+  if (env.payload?.version !== cfg.version) {
+    hud.toast(`Checkpoint is from an older sim (${env.payload?.version || '?'}); ignored`, 'warn');
+    return;
+  }
   if (!sim.loadJSON(env.payload)) { hud.toast('Checkpoint rejected (checksum or format)', 'warn'); return; }
   if (env.payload.config) Object.assign(sim.cfg.rewards, env.payload.config.rewards || {});
   cfg = sim.cfg;

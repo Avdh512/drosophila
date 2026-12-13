@@ -294,14 +294,21 @@ export class World {
 
   /** Weighted seasonal fruit spawn, half of it close to a colony. */
   spawnFruit(seasonMul = 1) {
-    if (this.rng() < 0.55) {
+    // Keep a steady supply inside foraging range of each nest. The old test
+    // skipped the near-nest branch unless the point happened to land in
+    // `open` or `kitchen`, so a colony founded on compost/orchard (the actual
+    // nests) never received the promised nearby respawn and slowly starved
+    // while fruit piled up across the map. Only the elevated kitchen shelf is
+    // excluded here, because ground-dwelling flies cannot reach fruit on top
+    // of the cabinet without first flying up.
+    if (this.rng() < 0.6) {
       const nest = this.rng() < 0.5 ? this.nests.A : this.nests.B;
       const ang = this.rng() * Math.PI * 2;
-      const r = 2.2 + this.rng() * 5.2;
+      const r = 1.6 + this.rng() * 5.8;
       const x = clamp(nest.x + Math.cos(ang) * r, 1, this.size - 1);
       const z = clamp(nest.z + Math.sin(ang) * r, 1, this.size - 1);
       const zone = this.zoneAt(x, z);
-      if (zone.id !== 'open' && zone.id !== 'kitchen') {
+      if (zone.id !== 'kitchen') {
         return this.spawnFruitAt(x, z, { mass: lerp(this.cfg.world.fruitMass[0], this.cfg.world.fruitMass[1], this.rng()) });
       }
     }

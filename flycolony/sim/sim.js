@@ -406,18 +406,19 @@ export class Simulation {
     // when the signal is informative (food nearby, danger nearby, or a recruit
     // call from the nest). Spamming scent is therefore a losing strategy.
     const nearFood = !!fruit;
+    const signalCost = cfg.life.signalCost ?? 0.06;
     if (signal === 1) {
       this.world.deposit('trail', agent.x, agent.z, cfg.fields.trailDeposit, agent.colony);
       if (nearFood) agent.reward += rw.signal * sh;
-      agent.energy -= 0.35;
+      agent.energy -= signalCost;
     } else if (signal === 2) {
       this.world.deposit('alarm', agent.x, agent.z, cfg.fields.alarmDeposit);
       if (this.threatNear(agent, 2.2)) agent.reward += rw.signal * 1.5 * sh;
-      agent.energy -= 0.35;
+      agent.energy -= signalCost;
     } else if (signal === 3) {
       this.world.deposit('trail', agent.x, agent.z, cfg.fields.recruitDeposit, agent.colony);
       if (atNest) agent.reward += 0; // recruit calls are communication, not a payout
-      agent.energy -= 0.35;
+      agent.energy -= signalCost;
     }
 
     // Contextual interaction: the environment decides what "use" means here.
@@ -546,7 +547,11 @@ export class Simulation {
     // 1) mate
     if (agent.sex === 'female' && agent.energy > cfg.life.maturityEnergy && agent.mateCd <= 0) {
       const broodLoad = colony.eggs + colony.larvae;
-      if (colony.stock.fruit >= 2 + broodLoad * 0.25) {
+      const onFruit = fruit || this.world.fruitNear(agent.x, agent.z, 2.5);
+      const canBreed = colony.pop < (cfg.colony.softCap ?? 64) && (
+        colony.stock.fruit >= 2 + broodLoad * 0.25
+        || (onFruit && onFruit.mass > 0.8 && broodLoad < cfg.life.maxBrood * 0.3));
+      if (canBreed) {
         const mate = this.nearestMate(agent, 1.6);
         if (mate) {
           const cost = eggEnergy(cfg, agent.traits) + cfg.life.mateCost;
@@ -722,10 +727,20 @@ export class Simulation {
       // The learned action raises the attempt radius and is rewarded, but the
       // colony would never bootstrap if reproduction needed a 1-in-6 random
       // action in the first generation. Documented in PLAN.md as a fallback.
-      if (this.flags.brood && a.sex === 'female' && a.mateCd <= 0 && a.energy > 45 && this.rng() < dt * 0.03) {
+      const softCap = cfg.colony.softCap ?? 64;
+      const breedRoom = Math.max(0, 1 - this.colonies[a.colony].pop / softCap);
+      if (this.flags.brood && a.sex === 'female' && a.mateCd <= 0 && a.energy > 45 && this.rng() < dt * 0.03 * breedRoom) {
         const colony = this.colonies[a.colony];
         const broodLoad = colony.eggs + colony.larvae;
-        if (colony.stock.fruit < 2 + broodLoad * 0.25) continue;
+        // A well-fed female standing on a piece of fruit can lay on it even
+        // when the communal larder is momentarily empty. Without this the
+        // colony stops breeding the moment stores dip below the (rather
+        // arbitrary) larder threshold, and every founder cohort ages out
+        // together.
+        const onFruit = this.world.fruitNear(a.x, a.z, 2.5);
+        const canBreed = colony.stock.fruit >= 2 + broodLoad * 0.25
+          || (onFruit && onFruit.mass > 0.8 && broodLoad < cfg.life.maxBrood * 0.3);
+        if (!canBreed) continue;
         const mate = this.nearestMate(a, 1.3);
         if (mate && mate.energy > 28) {
           const cost = eggEnergy(cfg, a.traits) + cfg.life.mateCost * 0.5;
@@ -784,6 +799,7 @@ export class Simulation {
           a.pending = { obs: a.obs, action: Uint8Array.from(a.action), logp: out.logp, value: out.value };
           this.decisions++;
         }
+        this._hungerReflex(a);
         this._move(a, dt);
       } else {
         a.decClock = Math.min(a.decClock, a.interval);
@@ -803,6 +819,51 @@ export class Simulation {
     }
     for (const a of dead) this._killAgent(a, a.age >= a.lifespan ? 'old age' : a.health <= 0 ? 'sickness' : 'starvation');
     if (dead.length) this.agents = this.agents.filter((a) => a.alive);
+  }
+
+  /**
+   * Innate survival reflex. A fly below the hunger threshold ignores the
+   * learned policy just long enough to walk toward the nearest smellable
+   * fruit; if it reaches one it takes a reflexive bite. Deliberately local and
+   * only active when the fly is already starving, so it does not replace the
+   * learned foraging policy. It prevents the failure mode where a colony
+   * huddles at the nest and starves beside an orchard full of fruit.
+   */
+  _hungerReflex(agent) {
+    const cfg = this.cfg;
+    if (agent.manual) return;
+    const threshold = cfg.agents.forageReflexEnergy ?? 34;
+    if (agent.energy >= threshold) return;
+    // A starving carrier eats from its own load before it collapses on the
+    // way home. This is a reflex, not a rewarded action, so it does not teach
+    // the policy to farm its cargo.
+    if (agent.carrying?.type === 'fruit' && agent.carrying.amount > 0.02) {
+      const take = Math.min(0.16, agent.carrying.amount);
+      agent.carrying.amount -= take;
+      if (agent.carrying.amount <= 0.02) agent.carrying = null;
+      agent.energy = Math.min(cfg.life.energyMax, agent.energy + take * cfg.life.eatRate * 0.9);
+      return;
+    }
+    if (agent.carrying) return;
+    const range = cfg.agents.forageReflexRange ?? 13;
+    const fruit = this.world.fruitNear(agent.x, agent.z, range);
+    if (!fruit) return;
+    const dx = fruit.x - agent.x;
+    const dz = fruit.z - agent.z;
+    const d = Math.hypot(dx, dz) + 1e-6;
+    if (d <= cfg.agents.interactRange) {
+      this._eat(agent, fruit, cfg.rewardShaping ?? 1, false);
+      agent.intent.x = 0;
+      agent.intent.z = 0;
+      return;
+    }
+    agent.intent.x = dx / d;
+    agent.intent.z = dz / d;
+    // Running on fumes: walking is the only way to arrive alive.
+    if (agent.mode === 'fly' && agent.energy < threshold * 0.35) {
+      agent.mode = 'walk';
+      agent.y = this.world.surfaceHeight(agent.x, agent.z);
+    }
   }
 
   _move(agent, dt) {
@@ -1062,7 +1123,10 @@ export class Simulation {
           for (const a of this.agents) if (a.alive && a.colony === c.key) a.reward += share;
         }
       }
-      if (c.stock.fruit <= 0.05 && c.pop > 8) {
+      // Famine is a real shortage: no stores *and* nothing left to forage.
+      // Reporting "the stores are empty" while the orchard is full sent the
+      // player chasing a problem that did not exist.
+      if (c.stock.fruit <= 0.05 && c.pop > 8 && this.world.fruit.length < 4) {
         this.events.first(`famine-${c.key}-${this.generation}`, 'famine', 'The stores are empty — famine in the colony.', {
           t: this.time, day: this.day, colony: c.key,
         });

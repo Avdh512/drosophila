@@ -192,7 +192,7 @@ export class HUD {
       if (c.threat > 0.6) {
         banner.textContent = '⚠ predator in the colony — alarm pheromone broadcast';
         banner.classList.add('show');
-      } else if (c.stock.fruit < 1 && c.pop > 6) {
+      } else if (c.stock.fruit < 1 && c.pop > 6 && this.sim.world.fruit.length < 4) {
         banner.textContent = '⚠ the stores are empty — famine';
         banner.classList.add('show');
       } else {
