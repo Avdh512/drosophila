@@ -395,8 +395,10 @@ the colony starved beside an orchard full of fruit. The fixes:
   colony strips the map.
 - **Famine means famine.** Both the chronicle event and the HUD banner now
   require that there is also little fruit left in the world.
-- **Old checkpoints are rejected.** `VERSION` is now `1.1.0`; a checkpoint from a
-  previous sim is ignored and the healthy committed sample is loaded instead.
+- **Old checkpoints are rejected.** `VERSION` is now `1.1.1`; a checkpoint from a
+  previous sim is ignored and the healthy committed sample is loaded instead. A
+  save with ten adults or fewer and no brood is also treated as dead, so a
+  starvation tail cannot override the sample on the next visit.
 - The committed `checkpoints/sample-colony.json` was regenerated from the fixed
   sim (day 3.3, 64 flies incl. brood, spread over the cutaway, 65 fruit in the
   world). If a live colony nevertheless goes extinct, the page seeds a new
