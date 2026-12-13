@@ -8,7 +8,7 @@
 
 import { hashSeed } from '../flycore/rng.js';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.1.1';
 
 // Multi-discrete action heads: [move, vertical, mode, interact, signal].
 export const ACTION_HEADS = Object.freeze([9, 3, 2, 6, 4]);

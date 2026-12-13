@@ -79,6 +79,10 @@ async function boot() {
       console.info(`[flycolony] ignoring ${env.name || 'checkpoint'} from version ${env.payload?.version || 'unknown'} (want ${cfg.version})`);
       env = null;
     }
+    if (env && checkpointLooksDead(env)) {
+      console.info(`[flycolony] ignoring ${env.name || 'checkpoint'}: the colony is down to a handful of flies with no brood`);
+      env = null;
+    }
     if (!env && storeMode !== 'server') {
       // static hosting (GitHub Pages): no server API, so bootstrap from the
       // committed sample checkpoint over HTTP, then save to IndexedDB.
@@ -432,6 +436,20 @@ function followBusiest() {
 
 // ------------------------------------------------------------------ save/load --
 
+/**
+ * A save with almost no adults and no brood is not a colony worth resuming: it
+ * is the tail of a starvation crash. Loading it was another way the page froze
+ * on the same few flies. Treat it as dead and start from the healthy sample.
+ */
+function checkpointLooksDead(env) {
+  const c = env?.payload?.colonies?.A;
+  if (!c) return false;
+  const brood = (c.eggs || 0) + (c.larvae || 0) + (c.pupae || 0)
+    + (Array.isArray(c.broods) ? c.broods.filter((b) => b?.alive !== false).length : 0);
+  const pop = env.meta?.population ?? c.pop ?? 0;
+  return pop <= 10 && brood === 0;
+}
+
 async function saveNow(name = 'latest', opts = {}) {
   if (!store || saving) return;
   saving = true;
@@ -488,6 +506,10 @@ async function loadCheckpoint(name) {
   if (!env) { hud.toast('Checkpoint could not be read', 'warn'); return; }
   if (env.payload?.version !== cfg.version) {
     hud.toast(`Checkpoint is from an older sim (${env.payload?.version || '?'}); ignored`, 'warn');
+    return;
+  }
+  if (checkpointLooksDead(env)) {
+    hud.toast('That save has no brood and almost no flies; not resuming it', 'warn');
     return;
   }
   if (!sim.loadJSON(env.payload)) { hud.toast('Checkpoint rejected (checksum or format)', 'warn'); return; }
