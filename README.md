@@ -146,7 +146,8 @@ Everything runs in the browser. Nothing needs `npm install`, a bundler or a serv
 | 🎹 | **Flymusic** | Five flies learn ukulele, rhythm, chords and songs; real brains, live DAW monitors, saved originals. | [Play](https://avdh512.github.io/drosophila/flymusic/) |
 | 🎨 | **Flypaint** | A fly learns to paint, then auto-paints seeded landscapes from a prompt. | [Play](https://avdh512.github.io/drosophila/flypaint/) |
 | ⚽ | **Fly Football** | Twelve six-leg flies per team: MAPPO, self-play, Elo, seasons, replays and a real connectome map. | [Watch](https://avdh512.github.io/drosophila/flyfootball/) |
-| 🌳 | **Flycolony** | A cutaway orchard where colonies forage, farm, build, unlock a tech tree and meet a rival colony. | [Watch](https://avdh512.github.io/drosophila/flycolony/) || 🗂️ | **Cage notes** | The experiment index, assets and licence | [Read](fruit-fly-torture/) |
+| 🌳 | **Flycolony** | A cutaway orchard where colonies forage, farm, build, unlock a tech tree and meet a rival colony. | [Watch](https://avdh512.github.io/drosophila/flycolony/) |
+| 🗂️ | **Cage notes** | The experiment index, assets and licence | [Read](fruit-fly-torture/) |
 
 ---
 
