@@ -3,14 +3,14 @@
   "modules": [
     {
       "name": "flyacademy",
-      "title": "Fly Academy",
-      "url": "../fly-lab/projects/fly-academy/",
+      "title": "FlyAlgebra",
+      "url": "../fly-lab/projects/fly-algebra/",
       "stack": "browser",
       "trained": true,
       "metric": "reward",
       "stageLabel": "level",
       "notes": "Inline ES policy search on a 9-level maths curriculum.",
-      "adapter": "../fly-lab/projects/fly-academy/flypersist-adapter.js"
+      "adapter": "../fly-lab/projects/fly-algebra/flypersist-adapter.js"
     },
     {
       "name": "flycademy",

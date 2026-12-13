@@ -30,10 +30,10 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
 <table>
   <tr>
     <td align="center" width="33%">
-      <a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/">
-        <img src="fly-lab/projects/fly-academy/preview.png" width="250" alt="Fly Academy: a fly at a desk solving linear equations">
+      <a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-algebra/">
+        <img src="fly-lab/projects/fly-algebra/preview.png" width="250" alt="FlyAlgebra: a fly at a desk solving linear equations">
       </a><br>
-      <sub><b>🎓 Fly Academy</b></sub>
+      <sub><b>🎓 FlyAlgebra</b></sub>
     </td>
     <td align="center" width="33%">
       <a href="https://avdh512.github.io/drosophila/flycademy/">
@@ -88,7 +88,7 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
 <br><br>
 
 <a href="https://avdh512.github.io/drosophila/"><b>Lab hub</b></a> &nbsp;·&nbsp;
-<a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/"><b>Fly Academy</b></a> &nbsp;·&nbsp;
+<a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-algebra/"><b>FlyAlgebra</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/flycademy/"><b>Flycademy</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/flyhunt/"><b>Fly Learn to Fly</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/flymaze/"><b>Flymaze</b></a> &nbsp;·&nbsp;
@@ -122,7 +122,7 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
 
 One home for the fruit-fly lab: **eight playable experiments** plus the cage notes, each a self-contained folder. All three original repositories were merged in with `git subtree`, so every commit from every project is still present here.
 
-- 🎓 **Fly Academy** — a fly at a desk, taught linear equations → systems → quadratics by trial and error, then calculus, trigonometry and NCERT problems
+- 🎓 **FlyAlgebra** — a fly at a desk, taught linear equations → systems → quadratics by trial and error, then calculus, trigonometry and NCERT problems
 - 🏁 **Flycademy** — four cartoon flies, four RL algorithms, one spider that runs and can escape; first to three catches takes the match
 - 🪰 **Fly Learn to Fly** — a realistic Drosophila hunts a spookable bug in a warm kitchen, with two compound eyes and a live 720-neuron brain panel
 - 🌀 **Flymaze** — four flies, four sides, one glowing middle: a multi-floor escape tower with a shared REINFORCE policy
@@ -139,7 +139,7 @@ Everything runs in the browser. Nothing needs `npm install`, a bundler or a serv
 | | Project | What you're watching | Play |
 |:---:|:---|:---|:---|
 | 🔬 | **The hub** | The lab front door — pick a specimen | [Open](https://avdh512.github.io/drosophila/) |
-| 🎓 | **Fly Academy** | One fly, one desk, one curriculum. Watch the reward curve climb, then ask her a question. | [Play](https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/) |
+| 🎓 | **FlyAlgebra** | One fly, one desk, one curriculum. Watch the reward curve climb, then ask her a question. | [Play](https://avdh512.github.io/drosophila/fly-lab/projects/fly-algebra/) |
 | 🏁 | **Flycademy** | Four containers, four learners, a live spider. First to three catches takes the match. | [Watch](https://avdh512.github.io/drosophila/flycademy/) · [Mirror](https://flycademy.surge.sh) |
 | 🪰 | **Fly Learn to Fly** | A real Drosophila hunts a spookable bug in a warm kitchen. Catch it, dodge the fan, learn to sneak. | [Play](https://avdh512.github.io/drosophila/flyhunt/) |
 | 🌀 | **Flymaze** | Four flies, four sides, one glowing hub. Climb the tower and save the path out. | [Play](https://avdh512.github.io/drosophila/flymaze/) |
@@ -151,11 +151,11 @@ Everything runs in the browser. Nothing needs `npm install`, a bundler or a serv
 
 ---
 
-## 🎓 Fly Academy
+## 🎓 FlyAlgebra
 
 <div align="center">
 
-<img src="assets/previews/fly-academy.gif" width="700" alt="Fly Academy: the fly works a linear equation, the plot updates and the reward rises">
+<img src="assets/previews/fly-algebra.gif" width="700" alt="FlyAlgebra: the fly works a linear equation, the plot updates and the reward rises">
 
 <br>
 <em>a·x + b = 0. That is the whole crime.</em>
@@ -169,11 +169,12 @@ A fruit fly sits at a desk — chair, pencil, notebook — and works through a c
 - 📝 **The sheet** — question, answer, true answer, and a live line / crossing-lines / parabola plot
 - 🧠 **A real brain card** — 23,277 real soma positions sampled from MaleCNS v1.0
 - 📚 **The book** — real NCERT Ch 4 questions with a printable worksheet and answer key
-- 🔓 **"Ask her one"** — unlocks only when all three levels are actually in memory
+- 🖊️ **The notebook** — a handwritten record of real attempts, with mistakes, revision, report card, quiz, bookmarks, export and print
+- 🔓 **"Ask her one"** — unlocks only when all nine topics are actually in memory
 
-<a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-academy/"><b>▶ Play</b></a> &nbsp;·&nbsp;
-<a href="fly-lab/projects/fly-academy/"><b>Source</b></a> &nbsp;·&nbsp;
-<a href="fly-lab/projects/fly-academy/README.md"><b>App docs</b></a>
+<a href="https://avdh512.github.io/drosophila/fly-lab/projects/fly-algebra/"><b>▶ Play</b></a> &nbsp;·&nbsp;
+<a href="fly-lab/projects/fly-algebra/"><b>Source</b></a> &nbsp;·&nbsp;
+<a href="fly-lab/projects/fly-algebra/README.md"><b>App docs</b></a>
 
 ---
 
@@ -394,7 +395,7 @@ the Hub, backups and tests. See [`flypersist/README.md`](flypersist/README.md).
 
 ## 📊 The real data
 
-| | Fly Academy | Flycademy / Fly Learn to Fly / Flymusic |
+| | FlyAlgebra | Flycademy / Fly Learn to Fly / Flymusic |
 |:---|:---|:---|
 | Source | flyem-male-cns v1.0, min confidence 0.5, CC-BY | same release, extracted subgraph |
 | Valid bodies | 166,606 | — |
@@ -420,7 +421,7 @@ Then open:
 |---|---|
 | `http://localhost:8000/flypersist/` | **the persistence Hub / dashboard** |
 | `http://localhost:8000/` | the lab hub |
-| `http://localhost:8000/fly-lab/projects/fly-academy/` | Fly Academy |
+| `http://localhost:8000/fly-lab/projects/fly-algebra/` | FlyAlgebra |
 | `http://localhost:8000/flycademy/` | Flycademy |
 | `http://localhost:8000/flyhunt/` | Fly Learn to Fly |
 | `http://localhost:8000/flymaze/` | Flymaze |
@@ -484,7 +485,7 @@ drosophila/
 ├── assets/previews/           lightweight demos used in this README
 ├── flycore/                   shared fly, flight, vision, brain, persistence
 ├── fly-lab/
-│   ├── projects/fly-academy/  desk, curriculum, brain card
+│   ├── projects/fly-algebra/  desk, curriculum, brain card
 │   └── data/malecns/          provenance for the full connectome
 ├── flycademy/                 four trays, four learners, one spider
 ├── flyhunt/                   kitchen hunt, compound eyes, brain panel

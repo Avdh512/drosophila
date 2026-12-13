@@ -8,7 +8,7 @@ procedural, generated in code.
 
 | Asset | Where | Licence / credit |
 |---|---|---|
-| `drosophila.glb` (exoskeleton, `wing_left`, `wing_right`, `halteres`) | `flycore/assets/drosophila.glb`, copied from `fly-lab/projects/fly-academy/drosophila.glb` (originally in `flyhunt/assets/`) | **CC BY 4.0**. Katsamenis, De Boose, Wijnen & Thielens (2025), *Behaviour and Reproduction of Drosophila Melanogaster Exposed to 3.5 GHz RF Fields*, Zenodo [10.5281/zenodo.14838021](https://doi.org/10.5281/zenodo.14838021). Simplified, re-materialled and re-scaled for this studio; the GLB file itself is unchanged. |
+| `drosophila.glb` (exoskeleton, `wing_left`, `wing_right`, `halteres`) | `flycore/assets/drosophila.glb`, copied from `fly-lab/projects/fly-algebra/drosophila.glb` (originally in `flyhunt/assets/`) | **CC BY 4.0**. Katsamenis, De Boose, Wijnen & Thielens (2025), *Behaviour and Reproduction of Drosophila Melanogaster Exposed to 3.5 GHz RF Fields*, Zenodo [10.5281/zenodo.14838021](https://doi.org/10.5281/zenodo.14838021). Simplified, re-materialled and re-scaled for this studio; the GLB file itself is unchanged. |
 | MaleCNS v1.0 720-neuron / 19,512-synapse subgraph | `flycore/malecns.js` (data) and `flycore/connectomeBrain.js` (LIF simulation), copied from `flycademy/src/connectome.js` + `brain.js` | **CC BY 4.0**. FlyEM / HHMI Janelia, University of Cambridge, MRC LMB, Google Research. Real cell types, real wiring, real signs; the graph is fixed. |
 | three.js r180 (`three.module.min.js`, `three.core.min.js` if present) | `flycore/vendor/` | **MIT**. three.js authors. |
 | `GLTFLoader.js`, `BufferGeometryUtils.js` | `flycore/vendor/` | **MIT**. three.js authors (r180 addons). |

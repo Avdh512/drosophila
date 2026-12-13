@@ -19,7 +19,7 @@ add only generic, studio-safe core modules that both modules can use. I do not m
 | Folder | Stack | What it gives us |
 |---|---|---|
 | `flycademy/` | ES modules, **vendored three.js r180**, no npm, no build, no backend | House style, player/AI loops, camera work, procedural props, seedable RNG, localStorage saves |
-| `fly-lab/projects/fly-academy/drosophila.glb` | three.js GLTF | The repo's realistic Drosophila mesh: `exoskeleton`, `wing_left`, `wing_right`, `halteres` (22.5k verts) |
+| `fly-lab/projects/fly-algebra/drosophila.glb` | three.js GLTF | The repo's realistic Drosophila mesh: `exoskeleton`, `wing_left`, `wing_right`, `halteres` (22.5k verts) |
 | `flyhunt/src/fly.js` | three.js + GLTFLoader | Proven GLB rig: wing hinges, wing ghosts, faceted compound eyes, halteres, cartoon fallback |
 | `flyhunt/config.js` | plain JS | Flight tuning language and world-unit convention (1 unit ≈ 10 cm) |
 | `flycademy/vendor/three.module.min.js` | three r180 | Copied into `flycore/vendor/` |

@@ -22,7 +22,7 @@ test('flyacademy adapter round-trips policy, level and record', async () => {
     refresh() {},
     reset() { this.resetCalled = true; },
   };
-  const mod = await import('../../fly-lab/projects/fly-academy/flypersist-adapter.js');
+  const mod = await import('../../fly-lab/projects/fly-algebra/flypersist-adapter.js');
   const state = withWindow({ __dbg: store }, () => mod.getState());
   assert.equal(state.level, 3);
   assert.equal(state.gen, 7);

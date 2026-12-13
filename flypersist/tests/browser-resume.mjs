@@ -7,7 +7,7 @@ const BASE = process.env.FLYPERSIST_URL || 'http://127.0.0.1:8123';
 const { chromium } = await loadPlaywright();
 const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'flypersist-profile-'));
 const args = ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'];
-const url = `${BASE}/fly-lab/projects/fly-academy/`;
+const url = `${BASE}/fly-lab/projects/fly-algebra/`;
 
 async function openBrowser() {
   return chromium.launchPersistentContext(profile, { headless: true, args });

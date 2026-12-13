@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Fly Academy — quadratic roots</title>
+<title>FlyAlgebra — mathematics notebook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Quicksand:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
   :root{
     --bg:#26302a;
@@ -220,7 +222,10 @@
     .subs{bottom:14px;width:90%}
     .subs span{font-size:14px}
   }
+  .nb-open-pill{cursor:pointer;background:rgba(107,145,207,.12);border-color:rgba(107,145,207,.42);color:var(--cream)}
+  .nb-open-pill:hover{background:rgba(107,145,207,.22)}
 </style>
+<style id="nbStyle">/*__NOTEBOOK_CSS__*/</style>
 </head>
 <body>
 <div id="app">
@@ -240,7 +245,7 @@
     <div class="brand-row">
       <div class="mark">✳</div>
       <div>
-        <div class="brand">Fly Academy</div>
+        <div class="brand">FlyAlgebra</div>
         <div class="sub">Linear → systems → quadratics → calculus</div>
       </div>
     </div>
@@ -255,6 +260,7 @@
       <div class="pill" data-l="6"><span class="pd"></span>VII · Trig</div>
       <div class="pill" data-l="7"><span class="pd"></span>VIII · Complex</div>
       <div class="pill" data-l="8"><span class="pd"></span>IX · NCERT</div>
+      <button class="pill nb-open-pill" id="openNotebook" type="button" aria-haspopup="dialog"><span class="pd"></span>Notebook</button>
     </div>
 
     <div class="now">
@@ -304,7 +310,7 @@
     </div>
 
     <div class="work">
-      <div class="label">Her working</div>
+      <div class="label">Textbook working <span class="muted">· reference, not the fly</span></div>
       <ol id="workSteps"></ol>
     </div>
 
@@ -314,8 +320,6 @@
       <div class="stat"><label>Error</label><b id="rmse">—</b></div>
       <div class="stat"><label>Levels</label><b id="solved">0</b></div>
     </div>
-
-    
 
     <div class="log">
       <div class="label" style="margin-bottom:8px">Notebook</div>
@@ -337,8 +341,116 @@
   </aside>
 </div>
 
+<div id="nbOverlay" class="nb-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="nbTitle">
+  <header class="nb-topbar">
+    <div class="nb-brand">
+      <span class="nb-brand-mark" aria-hidden="true">✳</span>
+      <div>
+        <h1 id="nbTitle">FlyAlgebra Notebook</h1>
+        <p>Real attempts, written down</p>
+      </div>
+    </div>
+    <div class="nb-top-actions">
+      <span id="nbStorage" class="nb-storage" role="status"></span>
+      <button class="nb-icon-btn" id="nbClose" type="button" aria-label="Close notebook">Close</button>
+    </div>
+  </header>
+
+  <div class="nb-layout">
+    <details class="nb-left" open>
+      <summary>Chapters, history and reference</summary>
+      <nav aria-label="Notebook sections">
+        <button class="nb-nav-item is-active" type="button" data-view="pages" data-filter="all">All pages <span id="nbCountAll">0</span></button>
+        <div class="nb-nav-heading">Chapters</div>
+        <div id="nbTopics"></div>
+        <div class="nb-nav-heading">History</div>
+        <button class="nb-nav-item" type="button" data-view="pages" data-filter="saved">Saved pages <span id="nbCountSaved">0</span></button>
+        <button class="nb-nav-item" type="button" data-view="pages" data-filter="mistakes">Mistakes <span id="nbCountMistakes">0</span></button>
+        <button class="nb-nav-item" type="button" data-view="pages" data-filter="revision">Revision <span id="nbCountRevision">0</span></button>
+        <button class="nb-nav-item" type="button" data-view="report">Report card</button>
+        <div class="nb-nav-heading">Reference</div>
+        <div id="nbRefs"></div>
+      </nav>
+    </details>
+
+    <main class="nb-center">
+      <div class="nb-toolbar">
+        <div class="nb-toolbar-group">
+          <label for="nbSource">Source</label>
+          <select id="nbSource">
+            <option value="all">all</option>
+            <option value="training">training</option>
+            <option value="ask">asked</option>
+            <option value="book">book</option>
+            <option value="test">held-out test</option>
+            <option value="revision">revision</option>
+            <option value="forgetting">forgetting</option>
+          </select>
+        </div>
+        <div class="nb-toolbar-group">
+          <label for="nbOutcome">Outcome</label>
+          <select id="nbOutcome">
+            <option value="all">all</option>
+            <option value="correct">correct</option>
+            <option value="wrong">wrong</option>
+          </select>
+        </div>
+        <div class="nb-toolbar-group nb-write-controls">
+          <button class="nb-mini" id="nbWriteAgain" type="button">Write again</button>
+          <button class="nb-mini" id="nbWritePause" type="button">Pause writing</button>
+          <label for="nbWriteSpeed">Speed</label>
+          <select id="nbWriteSpeed"><option value="1">1×</option><option value="2">2×</option></select>
+        </div>
+      </div>
+
+      <div class="nb-paper-wrap" id="nbPaperWrap">
+        <div id="nbPaper" class="nb-paper" aria-live="polite"></div>
+      </div>
+
+      <div class="nb-pager">
+        <button class="nb-mini" id="nbPrev" type="button">‹ Previous</button>
+        <span id="nbPageInfo">Page 0 of 0</span>
+        <button class="nb-mini" id="nbNext" type="button">Next ›</button>
+      </div>
+      <div id="nbToast" class="nb-toast" role="status"></div>
+    </main>
+
+    <aside class="nb-right" aria-label="Fly status and notebook data">
+      <details class="nb-panel" open><summary>Fly status</summary><div id="nbStatus"></div></details>
+      <details class="nb-panel" open><summary>Current problem</summary><div id="nbCurrent"></div></details>
+      <details class="nb-panel" open><summary>Topic progress</summary><div id="nbProgress"></div></details>
+      <details class="nb-panel">
+        <summary>Notebook data</summary>
+        <div class="nb-data-actions">
+          <button class="nb-mini" id="nbDownloadBackup" type="button">Download notebook JSON</button>
+          <button class="nb-mini" id="nbDownloadStats" type="button">Download stats JSON</button>
+          <button class="nb-mini" id="nbDownloadNotebook" type="button">Download notebook HTML</button>
+          <button class="nb-mini" id="nbPrint" type="button">Print / PDF this page</button>
+          <button class="nb-mini" id="nbImport" type="button">Import notebook</button>
+          <input type="file" id="nbImportFile" accept="application/json,.json" hidden>
+          <input type="file" id="nbImportModelsFile" accept="application/json,.json" hidden>
+          <label class="nb-check"><input type="checkbox" id="nbReducedMotion"> Reduced motion</label>
+          <button class="nb-mini nb-danger" id="nbClear" type="button">Clear notebook history</button>
+          <p class="nb-fine">Clearing the notebook never clears training weights or checkpoints.</p>
+        </div>
+      </details>
+    </aside>
+  </div>
+
+  <footer class="nb-bottom">
+    <button class="nb-mini" id="nbTrainPause" type="button">Pause training</button>
+    <button class="nb-mini" id="nbNextChallenge" type="button">Next challenge</button>
+    <button class="nb-mini" id="nbReplay" type="button">Replay page</button>
+    <button class="nb-mini" id="nbReportBottom" type="button">Report card</button>
+    <button class="nb-mini" id="nbDownloadNotebookBottom" type="button">Download notebook</button>
+    <span class="nb-bottom-spacer"></span>
+    <span id="nbBottomMeta" class="nb-bottom-meta"></span>
+  </footer>
+</div>
+
 <script src="brain-data.js"></script>
 <script src="brain-hubs.js"></script>
+<!--__NOTEBOOK_JS__-->
 <script type="importmap">
 {
   "imports": {
@@ -363,6 +475,26 @@ function randn() {
   while (v === 0) v = Math.random();
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 }
+
+/* Training randomness is separable from scene randomness so fixed-seed
+   regression runs are not disturbed by drawing paper, dust or confetti. */
+let trainRandom = Math.random;
+const trnd = (a, b) => a + trainRandom() * (b - a);
+function trandn() {
+  let u = 0, v = 0;
+  while (u === 0) u = trainRandom();
+  while (v === 0) v = trainRandom();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+function seedTrain(seed) {
+  let s = (Number(seed) >>> 0) || 1;
+  trainRandom = () => {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+  return seed;
+}
+function unseedTrain() { trainRandom = Math.random; }
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const fmt = (n, d = 2) => (Math.abs(n) < 5e-3 && d <= 2 ? 0 : n).toFixed(d);
 const $ = id => document.getElementById(id);
@@ -418,9 +550,11 @@ const LEVELS = [
     rule: 'a·x² + b·x + c = 0   →   ÷a, then (−b ± √Δ)/2' }
 ];
 
-function levelR() {
-  return 4 + S.level * 2 + (S.semester - 1) * 4;
+function levelR(level = S.level) {
+  return 4 + level * 2 + (S.semester - 1) * 4;
 }
+
+const TOL = { training: 0.45, ask: 0.5, book: 0.5, test: 0.11, revision: 0.5, forgetting: 0.5 };
 
 /* ------------------------------------------------------------------ */
 /*  the policy: a small net searched by trial and error                */
@@ -448,14 +582,14 @@ function forwardNet(n, x) {
   return out;
 }
 
-let mu = new Float32Array(NP).map(() => randn() * 0.32);
+let mu = new Float32Array(NP).map(() => trandn() * 0.32);
 let sig = new Float32Array(NP).fill(0.38);
 let bestReward = 0;
 let gen = 0;
 let testSet = [];
 
 function resetPolicy() {
-  mu = new Float32Array(NP).map(() => randn() * 0.32);
+  mu = new Float32Array(NP).map(() => trandn() * 0.32);
   sig = new Float32Array(NP).fill(0.38);
   bestReward = 0;
   gen = 0;
@@ -466,13 +600,14 @@ function resetPolicy() {
 /* ------------------------------------------------------------------ */
 /*  questions                                                          */
 /* ------------------------------------------------------------------ */
-function makeQuestion() {
-  const R = levelR();
-  const kind = LEVELS[S.level].key;
+function makeQuestion(level = S.level) {
+  level = Math.max(0, Math.min(LEVELS.length - 1, Number.isFinite(level) ? level : S.level));
+  const R = levelR(level);
+  const kind = LEVELS[level].key;
 
   if (kind === 'linear') {
     const a = 1;
-    const b = rnd(-R, R);
+    const b = trnd(-R, R);
     const r = -b / a;
     return {
       kind, a, b, R, s1: R, s2: R,
@@ -483,7 +618,7 @@ function makeQuestion() {
   }
 
   if (kind === 'system') {
-    const s = rnd(-R, R), d = rnd(-R, R);
+    const s = trnd(-R, R), d = trnd(-R, R);
     const x = (s + d) / 2, y = (s - d) / 2;
     return {
       kind, s, d, R, s1: R, s2: R,
@@ -494,8 +629,8 @@ function makeQuestion() {
   }
 
   if (kind === 'deriv' || kind === 'integ') {
-    const a = (Math.random() < 0.5 ? -1 : 1) * rnd(1, 4);
-    const n = kind === 'deriv' ? 2 + Math.floor(Math.random() * 3) : 1 + Math.floor(Math.random() * 3);
+    const a = (trainRandom() < 0.5 ? -1 : 1) * trnd(1, 4);
+    const n = kind === 'deriv' ? 2 + Math.floor(trainRandom() * 3) : 1 + Math.floor(trainRandom() * 3);
     const coef = kind === 'deriv' ? n * a : a / (n + 1);
     const exp = kind === 'deriv' ? n - 1 : n + 1;
     const s1 = kind === 'deriv' ? 16 : 4;
@@ -511,9 +646,9 @@ function makeQuestion() {
   }
 
   if (kind === 'ncert') {
-    const a = 2 + Math.floor(Math.random() * 3);
-    let r1 = (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 5));
-    let r2 = (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 5));
+    const a = 2 + Math.floor(trainRandom() * 3);
+    let r1 = (trainRandom() < 0.5 ? -1 : 1) * (1 + Math.floor(trainRandom() * 5));
+    let r2 = (trainRandom() < 0.5 ? -1 : 1) * (1 + Math.floor(trainRandom() * 5));
     if (r1 === r2) r2 = -r2;
     const b = -a * (r1 + r2);
     const c = a * r1 * r2;
@@ -526,7 +661,7 @@ function makeQuestion() {
   }
 
   if (kind === 'trig') {
-    const th = rnd(-Math.PI, Math.PI);
+    const th = trnd(-Math.PI, Math.PI);
     return {
       kind, th, R, s1: 1, s2: 1,
       x: [th / Math.PI, 0], t: [Math.sin(th), Math.cos(th)],
@@ -537,7 +672,7 @@ function makeQuestion() {
   }
 
   if (kind === 'complex') {
-    const a = rnd(-3.2, 3.2), b = rnd(-3.2, 3.2);
+    const a = trnd(-3.2, 3.2), b = trnd(-3.2, 3.2);
     return {
       kind, a, b, R, s1: 16, s2: 16,
       x: [a / 4, b / 4], t: [(a * a - b * b) / 16, (2 * a * b) / 16],
@@ -548,7 +683,7 @@ function makeQuestion() {
   }
 
   if (kind === 'partial') {
-    const a = rnd(-4, 4), b = rnd(-4, 4);
+    const a = trnd(-4, 4), b = trnd(-4, 4);
     return {
       kind, a, b, R, s1: 12, s2: 12,
       x: [a / 5, b / 5], t: [(2 * a) / 12, (2 * b) / 12],
@@ -557,11 +692,11 @@ function makeQuestion() {
     };
   }
 
-  const b = rnd(-R, R);
+  const b = trnd(-R, R);
   let cHi = Math.min(R * 1.1, (b * b) / 4 - 0.3);
   const cLo = -R * 1.1;
   if (!(cHi > cLo)) cHi = cLo + 0.2;
-  const c = rnd(cLo, cHi);
+  const c = trnd(cLo, cHi);
   const disc = b * b - 4 * c;
   const r1 = (-b + Math.sqrt(disc)) / 2;
   const r2 = (-b - Math.sqrt(disc)) / 2;
@@ -580,7 +715,7 @@ function fmtAns(q, v0, v1) {
   if (q.kind === 'partial') return '∂x ' + fmt(v0) + ' ,  ∂y ' + fmt(v1);
   if (q.kind === 'trig') return 'sin ' + fmt(v0, 3) + ' ,  cos ' + fmt(v1, 3);
   if (q.kind === 'ncert') return fmt(v0) + ' , ' + fmt(v1);
-  if (q.kind === 'complex') return fmt(v0) + ' + ' + fmt(v1) + 'i';
+  if (q.kind === 'complex') return fmt(v0) + ' ' + signStr(v1) + ' ' + fmt(Math.abs(v1)) + 'i';
   return fmt(v0) + ' , ' + fmt(v1);
 }
 
@@ -593,11 +728,24 @@ function predictWith(p, q) {
   return [y[0] * s1, y[1] * s2];
 }
 function predict(q) { return predictWith(mu, q); }
+
+/* Swapping two outputs is only meaningful when the answer is an unordered
+   pair of roots.  x/y, real/imaginary, coefficient/exponent and sin/cos are
+   ordered answers, so a swap there is a wrong answer, not a lucky match. */
+function attemptError(q, pred) {
+  if (!q || !pred) return null;
+  if (!Number.isFinite(q.r1) || !Number.isFinite(q.r2)) return null;
+  const e0 = Math.max(Math.abs(pred[0] - q.r1), Math.abs(pred[1] - q.r2));
+  if (q.kind === 'quad' || q.kind === 'ncert') {
+    const e1 = Math.max(Math.abs(pred[0] - q.r2), Math.abs(pred[1] - q.r1));
+    return Math.min(e0, e1);
+  }
+  return e0;
+}
+
 function relErr(p, q) {
-  const y = forwardNet(unpack(p), q.x);
-  const e0 = Math.max(Math.abs(y[0] - q.t[0]), Math.abs(y[1] - q.t[1]));
-  const e1 = Math.max(Math.abs(y[0] - q.t[1]), Math.abs(y[1] - q.t[0]));
-  return Math.min(e0, e1);
+  const e = attemptError(q, predictWith(p, q));
+  return e == null ? Infinity : e;
 }
 
 function rewardOf(p, set) {
@@ -639,7 +787,7 @@ function bookQuestion(entry) {
   return {
     kind: 'ncert', a: entry.a, b: entry.b, c: entry.c, R: 8, s1: 8, s2: 8,
     x: [(entry.b / entry.a) / 8, (entry.c / entry.a) / 8],
-    t: [r1 / 8, r2 / 8], r1, r2,
+    t: [r1 / 8, r2 / 8], r1, r2, ref: entry.ref,
     text: entry.a + 'x² ' + signStr(entry.b) + ' ' + (Math.abs(entry.b) === 1 ? '' : Math.abs(entry.b)) + 'x ' + signStr(entry.c) + ' ' + Math.abs(entry.c) + ' = 0'
   };
 }
@@ -669,13 +817,21 @@ function bookTick(now) {
   if (S.book.i >= BOOK.length) { S.book.open = false; S.caption = 'book finished. she wants another one.'; S.captionUntil = Infinity; renderBook(); return; }
 
   const q = bookQuestion(BOOK[S.book.i]);
+  q.ref = BOOK[S.book.i].ref;
   const pr = predict(q);
   q.pred = pr;
-  q.err = Math.max(Math.abs(pr[0] - q.r1), Math.abs(pr[1] - q.r2));
-  q.ok = q.err < 0.5;
+  q.err = attemptError(q, pr);
+  q.ok = q.err != null && q.err < TOL.book;
   S.cur = q;
   S.hold = true;
   setWork(q, true);
+
+  if (window.FlyNotebook) {
+    window.FlyNotebook.capture({
+      source: 'book', q, pred: pr, err: q.err, tolerance: TOL.book,
+      isCorrect: q.ok, gen, reference: q.ref
+    });
+  }
 
   if (q.ok) {
     S.book.marks[S.book.i] = 'ok';
@@ -704,11 +860,12 @@ $('bookBtn') && $('bookBtn').addEventListener('click', () => {
   S.hold = S.book.open;
   if (S.book.open) {
     const q = bookQuestion(BOOK[S.book.i] || BOOK[0]);
+    q.ref = BOOK[S.book.i]?.ref || '';
     S.cur = q;
     const pr = predict(q);
     q.pred = pr;
-    q.err = Math.max(Math.abs(pr[0] - q.r1), Math.abs(pr[1] - q.r2));
-    q.ok = q.err < 0.5;
+    q.err = attemptError(q, pr);
+    q.ok = q.err != null && q.err < TOL.book;
     S.caption = 'exercise 4.3. she opens the book.';
     S.captionUntil = performance.now() + 3000;
     drawPaper();
@@ -728,7 +885,7 @@ function generation() {
   const cands = [];
   for (let q = 0; q < POP; q++) {
     const p = new Float32Array(NP);
-    for (let i = 0; i < NP; i++) p[i] = mu[i] + sig[i] * randn();
+    for (let i = 0; i < NP; i++) p[i] = mu[i] + sig[i] * trandn();
     cands.push({ p, r: rewardOf(p, set) });
   }
   cands.sort((a, b) => b.r - a.r);
@@ -750,11 +907,11 @@ function generation() {
   S.hist.push(bestReward);
   if (S.hist.length > 200) S.hist.shift();
 
-  const pick = set[(Math.random() * set.length) | 0];
+  const pick = set[(trainRandom() * set.length) | 0];
   const pr = predict(pick);
   pick.pred = pr;
-  pick.err = Math.max(Math.abs(pr[0] - pick.r1), Math.abs(pr[1] - pick.r2));
-  pick.ok = pick.err < 0.45;
+  pick.err = attemptError(pick, pr);
+  pick.ok = pick.err != null && pick.err < TOL.training;
   if (!S.hold) S.cur = pick;
 
   if (pick.ok) S.streak++;
@@ -763,7 +920,28 @@ function generation() {
   if (gen % 5 === 0) evaluate();
   if (gen % 9 === 0) logEvent(`trial ${gen}: ${fmt(pr[0])}, ${fmt(pr[1])} → reward ${cands[0].r.toFixed(2)}`, cands[0].r > 0.6 ? "ok" : "");
 
-  if ((bestReward > 0.8 && gen > 110) || (S.acc > 0.82 && gen > 180)) promote();
+  /* A page every 25 generations.  Every other sample comes from the held-out
+     test set so the notebook can mark it as unseen. */
+  if (gen % 25 === 0 && window.FlyNotebook) {
+    if (gen % 50 === 0 && testSet.length) {
+      const tq = testSet[0];
+      const tp = predict(tq);
+      const te = attemptError(tq, tp);
+      window.FlyNotebook.capture({
+        source: 'test', q: tq, pred: tp, err: te, tolerance: TOL.test,
+        isCorrect: te != null && te < TOL.test, gen, unseen: true
+      });
+    } else {
+      window.FlyNotebook.capture({
+        source: 'training', q: pick, pred: pr, err: pick.err, tolerance: TOL.training,
+        isCorrect: pick.ok, gen
+      });
+    }
+  }
+
+  /* Promotion is decided on held-out test accuracy, never on the luckiest
+     training batch. */
+  if (gen > 180 && S.acc >= 0.82) promote();
 }
 
 function promote() {
@@ -772,8 +950,17 @@ function promote() {
   spawnConfetti();
 
   const L = LEVELS[S.level];
+  evaluate();
+  const accuracy = S.acc;
+  const modelSaved = saveBestModel(L, accuracy);
   if (!RECORD.gens) RECORD.gens = {};
   if (!RECORD.gens[L.key]) RECORD.gens[L.key] = gen;
+  if (window.FlyNotebook) {
+    window.FlyNotebook.captureProgress({
+      topic: L, level: S.level, accuracy, generation: gen, passed: S.passed,
+      semester: S.semester, modelSaved
+    });
+  }
   if (!S.memory.includes(L.key)) {
     S.memory.push(L.key);
     logEvent(`learned: ${L.name}`, "ok");
@@ -782,7 +969,7 @@ function promote() {
       S.learned = true;
       const st = $('askState'); if (st) st.textContent = '· ready';
       logEvent("LEARNED · ask her anything", "ok");
-      S.caption = "she knows all three. ask her one.";
+      S.caption = "she knows all nine. ask her one.";
       S.captionUntil = Infinity;
     }
     renderMemory();
@@ -794,11 +981,37 @@ function promote() {
     logEvent(`level up → ${LEVELS[S.level].name}`, "hi");
   } else {
     S.semester++;
-    S.caption = "all three. she is insufferable about it.";
+    S.caption = "all nine. she is insufferable about it.";
     logEvent(`semester ${S.semester}: harder numbers`, "hi");
   }
   S.captionUntil = Infinity;
   renderHUD(true);
+}
+
+/* Best-by-topic model.  Accuracy is measured on the held-out test set with
+   strict ordering (a swap only counts for two-root answers).  A new pass
+   replaces the stored model only when it is strictly better. */
+function saveBestModel(L, accuracy) {
+  RECORD.models = RECORD.models || {};
+  const candidate = {
+    mu: Array.from(mu),
+    sig: Array.from(sig),
+    range: levelR(),
+    accuracy,
+    generation: gen,
+    bestReward,
+    semester: S.semester,
+    level: S.level,
+    date: new Date().toISOString(),
+    weightsId: `${L.key}-gen${gen}`
+  };
+  const prev = RECORD.models[L.key];
+  const better = !prev || !Number.isFinite(prev.accuracy) || accuracy > prev.accuracy;
+  if (better) {
+    RECORD.models[L.key] = candidate;
+    saveRecord();
+  }
+  return better;
 }
 
 function afterPromote() {
@@ -864,8 +1077,10 @@ function renderLog() {
 }
 
 const REC_KEY = 'flylab.record.v1';
-let RECORD = { best: 0, passed: 0, learned: 0, semester: 1, updated: 0, gens: {} };
+let RECORD = { best: 0, passed: 0, learned: 0, semester: 1, updated: 0, gens: {}, models: {} };
 try { Object.assign(RECORD, JSON.parse(localStorage.getItem(REC_KEY) || '{}')); } catch (e) {}
+if (!RECORD.gens || typeof RECORD.gens !== 'object') RECORD.gens = {};
+if (!RECORD.models || typeof RECORD.models !== 'object') RECORD.models = {};
 if (RECORD.book) { S.book.i = RECORD.book.i || 0; S.book.marks = RECORD.book.marks || []; }
 
 function saveRecord() {
@@ -1025,10 +1240,11 @@ function workSteps(q) {
   return s;
 }
 
-let askLevel = -1;
+let askKey = '';
 function renderAsk() {
-  if (askLevel === S.level) return;
-  askLevel = S.level;
+  const key = S.level + ':' + (S.learned ? 'ready' : 'learning');
+  if (askKey === key) return;
+  askKey = key;
   const el = $('askFields');
   if (!el) return;
   const k = LEVELS[S.level].key;
@@ -1048,6 +1264,8 @@ function renderAsk() {
   };
 
   el.innerHTML = (forms[k] || forms.linear) + btn;
+  const st = $('askState');
+  if (st) st.textContent = S.learned ? '· ready' : '· still learning';
   $('askBtn').addEventListener('click', askQuestion);
 }
 
@@ -1955,10 +2173,19 @@ $('pause').addEventListener('click', () => {
 });
 $('newEq').addEventListener('click', () => {
   S.cur = makeQuestion();
-  const pr = predict(S.cur);
-  S.cur.pred = pr.p; S.cur.err = pr.err; S.cur.ok = pr.err < 0.45;
+  const q = S.cur;
+  const pr = predict(q);
+  q.pred = pr;
+  q.err = attemptError(q, pr);
+  q.ok = q.err != null && q.err < TOL.ask;
   S.caption = 'a new one. it pretends not to be nervous.';
   S.captionUntil = performance.now() + 2600;
+  if (window.FlyNotebook) {
+    window.FlyNotebook.capture({
+      source: 'ask', q, pred: pr, err: q.err, tolerance: TOL.ask,
+      isCorrect: q.ok, gen
+    });
+  }
   drawPaper();
   renderHUD(true);
 });
@@ -1980,7 +2207,7 @@ function askQuestion() {
 
   if (k === 'linear') {
     const r = -f1;
-    q = { kind: 'linear', a: 1, b: f1, R, s1: R, s2: R, x: [f1 / R, 0], t: [r / R, r / R], r1: r, r2: r,
+    q = { kind: 'linear', a: 1, b: f1, R, s1: R, s2: R, x: [f1 / R, 1], t: [r / R, r / R], r1: r, r2: r,
           text: 'x ' + signStr(f1) + ' ' + Math.abs(f1).toFixed(1) + ' = 0' };
   } else if (k === 'system') {
     const x = (f1 + f2) / 2, y = (f1 - f2) / 2;
@@ -2027,13 +2254,19 @@ function askQuestion() {
 
   const pr = predict(q);
   q.pred = pr;
-  q.err = Number.isFinite(q.r1) ? Math.max(Math.abs(pr[0] - q.r1), Math.abs(pr[1] - q.r2)) : null;
-  q.ok = q.err != null && q.err < 0.5;
+  q.err = attemptError(q, pr);
+  q.ok = q.err != null && q.err < TOL.ask;
   S.cur = q;
   S.hold = true;
   S.caption = q.ok ? 'that one is yours. she shows the working.' : 'she is close, not clean. look at the working.';
   S.captionUntil = Infinity;
   logEvent('asked: ' + q.text, 'hi');
+  if (window.FlyNotebook) {
+    window.FlyNotebook.capture({
+      source: 'ask', q, pred: pr, err: q.err, tolerance: TOL.ask,
+      isCorrect: q.ok, gen
+    });
+  }
   drawPaper();
   renderHUD(true);
 }
@@ -2047,6 +2280,80 @@ renderGenChart();
 window.addEventListener('beforeunload', saveRecord);
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveRecord(); });
 renderHubs();
+
+/* Rebuild the exact numeric question behind a recorded event.  This is only
+   used by revision/forgetting tools; it never changes the policy. */
+function questionFromStored(ev) {
+  if (!ev || !ev.kind) return null;
+  const c = ev.coefficients || {};
+  const kind = ev.kind;
+  const R = Number.isFinite(c.R) ? c.R : (Number.isFinite(ev.scales?.[0]) ? ev.scales[0] : levelR());
+  const s1 = Number.isFinite(ev.scales?.[0]) ? ev.scales[0] : R;
+  const s2 = Number.isFinite(ev.scales?.[1]) ? ev.scales[1] : R;
+  const base = { kind, R, s1, s2, text: ev.problem?.prompt || '' };
+
+  if (kind === 'linear') {
+    const a = 1, b = c.b ?? 0, r = -b / a;
+    return { ...base, a, b, x: [b / R, 1], t: [r / R, r / R], r1: r, r2: r };
+  }
+  if (kind === 'system') {
+    const s = c.s ?? 0, d = c.d ?? 0;
+    const x = (s + d) / 2, y = (s - d) / 2;
+    return { ...base, s, d, x: [s / R, d / R], t: [x / R, y / R], r1: x, r2: y };
+  }
+  if (kind === 'quad') {
+    const b = c.b ?? 0, cc = c.c ?? 0, disc = b * b - 4 * cc;
+    const q = Math.sqrt(disc);
+    const r1 = (-b + q) / 2, r2 = (-b - q) / 2;
+    return { ...base, b, c: cc, x: [b / R, cc / R], t: [r1 / R, r2 / R], r1, r2 };
+  }
+  if (kind === 'deriv' || kind === 'integ') {
+    const a = c.a ?? 1, n = Math.max(1, Math.round(c.n ?? 1));
+    const coef = kind === 'deriv' ? n * a : a / (n + 1);
+    const exp = kind === 'deriv' ? n - 1 : n + 1;
+    const xs = a / 4, ns = n / 4;
+    return { ...base, a, n, s1: kind === 'deriv' ? 16 : 4, s2: 4,
+      x: [xs, ns], t: [coef / (kind === 'deriv' ? 16 : 4), exp / 4], r1: coef, r2: exp };
+  }
+  if (kind === 'partial') {
+    const a = c.a ?? 0, b = c.b ?? 0;
+    return { ...base, a, b, s1: 12, s2: 12, x: [a / 5, b / 5],
+      t: [(2 * a) / 12, (2 * b) / 12], r1: 2 * a, r2: 2 * b };
+  }
+  if (kind === 'trig') {
+    const th = c.th ?? 0;
+    return { ...base, th, s1: 1, s2: 1, x: [th / Math.PI, 0],
+      t: [Math.sin(th), Math.cos(th)], r1: Math.sin(th), r2: Math.cos(th), span: [-Math.PI, Math.PI] };
+  }
+  if (kind === 'complex') {
+    const a = c.a ?? 0, b = c.b ?? 0;
+    return { ...base, a, b, s1: 16, s2: 16, x: [a / 4, b / 4],
+      t: [(a * a - b * b) / 16, (2 * a * b) / 16], r1: a * a - b * b, r2: 2 * a * b, span: [-4, 4] };
+  }
+  if (kind === 'ncert') {
+    const a = c.a ?? 1, b = c.b ?? 0, cc = c.c ?? 0, disc = b * b - 4 * a * cc;
+    const q = Math.sqrt(disc);
+    const r1 = (-b + q) / (2 * a), r2 = (-b - q) / (2 * a);
+    return { ...base, a, b, c: cc, s1: 8, s2: 8,
+      x: [(b / a) / 8, (cc / a) / 8], t: [r1 / 8, r2 / 8], r1, r2 };
+  }
+  return null;
+}
+
+function retryQuestion(q, sourceTolerance) {
+  if (!q) return null;
+  const pr = predict(q);
+  const err = attemptError(q, pr);
+  const ok = err != null && err < sourceTolerance;
+  q.pred = pr; q.err = err; q.ok = ok;
+  S.cur = q;
+  S.hold = true;
+  setWork(q, true);
+  drawPaper();
+  renderHUD(true);
+  return { q, pred: pr, err, ok, tolerance: sourceTolerance };
+}
+
 window.__dbg = {
   seedGens(obj) {
     RECORD.gens = Object.assign({}, RECORD.gens, obj);
@@ -2064,28 +2371,172 @@ window.__dbg = {
     S.cur = makeQuestion();
     const pr = predict(S.cur);
     S.cur.pred = pr;
-    S.cur.err = Math.max(Math.abs(pr[0] - S.cur.r1), Math.abs(pr[1] - S.cur.r2));
-    S.cur.ok = S.cur.err < 0.45;
-    askLevel = -1;
+    S.cur.err = attemptError(S.cur, pr);
+    S.cur.ok = S.cur.err != null && S.cur.err < TOL.training;
+    askKey = '';
     setWork(S.cur, true);
     drawBoard();
     drawPaper();
     renderHUD(true);
     return LEVELS[S.level].key;
-  }, scene, camera, renderer, controls, THREE, S, getMu: () => mu };
+  },
+  getPolicy: () => ({
+    mu: Array.from(mu),
+    sig: Array.from(sig),
+    bestReward,
+    gen,
+    testSet: testSet.map((q) => q.text),
+  }),
+  setPolicy: (p) => {
+    if (Array.isArray(p?.mu) && p.mu.length === NP) mu = Float32Array.from(p.mu);
+    if (Array.isArray(p?.sig) && p.sig.length === NP) sig = Float32Array.from(p.sig);
+    if (Number.isFinite(p?.bestReward)) bestReward = p.bestReward;
+    if (Number.isFinite(p?.gen)) { gen = p.gen; S.iter = gen; }
+  },
+  getRecord: () => RECORD,
+  setRecord: (r) => {
+    if (!r || typeof r !== 'object') return;
+    Object.assign(RECORD, r);
+    if (!RECORD.gens || typeof RECORD.gens !== 'object') RECORD.gens = {};
+    if (!RECORD.models || typeof RECORD.models !== 'object') RECORD.models = {};
+    saveRecord();
+    renderGenChart();
+  },
+  setRunning: (v) => {
+    S.running = !!v;
+    const b = $('pause');
+    if (b) b.textContent = S.running ? 'Pause' : 'Resume';
+  },
+  reset: () => {
+    S.level = 0; S.memory = []; S.semester = 1; S.passed = 0; S.streak = 0;
+    S.hist = []; S.log = []; S.learned = false; S.acc = 0; S.loss = 0; S.testLoss = 0;
+    S.session = 1; S.cur = makeQuestion();
+    resetPolicy(); newTestSet();
+    askKey = '';
+    S.caption = 'a fresh fly. a fresh page.';
+    drawBoard(); drawPaper(); renderHUD(true); renderMemory(); renderGenChart(); saveRecord();
+  },
+  refresh: () => {
+    askKey = '';
+    if (!S.cur || S.cur.kind !== LEVELS[S.level].key) {
+      S.cur = makeQuestion();
+      const pr = predict(S.cur);
+      S.cur.pred = pr;
+      S.cur.err = attemptError(S.cur, pr);
+      S.cur.ok = S.cur.err != null && S.cur.err < TOL.training;
+    }
+    drawBoard(); drawPaper(); renderHUD(true); renderMemory(); renderGenChart(); renderRecord();
+  },
+  newTestSet: () => { newTestSet(); evaluate(); return testSet.length; },
+  evaluateNow: () => { evaluate(); return { acc: S.acc, loss: S.testLoss }; },
+  setSeed: (seed) => seedTrain(seed),
+  unseed: () => unseedTrain(),
+  snapshotTrainer: () => ({
+    gen, bestReward, acc: S.acc, testLoss: S.testLoss,
+    level: S.level, semester: S.semester, memory: S.memory.slice(),
+    mu: Array.from(mu), sig: Array.from(sig)
+  }),
+  runGenerations: (n = 1) => {
+    const from = gen;
+    for (let i = 0; i < n; i++) {
+      generation();
+      if (S.gradTimer > 0) { S.gradTimer = 0; afterPromote(); }
+    }
+    return { from, to: gen, level: S.level, semester: S.semester, acc: S.acc, bestReward };
+  },
+  retryStored: (ev) => retryQuestion(questionFromStored(ev), TOL.revision),
+  evaluateStored: (ev) => {
+    const q = questionFromStored(ev);
+    if (!q) return null;
+    const pred = predict(q);
+    const err = attemptError(q, pred);
+    return { pred, err, ok: err != null && err < TOL.revision, output: fmtAns(q, pred[0], pred[1]) };
+  },
+  forgettingTest: (key) => {
+    const level = LEVELS.findIndex((l) => l.key === key);
+    if (level < 0) return null;
+    return retryQuestion(makeQuestion(level), TOL.forgetting);
+  },
+  applyModel: (key) => {
+    const m = RECORD.models && RECORD.models[key];
+    const level = LEVELS.findIndex((l) => l.key === key);
+    if (!m || level < 0) return false;
+    if (!Array.isArray(m.mu) || m.mu.length !== NP) return false;
+    if (!Array.isArray(m.sig) || m.sig.length !== NP) return false;
+    S.level = level;
+    if (Number.isFinite(m.semester)) S.semester = m.semester;
+    mu = Float32Array.from(m.mu);
+    sig = Float32Array.from(m.sig);
+    gen = Number.isFinite(m.generation) ? m.generation : 0;
+    S.iter = gen;
+    bestReward = Number.isFinite(m.bestReward) ? m.bestReward : 0;
+    S.hist = bestReward ? [bestReward] : [];
+    newTestSet();
+    evaluate();
+    askKey = '';
+    S.cur = makeQuestion();
+    const pr = predict(S.cur);
+    S.cur.pred = pr;
+    S.cur.err = attemptError(S.cur, pr);
+    S.cur.ok = S.cur.err != null && S.cur.err < TOL.training;
+    S.hold = true;
+    setWork(S.cur, true);
+    drawBoard();
+    drawPaper();
+    renderHUD(true);
+    saveRecord();
+    return true;
+  },
+  questionForLevel: (level) => makeQuestion(level),
+  attemptError,
+  relErr,
+  predictQuestion: (q) => predict(q),
+  questionFromStored,
+  getContext: () => {
+    const L = LEVELS[S.level];
+    return {
+      level: S.level, topic: { key: L.key, label: L.name }, gen,
+      session: S.session, semester: S.semester,
+      weightsId: `${L.key}-gen${gen}`,
+      bestReward, accuracy: S.acc, learned: S.learned,
+      rewardTrend: S.hist.slice(-20),
+      passed: S.passed, running: S.running,
+      models: Object.keys(RECORD.models || {}),
+      cur: S.cur ? {
+        text: S.cur.text, kind: S.cur.kind, pred: S.cur.pred, err: S.cur.err, ok: S.cur.ok,
+        trueAnswer: fmtAns(S.cur, S.cur.r1, S.cur.r2)
+      } : null
+    };
+  },
+  nextQuestion: () => $('newEq').click(),
+  openNotebook: () => window.FlyNotebook?.open(),
+  scene, camera, renderer, controls, THREE, S, getMu: () => mu
+};
 resize();
 S.cur = makeQuestion();
 const pr0 = predict(S.cur);
 S.cur.pred = pr0;
-S.cur.err = Math.max(Math.abs(pr0[0] - S.cur.r1), Math.abs(pr0[1] - S.cur.r2));
-S.cur.ok = S.cur.err < 0.45;
+S.cur.err = attemptError(S.cur, pr0);
+S.cur.ok = S.cur.err != null && S.cur.err < TOL.training;
 newTestSet();
 logEvent('enrolled. seated. pencil issued.', 'hi');
-logEvent('task: find both roots', '');
+logEvent('task: solve it, show the working', '');
 drawPaper();
 drawBoard();
 renderHUD(true);
 requestAnimationFrame(frame);
+</script>
+<script>
+/* The flypersist bridge is an ES module with relative imports, which browsers
+   block on file://.  Load it only when the page is served, so double-clicking
+   index.html stays silent while the hosted copy still saves. */
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var s = document.createElement('script');
+  s.type = 'module';
+  s.src = './flypersist-adapter.js';
+  document.body.appendChild(s);
+})();
 </script>
 </body>
 </html>

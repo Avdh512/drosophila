@@ -27,8 +27,8 @@ changed. New files are under `flypersist/` plus one adapter per module.
 
 | File | Change (minimal) |
 |---|---|
-| `fly-lab/projects/fly-academy/index.html` | expose `__dbg.getPolicy/setPolicy/getRecord/setRecord/setRunning/reset/refresh`; add the adapter script tag. No training change. |
-| `fly-lab/projects/fly-academy/flypersist-adapter.js` | **new** — save/restore `mu`/`sig`, level, memory, semester, history, RECORD; reward metric |
+| `fly-lab/projects/fly-algebra/index.html` | expose `__dbg.getPolicy/setPolicy/getRecord/setRecord/setRunning/reset/refresh`; add the adapter script tag. No training change. |
+| `fly-lab/projects/fly-algebra/flypersist-adapter.js` | **new** — save/restore `mu`/`sig`, level, memory, semester, history, RECORD; reward metric |
 | `flycademy/src/app.js` | keep `cohort`, keep a stable `bootSeed`, expose `__fc.saveState/applyState/setPaused/setSpeed/metrics` |
 | `flycademy/src/worker.js` | loop token so a resume re-init cannot leave two training loops running |
 | `flycademy/index.html` | add the adapter script tag |

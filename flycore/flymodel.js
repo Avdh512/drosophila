@@ -1,6 +1,6 @@
 // flycore/flymodel.js — the repo's Drosophila GLB, rendered with instancing.
 //
-// The GLB from fly-lab/projects/fly-academy/drosophila.glb has four meshes:
+// The GLB from fly-lab/projects/fly-algebra/drosophila.glb has four meshes:
 // exoskeleton, wing_left, wing_right, halteres (22,547 + 2,997 verts). We bake
 // its node transforms, normalise it to a target body length, and draw every fly
 // through a handful of InstancedMeshes. A cartoon fallback (the Flycademy rig)

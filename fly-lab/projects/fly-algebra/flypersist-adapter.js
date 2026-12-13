@@ -1,4 +1,4 @@
-// fly-lab/projects/fly-academy/flypersist-adapter.js
+// fly-lab/projects/fly-algebra/flypersist-adapter.js
 // Minimal wiring: read the inline app's debug handle, save the searched policy
 // (mu/sigma), level, memory, semester, counters and reward curve. Resume
 // restores the policy in place, so the next generation continues the search.
@@ -57,6 +57,8 @@ export function setState(state) {
   if (typeof state.learned === 'boolean') S.learned = state.learned;
   if (state.record) d.setRecord?.(state.record);
   d.setPolicy?.({ mu: state.mu, sig: state.sig, bestReward: state.bestReward, gen: state.gen });
+  // A resumed policy must not be judged on the test set it was selected on.
+  d.newTestSet?.();
   d.refresh?.();
   console.info(`[flyacademy] resumed level ${S.level + 1}, generation ${state.gen}, best ${state.bestReward}`);
 }
@@ -94,23 +96,39 @@ export function control() {
     pause: () => window.__dbg?.setRunning?.(false),
     resume: () => window.__dbg?.setRunning?.(true),
     stop: () => window.__dbg?.setRunning?.(false),
-    speed: (v) => { window.__dbg.S.speed = Math.max(1, Math.round(v)); },
+    speed: (v) => {
+      const n = Math.max(1, Math.round(v));
+      window.__dbg.S.speed = n;
+      const el = document.getElementById('speed');
+      if (el) { el.value = String(n); }
+      const label = document.getElementById('speedVal');
+      if (label) label.textContent = n + '×';
+    },
   };
 }
 
 if (typeof document !== 'undefined') {
-  mount({
-    name: 'flyacademy',
-    schemaVersion: 1,
-    url: location.href,
-    ready: isReady,
-    getState,
-    setState,
-    getMetrics,
-    mode: 'native',
-    control: control(),
-    autosaveMs: 30000,
-    metric: 'reward',
-    onFresh: () => window.__dbg?.reset?.(),
-  });
+  // GitHub Pages is static and has no /api; file:// has no relative module
+  // loading either.  Keep the optional bridge off in both cases so the page
+  // stays quiet.  Append ?persist=1 to force it on a static host.
+  const params = new URLSearchParams(location.search);
+  const forced = params.get('persist') === '1';
+  const off = params.get('persist') === '0';
+  const staticHost = !/^https?:$/.test(location.protocol) || /\.github\.io$/i.test(location.hostname);
+  if (!off && (!staticHost || forced)) {
+    mount({
+      name: 'flyacademy',
+      schemaVersion: 1,
+      url: location.href,
+      ready: isReady,
+      getState,
+      setState,
+      getMetrics,
+      mode: 'native',
+      control: control(),
+      autosaveMs: 30000,
+      metric: 'reward',
+      onFresh: () => window.__dbg?.reset?.(),
+    });
+  }
 }

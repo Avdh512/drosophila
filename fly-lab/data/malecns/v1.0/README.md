@@ -24,7 +24,7 @@ uint16  y
 uint16  z
 ```
 
-The browser does not read this file — `projects/fly-academy/brain-data.js` carries a
+The browser does not read this file — `projects/fly-algebra/brain-data.js` carries a
 23,277-point base64 sample of the same records, because `fetch()` of local files is
 blocked when the page is opened from disk.
 
@@ -60,4 +60,4 @@ curl -o weights.feather \
   https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/connectome-weights-male-cns-v1.0-minconf-0.5.feather
 ```
 
-`projects/fly-academy/build_edges.py` converts it into `edges.bin.gz` when present.
+`projects/fly-algebra/build_edges.py` converts it into `edges.bin.gz` when present.

@@ -24,14 +24,14 @@ Existing persistence was real but siloed: `flycore/persistence.js` (envelopes,
 IndexedDB/OPFS/File adapters), Flymaze's own IndexedDB checkpoints,
 Flymusic's `CheckpointManager + adapters`, Flypaint's `Persist` client/server,
 Flyfootball's `CheckpointStore`, and `localStorage` best-only saves in
-Flycademy / Fly Learn to Fly / Fly Academy. There was no repo-wide registry, no common
+Flycademy / Fly Learn to Fly / FlyAlgebra. There was no repo-wide registry, no common
 metrics store and no single Hub.
 
 ## 1. Module table (every folder that trains or simulates)
 
 | Folder | Stack | Training loop / entry point | Existing state | Existing save behavior | What flypersist wires |
 |---|---|---|---|---|---|
-| `fly-lab/projects/fly-academy/` | browser, single HTML + inline ES module | `generation()` in `requestAnimationFrame` loop; ES-style population | `mu`, `sig`, best reward, level, memory, semester, passed, history, RECORD, book marks | `localStorage` record only (best/passed/gens); policy was **not** saved | full policy + progress + record; resume in place; native continuous toggle; reward curve |
+| `fly-lab/projects/fly-algebra/` | browser, single HTML + inline ES module | `generation()` in `requestAnimationFrame` loop; ES-style population | `mu`, `sig`, best reward, level, memory, semester, passed, history, RECORD, book marks | `localStorage` record only (best/passed/gens); policy was **not** saved | full policy + progress + record; resume in place; native continuous toggle; reward curve |
 | `flycademy/` | browser + Web Worker | `flycademy/src/worker.js` continuous generations for 4 algorithms | per-fly ES/REINFORCE/CEM/ARS weights, level, gen, cohort, curves, match/points/escapes/wins | `localStorage` best-only (`flycademy.v4`) | full four-family state + match counters + seed; Worker re-init; pause/speed |
 | `flyhunt/` | browser + Web Worker | `flyhunt/src/trainer.js` ES on a 63-param policy | policy params, generation, best, catch rate, curve, seed, live score/catches/escapes | `localStorage` curve + best policy (`flyhunt.training.v1`) | full policy/curve/counters; Worker re-init; pause |
 | `flymaze/` | browser + IndexedDB/OPFS | `sim.step()` + generation end in `main.js` | full snapshot: policy + REINFORCE optimizer, RNG, generation, episode, danger map, flies, maze switches, hub state | own checkpoints `latest/best/gen_N`, OPFS outputs, atomic | mirror snapshot into the shared store + registry/metrics; restore via `sim.restore`; Hub controls |
@@ -89,8 +89,9 @@ metrics store and no single Hub.
 2. Adding a `<script type="module">` adapter after each module's existing entry
    script is an acceptable minimal integration. No build step is introduced.
 3. "RNG seeds" means the seed and the serialisable RNG state where the module
-   already has one. Fly Academy uses `Math.random` and has no seed; its adapter
-   records that limitation instead of pretending otherwise.
+   already has one. FlyAlgebra uses `Math.random` by default and exposes a
+   separate seeded trainer RNG only for fixed-seed tests; its adapter records
+   that limitation instead of pretending otherwise.
 4. Browser modules cannot write the repository folder when served statically;
    they write IndexedDB. The Node server is the disk path for the Hub and the
    Node trainers.
@@ -112,9 +113,10 @@ metrics store and no single Hub.
 - **`flycolony/`** is wired twice: its browser viewer through
   `flycolony/flypersist-adapter.js`, and its headless trainer through
   `flycolony/run.mjs`. Both save the same `sim.toJSON()` payload.
-- **Fly Academy uses `Math.random`**, so exact RNG-state continuation is not
-  possible without changing its training logic. Policy, level and counters do
-  resume, and the next generation continues from the restored `mu`/`sigma`.
+- **FlyAlgebra uses `Math.random` by default**, so exact RNG-state continuation
+  is not claimed. Policy, level and counters do resume, and the next generation
+  continues from the restored `mu`/`sigma`. A separate seeded trainer RNG exists
+  for reproducible tests without changing normal play.
 - **A browser-side loop cannot survive the browser being closed.** The layer
   documents this everywhere. Use the Node trainers for 24/7.
 
@@ -124,7 +126,7 @@ metrics store and no single Hub.
 - [x] **2. Shared API + storage** — envelope/checksum/migrations, IndexedDB
   payload+summary stores, NodeStore with atomic fsync+rename, metrics, registry,
   pruning, export/import; unit tests.
-- [x] **3. Reference integration** — Fly Academy end to end (autosave, resume,
+- [x] **3. Reference integration** — FlyAlgebra end to end (autosave, resume,
   final flush, visible banner) + browser close/reopen test.
 - [x] **4. Continuous runner** — tick/native modes, Web Locks, lease fallback,
   hidden-tab slowdown, wake lock option, pause/resume/stop/speed, Node PID lock

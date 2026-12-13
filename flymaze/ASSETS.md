@@ -4,7 +4,7 @@ Everything is local/offline. No new asset packs were downloaded; no npm packages
 
 | Asset | Path | Source / author | Licence | Used for |
 |---|---|---|---|---|
-| Drosophila GLB | `flymaze/assets/drosophila.glb` (copied from `fly-lab/projects/fly-academy/drosophila.glb`) | Katsamenis, De Boose, Wijnen & Thielens (2025), *Behaviour and Reproduction of Drosophila Melanogaster Exposed to 3.5 GHz RF Fields*, Zenodo [10.5281/zenodo.14838021](https://doi.org/10.5281/zenodo.14838021); simplified/re-materialled by the drosophila repo | **CC BY 4.0** | The realistic fly (exoskeleton, wings, halteres). The followed fly uses the full mesh; the instanced swarm uses a vertex-clustered copy of the same file. |
+| Drosophila GLB | `flymaze/assets/drosophila.glb` (copied from `fly-lab/projects/fly-algebra/drosophila.glb`) | Katsamenis, De Boose, Wijnen & Thielens (2025), *Behaviour and Reproduction of Drosophila Melanogaster Exposed to 3.5 GHz RF Fields*, Zenodo [10.5281/zenodo.14838021](https://doi.org/10.5281/zenodo.14838021); simplified/re-materialled by the drosophila repo | **CC BY 4.0** | The realistic fly (exoskeleton, wings, halteres). The followed fly uses the full mesh; the instanced swarm uses a vertex-clustered copy of the same file. |
 | three.js r180 | `flycore/vendor/three.module.min.js`, `three.core.min.js` | three.js authors | **MIT** | Renderer, instancing, scene. |
 | GLTFLoader r180 | `flycore/vendor/GLTFLoader.js` | three.js authors (addons) | **MIT** | Loads the GLB. Import path patched to the vendored `three.module.min.js`. |
 | BufferGeometryUtils r180 | `flycore/vendor/BufferGeometryUtils.js` | three.js authors (addons) | **MIT** | GLTFLoader dependency. |

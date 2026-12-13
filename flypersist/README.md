@@ -298,8 +298,9 @@ Node modules use:
 - **Clearing site data deletes IndexedDB.** Download a backup.
 - **A browser page cannot write the repo folder** when served statically. The
   Node server is the disk path.
-- **Fly Academy uses `Math.random`**; its policy and counters resume, but the
-  exact RNG stream does not.
+- **FlyAlgebra uses `Math.random` by default**; its policy and counters resume,
+  but the exact RNG stream does not. A separate seeded trainer RNG is available
+  for fixed-seed regression tests.
 - **Save cost grows with state size.** The layer stores JSON and does not
   compress; save time is reported per module. A multi-MB policy save can take
   tens of milliseconds, which is why autosaves are off the hot path where the

@@ -14,7 +14,7 @@ with its own `index.html`; open it and it runs.
 
 | Project | What it is | Open |
 |---|---|---|
-| [`fly-academy`](projects/fly-academy) | The main one. 3D room, RL fly, curriculum, memory, "ask her one". | `projects/fly-academy/index.html` |
+| [`fly-algebra`](projects/fly-algebra) | The main one. 3D room, RL fly, curriculum, memory, "ask her one", and a handwritten notebook of real attempts. | `projects/fly-algebra/index.html` |
 | [`cartoon-fly`](projects/cartoon-fly) | Earlier pass: the same engine with a hand-drawn SVG character. | `projects/cartoon-fly/index.html` |
 
 ## Real connectome data
@@ -38,7 +38,7 @@ to **92 MB** (92,087,367 bytes), matching the 70–80 MB ballpark. It is not
 checked in. To build it:
 
 ```bash
-python projects/fly-academy/build_edges.py weights.feather
+python projects/fly-algebra/build_edges.py weights.feather
 ```
 
 ## Quickstart
@@ -49,7 +49,7 @@ No build, no server, no install.
 git clone <this-repo>
 cd fly-lab
 # then just double-click:
-#   projects/fly-academy/index.html
+#   projects/fly-algebra/index.html
 ```
 
 Internet is needed for three.js and the fonts (CDN). Everything else is inside
@@ -81,23 +81,25 @@ and the reward curve is the honest record of it.
 | VIII · Complex numbers | `(a+bi)²` | `a²−b², 2ab` |
 | IX · NCERT | `ax² + bx + c = 0`, a ≠ 1 | both roots, Class 10 style |
 
-**The book:** eight real questions from NCERT Class 10, Chapter 4 (Exercises 4.2 and 4.3). The fly works through them one by one, with a printable worksheet and answer key in `projects/fly-academy/worksheet.pdf`.
+**The book:** nine real questions from NCERT Class 10, Chapter 4 (Exercises 4.2, 4.3 and 4.4). The fly works through them one by one, with a printable worksheet and answer key in `projects/fly-algebra/worksheet.pdf`.
 
-A level is passed when the reward holds above threshold for long enough. Then the
-policy resets and the next, harder concept begins. Numbers get larger each
-semester.
+A level is passed on held-out test accuracy (at least 82% after generation
+180), not on the best training batch. Then the policy resets and the next,
+harder concept begins. Numbers get larger each semester.
 
 She keeps a **memory** panel listing the concepts she has actually cleared, and
-an **ask her one** card that stays locked until all three are in memory.
+an **ask her one** card that stays locked until all nine topics are in memory.
 
 ## Reading the screen
 
 - **The sheet** — the question, her answer, the true answer, and a live plot:
   a line (linear), two crossing lines (system), or a parabola (quadratics).
-- **Her working** — the derivation typed out: `x = −b/a`, or `2x = s+d`, or
-  `Δ = b² − 4c` and both roots.
-- **The board** — the current rule, the three levels, and the reward bar.
-- **The notebook** — trial log: what she guessed and what it earned her.
+- **Textbook working** — the derivation typed out and labelled as reference:
+  `x = −b/a`, or `2x = s+d`, or `Δ = b² − 4c` and both roots. It is generated
+  from the question, not emitted by the network.
+- **The board** — the current rule, the nine levels, and the reward bar.
+- **The notebook** — a handwritten page per real attempt, with mistakes,
+  revision, saved pages, a report card, quiz, export and print.
 
 ## Repo layout
 
@@ -105,7 +107,7 @@ an **ask her one** card that stays locked until all three are in memory.
 fly-lab/
 ├─ README.md
 ├─ projects/
-│  ├─ fly-academy/      # main app
+│  ├─ fly-algebra/      # main app
 │  │  ├─ index.html     # built, self-contained
 │  │  ├─ src.html       # source (has __FLY_B64__ placeholder)
 │  │  ├─ build.js       # node build.js → rebuilds index.html
@@ -119,7 +121,7 @@ fly-lab/
 
 ## Adding the next experiment
 
-1. Copy `projects/fly-academy` to `projects/<name>`.
+1. Copy `projects/fly-algebra` to `projects/<name>`.
 2. Open its `src.html`, add a level to the `LEVELS` array and a question builder
    in `makeQuestion()`.
 3. Add a plot branch in `drawPaper()` if the concept needs a new picture.

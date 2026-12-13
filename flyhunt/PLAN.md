@@ -8,7 +8,7 @@ _Last updated: 2026-12-10 — build complete; deployment commands are at the bot
 
 | Folder | Stack | Reused |
 |---|---|---|
-| `fly-lab/projects/fly-academy/` | single HTML + three.js r180 + GLTFLoader | `drosophila.glb` (22,547-vertex exoskeleton, separate wing/haltere meshes) |
+| `fly-lab/projects/fly-algebra/` | single HTML + three.js r180 + GLTFLoader | `drosophila.glb` (22,547-vertex exoskeleton, separate wing/haltere meshes) |
 | `flycademy/` | ES modules, vendored three r180 | MaleCNS 720-neuron / 19,512-synapse subgraph (`connectome.js`, `brain.js`), PRNG, fonts, three |
 | `index.html` | plain HTML hub | one card added for Flyhunt |
 | `.github/workflows/pages.yml` | Pages deploy | whole repo is uploaded, so the root folder is published automatically |

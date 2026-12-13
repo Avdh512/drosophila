@@ -12,7 +12,7 @@ drosophila/flymaze/     the Escape the Maze module (new)
 ```
 
 - `flycademy/` — ES modules, vendored **three.js r180**, no npm, no build step, fixed-step loop, localStorage best-only saves.
-- `fly-lab/projects/fly-academy/drosophila.glb` — the repo's realistic fly mesh (22,547-vertex exoskeleton + wing_left, wing_right, halteres).
+- `fly-lab/projects/fly-algebra/drosophila.glb` — the repo's realistic fly mesh (22,547-vertex exoskeleton + wing_left, wing_right, halteres).
 - `flyhunt/` — an earlier untracked experiment in this workspace; we copied only three r180's **GLTFLoader** / **BufferGeometryUtils** and the flyhunt scale/material recipe, and left the folder untouched.
 - Run: any static server, e.g. `python -m http.server 8000` from `drosophila/`; open `/flymaze/`.
 

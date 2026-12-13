@@ -110,7 +110,7 @@ const ARTIFACT_DIRS = {
   flymaze: ['flymaze/runs'],
   flyfootball: ['flyfootball/replays', 'flyfootball/runs'],
   flycolony: ['flycolony/runs'],
-  flyacademy: ['fly-lab/projects/fly-academy/output'],
+  flyacademy: ['fly-lab/projects/fly-algebra/output'],
 };
 
 async function scanArtifacts() {
