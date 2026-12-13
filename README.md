@@ -146,7 +146,7 @@ Everything runs in the browser. Nothing needs `npm install`, a bundler or a serv
 | 🎹 | **Flymusic** | Five flies learn ukulele, rhythm, chords and songs; real brains, live DAW monitors, saved originals. | [Play](https://avdh512.github.io/drosophila/flymusic/) |
 | 🎨 | **Flypaint** | A fly learns to paint, then auto-paints seeded landscapes from a prompt. | [Play](https://avdh512.github.io/drosophila/flypaint/) |
 | ⚽ | **Fly Football** | Twelve six-leg flies per team: MAPPO, self-play, Elo, seasons, replays and a real connectome map. | [Watch](https://avdh512.github.io/drosophila/flyfootball/) |
-| 🌳 | **Flycolony** | A cutaway orchard where colonies forage, farm, build, unlock a tech tree and meet a rival colony. | [Watch](https://avdh512.github.io/drosophila/flycolony/) |
+| 🌳 | **Flycolony** | A cutaway orchard where colonies forage, farm, build, unlock a tech tree and meet a rival colony. | [Watch](https://avdh512.github.io/drosophila/flycolony/) · [Mirror](https://flycolony.surge.sh) |
 | 🗂️ | **Cage notes** | The experiment index, assets and licence | [Read](fruit-fly-torture/) |
 
 ---
@@ -355,6 +355,7 @@ A 32 × 32-unit cutaway of a rotting-fruit orchard: compost heap, garden wall, e
 - 🚶 **flybody movement** — walking and flying ported from TuragaLab/flybody's actuation contract
 
 <a href="https://avdh512.github.io/drosophila/flycolony/"><b>▶ Watch</b></a> &nbsp;·&nbsp;
+<a href="https://flycolony.surge.sh"><b>Mirror</b></a> &nbsp;·&nbsp;
 <a href="flycolony/"><b>Source</b></a> &nbsp;·&nbsp;
 <a href="flycolony/README.md"><b>App docs</b></a>
 
