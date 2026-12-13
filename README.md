@@ -2,10 +2,11 @@
 
 # 🪰 Drosophila
 
-### Six experiments. One lab. Real connectome data underneath.
+### Eight experiments. One lab. Real connectome data underneath.
 
 <em>One fly learns mathematics. Four race four RL algorithms against a spider.<br>
 One hunts in a kitchen. Four climb a tower. Five learn the ukulele. One learns to paint.<br>
+A colony forages and builds. Twelve play football.<br>
 No backend. No build step. No flies were harmed — they are meshes.</em>
 
 <br>
@@ -22,7 +23,7 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
 
 <br>
 
-<img src="https://readme-typing-svg.demolab.com?font=Bricolage+Grotesque&weight=600&size=19&pause=1100&color=E0705A&center=true&vCenter=true&width=700&lines=one+fly+learns+linear+equations;four+flies+race+four+RL+algorithms;four+flies+escape+a+multi-floor+tower;five+flies+learn+the+ukulele;one+fly+learns+to+paint;166%2C606+real+neurons+underneath" alt="typing animation">
+<img src="https://readme-typing-svg.demolab.com?font=Bricolage+Grotesque&weight=600&size=19&pause=1100&color=E0705A&center=true&vCenter=true&width=700&lines=one+fly+learns+linear+equations;four+flies+race+four+RL+algorithms;a+colony+learns+to+farm+and+build;four+flies+escape+a+multi-floor+tower;five+flies+learn+the+ukulele;one+fly+learns+to+paint;twelve+flies+play+football;166%2C606+real+neurons+underneath" alt="typing animation">
 
 <br>
 
@@ -67,6 +68,21 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
       <sub><b>🎨 Flypaint</b></sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://avdh512.github.io/drosophila/flyfootball/">
+        <img src="flyfootball/assets/hero.jpg" width="250" alt="Fly Football: a fly-scale stadium with two teams of twelve">
+      </a><br>
+      <sub><b>⚽ Fly Football</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://avdh512.github.io/drosophila/flycolony/">
+        <img src="flycolony/assets/hero.png" width="250" alt="Flycolony: a cutaway orchard where colonies forage, farm and build">
+      </a><br>
+      <sub><b>🌳 Flycolony</b></sub>
+    </td>
+    <td width="33%"></td>
+  </tr>
 </table>
 
 <br><br>
@@ -78,12 +94,13 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
 <a href="https://avdh512.github.io/drosophila/flymaze/"><b>Flymaze</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/flymusic/"><b>Flymusic</b></a> &nbsp;·&nbsp;
 <a href="https://avdh512.github.io/drosophila/flypaint/"><b>Flypaint</b></a> &nbsp;·&nbsp;
-<a href="https://avdh512.github.io/drosophila/flyfootball/"><b>Fly Football</b></a>
+<a href="https://avdh512.github.io/drosophila/flyfootball/"><b>Fly Football</b></a> &nbsp;·&nbsp;
+<a href="https://avdh512.github.io/drosophila/flycolony/"><b>Flycolony</b></a>
 
 <br><br>
 
 ![License](https://img.shields.io/badge/license-MIT-2ea44f?style=for-the-badge)
-![Projects](https://img.shields.io/badge/experiments-6-e0705a?style=for-the-badge)
+![Projects](https://img.shields.io/badge/experiments-8-e0705a?style=for-the-badge)
 ![Backend](https://img.shields.io/badge/backend-none-brightgreen?style=for-the-badge)
 ![Build](https://img.shields.io/badge/build-step%20free-ffb627?style=for-the-badge)
 ![Neurons](https://img.shields.io/badge/MaleCNS-166%2C606%20real%20neurons-6f9fe0?style=for-the-badge)
@@ -103,7 +120,7 @@ No backend. No build step. No flies were harmed — they are meshes.</em>
 
 ## 🪰 What this is
 
-One home for the fruit-fly lab: **six playable experiments** plus the cage notes, each a self-contained folder. All three original repositories were merged in with `git subtree`, so every commit from every project is still present here.
+One home for the fruit-fly lab: **eight playable experiments** plus the cage notes, each a self-contained folder. All three original repositories were merged in with `git subtree`, so every commit from every project is still present here.
 
 - 🎓 **Fly Academy** — a fly at a desk, taught linear equations → systems → quadratics by trial and error, then calculus, trigonometry and NCERT problems
 - 🏁 **Flycademy** — four cartoon flies, four RL algorithms, one spider that runs and can escape; first to three catches takes the match
@@ -111,8 +128,8 @@ One home for the fruit-fly lab: **six playable experiments** plus the cage notes
 - 🌀 **Flymaze** — four flies, four sides, one glowing middle: a multi-floor escape tower with a shared REINFORCE policy
 - 🎹 **Flymusic** — five flies learn ukulele, rhythm, chords and songs in a cozy studio, with real connectome brains and every take saved
 - 🎨 **Flypaint** — a cozy painting classroom where a fly learns brushwork, colour, composition and seeded Bob Ross-style landscapes
-- 🪰 **Flycolony** — a cutaway orchard where colonies of fruit flies learn to forage, farm, build, nurse a brood, unlock a tech tree and meet a rival colony; multi-agent PPO, PBT and a movement layer ported from TuragaLab/flybody
 - ⚽ **Fly Football** — twelve six-leg Drosophila per side play 12v12 football, learned by MAPPO self-play with Elo, seasons, replays, a real 1.5-lakh-neuron connectome map and six shoes per fly
+- 🌳 **Flycolony** — a cutaway orchard where colonies of fruit flies learn to forage, farm, build, nurse a brood, unlock a tech tree and meet a rival colony; multi-agent PPO, PBT and a movement layer ported from TuragaLab/flybody
 - 🗂️ **Fruit Fly Torture** — the cage notes: the experiment index, assets and licence
 
 Everything runs in the browser. Nothing needs `npm install`, a bundler or a server-side brain.
@@ -129,7 +146,7 @@ Everything runs in the browser. Nothing needs `npm install`, a bundler or a serv
 | 🎹 | **Flymusic** | Five flies learn ukulele, rhythm, chords and songs; real brains, live DAW monitors, saved originals. | [Play](https://avdh512.github.io/drosophila/flymusic/) |
 | 🎨 | **Flypaint** | A fly learns to paint, then auto-paints seeded landscapes from a prompt. | [Play](https://avdh512.github.io/drosophila/flypaint/) |
 | ⚽ | **Fly Football** | Twelve six-leg flies per team: MAPPO, self-play, Elo, seasons, replays and a real connectome map. | [Watch](https://avdh512.github.io/drosophila/flyfootball/) |
-| 🗂️ | **Cage notes** | The experiment index, assets and licence | [Read](fruit-fly-torture/) |
+| 🌳 | **Flycolony** | A cutaway orchard where colonies forage, farm, build, unlock a tech tree and meet a rival colony. | [Watch](https://avdh512.github.io/drosophila/flycolony/) || 🗂️ | **Cage notes** | The experiment index, assets and licence | [Read](fruit-fly-torture/) |
 
 ---
 
@@ -290,6 +307,58 @@ A warm 3D painting classroom where a cartoon fly starts with no skill, learns to
 
 ---
 
+## ⚽ Fly Football
+
+<div align="center">
+
+<img src="flyfootball/assets/hero.jpg" width="700" alt="Fly Football: broadcast view of the fly-scale stadium with scoreboard, possession bar and live telemetry">
+
+<br>
+<em>twelve a side · six legs each · everything learned</em>
+
+</div>
+
+<br>
+
+A 90 × 60 fly-scale stadium, 12v12 by default. Flies walk to dribble and press with six legs; passing, shape and set pieces are learned by MAPPO self-play against a pool of past opponents, with Elo, seasons and replays.
+
+- 🏟️ **Procedural stadium** — stands, crowd, ball, goals and audio generated in code; no new binaries
+- 🧠 **MAPPO + self-play** — a centralised critic, an opponent pool, an Elo ladder and seasons
+- 🎞️ **Replays & heat maps** — every match saved with commentary and live telemetry
+- 🦵 **Six-leg walking** — 120 Hz fixed-step physics on the real drosophila mesh
+
+<a href="https://avdh512.github.io/drosophila/flyfootball/"><b>▶ Watch</b></a> &nbsp;·&nbsp;
+<a href="flyfootball/"><b>Source</b></a> &nbsp;·&nbsp;
+<a href="flyfootball/README.md"><b>App docs</b></a>
+
+---
+
+## 🌳 Flycolony
+
+<div align="center">
+
+<img src="flycolony/assets/hero.png" width="700" alt="Flycolony: the cutaway orchard with compost heap, kitchen shelf, colony dashboard, role list and chronicle">
+
+<br>
+<em>one orchard · a colony taught a civilization · nothing scripted</em>
+
+</div>
+
+<br>
+
+A 32 × 32-unit cutaway of a rotting-fruit orchard: compost heap, garden wall, elevated kitchen shelf and a dangerous open floor. A founder group walks and flies, forages, farms yeast, digs nurseries, nurses a brood and — if the run goes well — meets a rival colony at the border. Roles are detected from behaviour, never assigned.
+
+- 🧠 **Multi-agent PPO** — one shared policy plus a colony-level coordinator, with PBT over the hyperparameters
+- 🍎 **A living world** — rot, yeast, mould, seasons, and pheromones that diffuse, decay and drift with the wind
+- 🏗️ **A real tech tree** — forage → farm → build → brood, then trade or raid at the border
+- 🚶 **flybody movement** — walking and flying ported from TuragaLab/flybody's actuation contract
+
+<a href="https://avdh512.github.io/drosophila/flycolony/"><b>▶ Watch</b></a> &nbsp;·&nbsp;
+<a href="flycolony/"><b>Source</b></a> &nbsp;·&nbsp;
+<a href="flycolony/README.md"><b>App docs</b></a>
+
+---
+
 ## 🗂️ Fruit Fly Torture
 
 The cage, not a single app. It holds the experiment index, shared assets and the licence — and it is where Flycademy first lived. Start there for the story of how the lab was assembled.
@@ -355,6 +424,7 @@ Then open:
 | `http://localhost:8000/flymaze/` | Flymaze |
 | `http://localhost:8000/flymusic/` | Flymusic |
 | `http://localhost:8000/flypaint/` | Flypaint |
+| `http://localhost:8000/flycolony/` | Flycolony — colony simulation |
 | `http://localhost:8000/flyfootball/` | Fly Football — Hive League |
 
 `python -m http.server 8000` still works for the apps, but use the Node server
@@ -437,6 +507,7 @@ The original three projects were merged in with `git subtree`, so every commit f
 | `flymaze/` | this repository | added Dec 2026 |
 | `flymusic/` | this repository | added Dec 2026 |
 | `flypaint/` | this repository | added Dec 2026 |
+| `flycolony/` | this repository | added Dec 2026 |
 | `flyfootball/` | this repository | added Dec 2026 |
 | `flycore/` | this repository | extracted Dec 2026 |
 
